@@ -408,6 +408,43 @@ def bump_minor(version):
     return f"{m.group(1)}.{int(m.group(2)) + 1}.0"
 
 
+def parse_version(v):
+    """A semantic version's (major, minor, patch), or None. Pre-release and
+    build suffixes are dropped."""
+    m = re.match(r"^v?(\d+)(?:\.(\d+))?(?:\.(\d+))?", v or "")
+    if not m:
+        return None
+    return tuple(int(g or 0) for g in m.groups())
+
+
+VERSION_KINDS = ("upToNextMajorVersion", "upToNextMinorVersion", "exactVersion", "versionRange")
+
+
+def version_satisfies(version, req):
+    """True if `version` is inside an Xcode package requirement of a version
+    kind (VERSION_KINDS)."""
+    v = parse_version(version)
+    kind = req.get("kind")
+    if v is None:
+        return False
+    if kind == "exactVersion":
+        return v == parse_version(req.get("exactVersion"))
+    lo = parse_version(req.get("minimumVersion"))
+    if lo is None:
+        return False
+    if kind == "upToNextMajorVersion":
+        hi = (lo[0] + 1, 0, 0)
+    elif kind == "upToNextMinorVersion":
+        hi = (lo[0], lo[1] + 1, 0)
+    elif kind == "versionRange":
+        hi = parse_version(req.get("maximumVersion"))
+        if hi is None:
+            return False
+    else:
+        return False
+    return lo <= v < hi
+
+
 def sw_sy(v):
     return json.dumps(v)  # Swift string literals and JSON strings agree here
 
@@ -870,8 +907,48 @@ class Generator:
     def package_identity(url):
         return package_label(url).lower()
 
+    def resolved_states(self):
+        """Package identity -> its pin's state (version, branch, revision) in the
+        Package.resolved Xcode builds with."""
+        p = self.resolved_file()
+        try:
+            with open(p, encoding="utf-8") as f:
+                pins = json.load(f).get("pins", [])
+        except (TypeError, OSError, ValueError):
+            return {}
+        states = {}
+        for pin in pins:
+            states[pin.get("identity", "")] = pin.get("state", {})
+            if pin.get("location"):
+                states[self.package_identity(pin["location"])] = pin.get("state", {})
+        return states
+
     def requirement(self, ref, revs):
-        """Returns the SwiftPM requirement snippet, or None to skip."""
+        """Returns the SwiftPM requirement snippet, or None to skip.
+
+        A workspace pins the packages of all its projects resolved together, so
+        Xcode can build this app with a pin its own requirement does not allow
+        (another project asks for a branch, say). SwiftPM would then resolve
+        again and move that package and others; take Xcode's pin instead."""
+        snippet = self.declared_requirement(ref, revs)
+        if snippet is None:
+            return None
+        req = ref.get("requirement", {})
+        if req.get("kind") not in VERSION_KINDS:
+            return snippet
+        url = ref.get("repositoryURL", "")
+        state = self.resolved_states().get(self.package_identity(url))
+        if not state or not state.get("revision"):
+            return snippet
+        version = state.get("version")
+        if version and version_satisfies(version, req):
+            return snippet
+        pinned = version or f"branch {state.get('branch') or '?'}"
+        self.warn(f"{url}: the workspace pins {pinned}, outside this project's "
+                  f"requirement; building that pin's revision, as Xcode does")
+        return f"revision: {sw_sy(state['revision'])}"
+
+    def declared_requirement(self, ref, revs):
         req = ref.get("requirement", {})
         url = ref.get("repositoryURL", "")
         kind = req.get("kind")
@@ -887,6 +964,7 @@ class Generator:
             return f"{sw_sy(req['minimumVersion'])}..<{sw_sy(req['maximumVersion'])}"
         if kind == "branch":
             return f"branch: {sw_sy(req.get('branch', ''))}"
+        if kind == "revision":
             return f"revision: {sw_sy(req.get('revision', ''))}"
         rev = revs.get(ident)
         if rev:
