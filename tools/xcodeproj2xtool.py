@@ -1852,10 +1852,14 @@ class Generator:
 
     def _infoplan_flat_settings(self, layers, target_name, dev_region, extension):
         """The bottom settings layer every plist placeholder resolves against."""
+        # Layers run from least to most specific, so a later non-empty value wins, as in
+        # setting(). This kept the first one, the project's: CaptureQR's project-level
+        # CURRENT_PROJECT_VERSION 67 became the app's CFBundleVersion over the target's 79.
         flat = {}
         for l in layers:
             for k, v in l.items():
-                flat.setdefault(k, v)
+                if v or k not in flat:
+                    flat[k] = v
         flat.update({
             "TARGET_NAME": target_name,
             "PRODUCT_NAME": "$(TARGET_NAME)",
