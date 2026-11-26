@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### actool matches Xcode 26.6 on the PhotoDay Capture QR app
+
+Compared with Xcode 26.6's actool on the same catalogs and arguments, with `assetutil --info` on both cars:
+
+- A classic appiconset on iOS 11 or later now writes the two loose files Xcode writes, `AppIcon60x60@2x.png` and `AppIcon76x76@2x~ipad.png`, not 13. The partial Info.plist is Xcode's: `CFBundleIcons` and `CFBundleIcons~ipad` with `CFBundlePrimaryIcon` only, and no top-level `CFBundleIconFiles` or `CFBundleIconName`. Targets before iOS 11 keep the old output.
+- `--compress-pngs` writes those files as CgBI PNGs, byte for byte what Xcode writes (`DarwinAssets/CgBIPNG.swift`, using the system zlib). Without the flag the files are plain copies.
+- `--accent-color` was already supported. `xcodeproj2xtool.py` now writes `ACCENT_COLOR` to `xtool.env` from `ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME`.
+- AssetKit moves to 644c971: Display P3 sources whose ICC profile is not named "Display P3" (macOS screenshots) get their wide-gamut rendition; colorless SVG rasters are gray plus alpha; unscaled PNG imagesets are keyed 1x. The rendition set then equals Xcode's apart from what is listed next.
+- Still different from Xcode in `Assets.car`: Xcode stores the 212 image renditions with the `deepmap2` compression and packs the small ones into `ZZZZPackedAsset-N.0.0-gamut0` atlases; AssetKit writes LZFSE and no image atlases (the car is larger, 17.9 MB against 11.5 MB for Capture QR). NameIdentifier values, the vector renditions' Scale, the `Opaque` flag of cached symbol sprites and the extra `kCRThemeDimension1Name` key-format attribute also differ. None of these changes which images the app finds.
+
 ## v0.4.3
 
 ### The car check reads Xcode's chunked dmp2 renditions
