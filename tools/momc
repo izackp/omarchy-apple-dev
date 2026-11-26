@@ -15,10 +15,29 @@ CoreDataCompiler.swift):
             writes those files (entities with codeGenerationType=class get
             <Entity>+CoreDataClass.swift and +CoreDataProperties.swift, category gets only the
             properties file, plus one <Model>+CoreDataModel.swift when anything is generated).
-Output matches Xcode 27.0 momc (tool version 25249): NSKeyedArchiver binary-plist .mom per
-version with the same keys, VersionInfo.plist, `note: Model <v> version checksum:` lines on
-stderr, `path:Entity.prop: warning: ... [2]` diagnostics, and Xcode 27's generated Swift text.
-Verified against Apple's momc on macOS: model loader comparison, store round trip.
+The .mom files, VersionInfo.plist and the diagnostics are byte for byte what Apple's momc 24902
+(Xcode 26.6) writes for the models in tests/momc and for the PhotoDay apps' models: the same
+NSKeyedArchiver object order, the same dictionary key order (Foundation's hash tables are
+reproduced, see ns_mutable_order), the same CoreFoundation binary plist layout (cf_binary_plist),
+the same version hashes (entity_version_hash) and checksums, and the same
+`note: Model <v> version checksum:` and `path:Entity.prop: warning: ... [n]` lines on stderr.
+Generated Swift follows Xcode 27's text. A model made with an Xcode 27 SDK (the --sdkroot's
+major version, or MOMC_XCODE_MAJOR) is stamped with momc 25249 and keeps the entity renaming
+identifier of the entity name; its layout is assumed to be 26.6's, which is unchecked.
+
+Not matched:
+  * <current version>.omo, the optimized model Apple's momc writes beside the current version's
+    .mom (layout "momv2", built from process memory with 0xdeadbeef fill; Core Data loads the
+    .omo in preference to the .mom, and falls back to the .mom when there is none, to the same
+    entities and version hashes). It is not written here.
+  * minValue/maxValue/regular expression validation and derived attributes: left out of the
+    model, with a warning.
+  * VersionInfo.plist of a model with several versions: every value is right, but which
+    version-name strings CoreFoundation writes once and which twice (and, past the first
+    version, the key order of the version dictionaries) depends on Foundation's string objects
+    and on the order the filesystem lists the versions in.
+  * predicate operators other than == != < <= > >=, and fetch requests beyond those the
+    tests cover.
 """
 import base64
 import hashlib
@@ -26,6 +45,7 @@ import os
 import plistlib
 import re
 import shutil
+import struct
 import sys
 import tempfile
 import xml.etree.ElementTree as ET
@@ -33,8 +53,9 @@ from datetime import datetime
 from pathlib import Path
 
 FULL_NAME = "Joshua Warren"  # Apple's generated header uses the account full name.
-COMPILER_TOOL_VERSION = 25249.0
-COMPILER_XCODE_VERSION = 270000
+# What momc stamps into every model: (CDMCompilerToolVersion, CDMCompilerXcodeVersion), by Xcode.
+COMPILER_STAMPS = {26: (24902.0, 260600),   # Xcode 26.6 (momc 24902)
+                   27: (25249.0, 270000)}   # Xcode 27.0 (momc 25249)
 USAGE = ("usage: momc --sdkroot=<path> [--appletvos-deployment-target] [--driverkit-deployment-target] "
          "[--iphoneos-deployment-target] [--macosx-deployment-target] [--watchos-deployment-target] "
          "[--xros-deployment-target] [--action <compile|generate>] [--module <module>] "
@@ -109,8 +130,9 @@ def parse_args(argv):
         if a in ("--version", "-version"):
             print(USAGE, file=sys.stderr)  # Apple momc prints usage and exits 1
             sys.exit(1)
-        if a in ("--action", "--module", "--swift-version", "--sdkroot") or \
-                a.startswith("--") and a.endswith("-deployment-target"):
+        name = a.split("=", 1)[0]
+        if name in ("--action", "--module", "--swift-version", "--sdkroot") or \
+                name.startswith("--") and name.endswith("-deployment-target"):
             if "=" in a:
                 val = a.split("=", 1)[1]
             else:
@@ -120,7 +142,7 @@ def parse_args(argv):
                 val = argv[i + 1]
                 i += 1
             key = {"--action": "action", "--module": "module",
-                   "--swift-version": "swift_version", "--sdkroot": "sdkroot"}.get(a, "deployment_target")
+                   "--swift-version": "swift_version", "--sdkroot": "sdkroot"}.get(name, "deployment_target")
             opts[key] = val
         elif a == "--dry-run":
             opts["dry_run"] = True
@@ -149,6 +171,10 @@ def parse_int(s):
         return int(float(s))
 
 
+def _user_info(el):
+    return {e.get("key"): e.get("value") for e in el.findall("userInfo/entry")}
+
+
 class Attr:
     def __init__(self, el):
         self.name = el.get("name")
@@ -161,6 +187,13 @@ class Attr:
         self.optional = el.get("optional") == "YES"
         self.transient = el.get("transient") == "YES"
         self.external = el.get("allowsExternalBinaryDataStorage") == "YES"
+        self.preserve = el.get("preserveAfterDeletion") == "YES"
+        self.hash_modifier = el.get("versionHashModifier")
+        self.cloud_encryption = el.get("allowsCloudEncryption") == "YES"
+        self.spotlight = el.get("spotlightIndexingEnabled") == "YES"
+        self.user_info = _user_info(el)
+        self.unsupported = [a for a in ("minValueString", "maxValueString", "regularExpressionString")
+                            if el.get(a)] + (["derived"] if el.get("derived") == "YES" else [])
         self.scalar = el.get("usesScalarValueType") == "YES"
         self.transformer = el.get("valueTransformerName")
         self.custom_class = el.get("customClassName")
@@ -188,6 +221,9 @@ class Rel:
         self.dest = el.get("destinationEntity")
         self.inverse_name = el.get("inverseName")
         self.inverse_entity = el.get("inverseEntity")
+        self.transient = el.get("transient") == "YES"
+        self.hash_modifier = el.get("versionHashModifier")
+        self.user_info = _user_info(el)
 
 
 class Index:
@@ -200,15 +236,20 @@ class Index:
 class Entity:
     def __init__(self, el):
         self.name = el.get("name")
-        self.class_name = el.get("representedClassName") or self.name
+        self.represented = el.get("representedClassName") or None  # unset: plain NSManagedObject
+        self.class_name = self.represented or self.name  # what code generation names the class
         self.abstract = el.get("isAbstract") == "YES"
-        self.renaming = self.name  # momc writes the entity name, ignoring the XML attribute
+        self.element_id = el.get("elementID")
+        self.renaming = self.name
         self.hash_modifier = el.get("versionHashModifier")
         self.parent = el.get("parentEntity")
         self.codegen = el.get("codeGenerationType") or None  # class | category | None (manual)
         self.user_info = {e.get("key"): e.get("value") for e in el.findall("userInfo/entry")}
-        self.attrs = [Attr(e) for e in el.findall("attribute")]
-        self.rels = [Rel(e) for e in el.findall("relationship")]
+        # properties in document order
+        self.props = [Attr(e) if e.tag == "attribute" else Rel(e) for e in el
+                      if e.tag in ("attribute", "relationship")]
+        self.attrs = [p for p in self.props if isinstance(p, Attr)]
+        self.rels = [p for p in self.props if isinstance(p, Rel)]
         self.indexes = [Index(e) for e in el.findall("fetchIndex")]
         self.unique_tuples = [[c.get("value") for c in uc.findall("constraint")]
                               for uc in el.findall("uniquenessConstraints/uniquenessConstraint")]
@@ -242,19 +283,22 @@ class Model:
 
 
 def load_input(path):
-    """-> (base_name, [Model], current_version_name)."""
+    """-> (base_name, [Model], current_version_name or None)."""
     p = Path(path)
     if p.suffix == ".xcdatamodeld":
         cur = None
         cur_p = p / ".xccurrentversion"
         if cur_p.exists():
-            cur = plistlib.load(open(cur_p, "rb")).get("_XCCurrentVersionName")
-        dirs = [d for d in p.iterdir() if d.is_dir() and d.suffix == ".xcdatamodel"]
+            with open(cur_p, "rb") as fh:
+                cur = plistlib.load(fh).get("_XCCurrentVersionName")
+        dirs = sorted(d for d in p.iterdir() if d.is_dir() and d.suffix == ".xcdatamodel")
         if not dirs:
             die(f"no model versions found in {path}")
-        cur = (cur or dirs[0].name)
         models = [Model(d.name[:-len(".xcdatamodel")], d) for d in dirs]
         names = {m.name for m in models}
+        if cur is None:
+            # no .xccurrentversion: Apple writes no current version name, and no .omo
+            return p.name[:-len(".xcdatamodeld")], models, None
         if cur[:-len(".xcdatamodel")] not in names:
             die(f"current version {cur!r} not found in {path}")
         return p.name[:-len(".xcdatamodeld")], models, cur[:-len(".xcdatamodel")]
@@ -264,21 +308,277 @@ def load_input(path):
     die(f"unknown input type: {path}")
 
 
-# ------------------------------------------------------ NSKeyedArchiver builder
+# ------------------------------------------------------------ Foundation dictionary order
+# Apple's momc archives a dictionary's keys in the order Foundation enumerates them, and
+# NSKeyedArchiver writes an object's keys in the order the same hash table enumerates them.
+# Both are deterministic, so matching Xcode byte for byte means reproducing the table:
+# NSMutableDictionary / NSDictionary are open-addressed, linear-probing tables whose bucket
+# is CFStringHash(key) % prime. The prime comes from the capacity ladder below; a mutable
+# table takes the new key first and grows (rehashing in bucket order) once its count passes
+# the capacity of its prime. Fitted to macOS 15 / Xcode 26.6 (1..130 keys, plus every
+# dictionary in several real models) and checked against the model sets in tests/momc.
 
-class Ref:
-    __slots__ = ("key",)
-
-    def __init__(self, key):
-        self.key = key
+_TAG_ALPHABET = "eilotrm.apdnsIc ufkMShjTRxgC4013bDNvwyUL2O856P-B79AFKEWV_zGJ/HYX"
 
 
-class Node:
+def is_tagged_string(s):
+    """Whether Foundation keeps `s` as a tagged pointer, so that equal strings are one object:
+    up to 7 ASCII characters, 8-9 from the 64-character alphabet, 10-11 from its first 32."""
+    if not s.isascii():
+        return False
+    if len(s) <= 7:
+        return True
+    if len(s) <= 9:
+        return all(c in _TAG_ALPHABET for c in s)
+    if len(s) <= 11:
+        return all(c in _TAG_ALPHABET[:32] for c in s)
+    return False
+
+
+_PRIMES = [1, 3, 7, 13, 23, 41, 71, 127, 191, 251, 383, 631, 1087, 1723, 2803, 4523, 7351,
+           11959, 19447, 31231, 50683, 81919, 132607, 214519, 346607, 561109, 907759,
+           1468927, 2376191, 3845119]
+_CAPACITIES = [1, 3, 6, 11, 19, 32, 52, 85, 118, 155, 237, 390, 672, 1065, 1732, 2795, 4543,
+               7391, 12019, 19302, 31324, 50629, 81956, 132580, 214215, 346784, 561026,
+               907847, 1468567, 2376414]
+_M64 = (1 << 64) - 1
+
+
+def cf_string_hash(s):
+    """CFStringHash: what -[NSString hash] returns (CoreFoundation, CFString.c)."""
+    units = s.encode("utf-16-le")
+    chars = [int.from_bytes(units[i:i + 2], "little") for i in range(0, len(units), 2)]
+    n = len(chars)
+
+    def run(r, seq):
+        i = 0
+        while i + 4 <= len(seq):
+            add = ((((seq[i] * 257) + seq[i + 1]) * 257 + seq[i + 2]) * 257 + seq[i + 3]) & 0xFFFFFFFF
+            r = (r * 67503105 + add) & _M64
+            i += 4
+        for c in seq[i:]:
+            r = (r * 257 + c) & _M64
+        return r
+
+    if n <= 96:
+        r = run(n, chars)
+    else:
+        r = n
+        for seg in (chars[:32], chars[(n >> 1) - 16:(n >> 1) + 16], chars[-32:]):
+            r = run(r, seg)
+    return (r + (r << (n & 31))) & _M64
+
+
+def _table_put(tab, key):
+    size = len(tab)
+    i = cf_string_hash(key) % size
+    while tab[i] is not None:
+        i = (i + 1) % size
+    tab[i] = key
+
+
+def ns_mutable_order(keys):
+    """Enumeration order of an NSMutableDictionary that took `keys` one at a time."""
+    level = 0
+    tab = [None] * _PRIMES[0]
+    count = 0
+
+    def grow():
+        nonlocal level, tab
+        old = [k for k in tab if k is not None]
+        level += 1
+        tab = [None] * _PRIMES[level]
+        for k in old:
+            _table_put(tab, k)
+
+    for k in keys:
+        if count + 1 > len(tab):
+            grow()
+        _table_put(tab, k)
+        count += 1
+        if count > _CAPACITIES[level]:
+            grow()
+    return [k for k in tab if k is not None]
+
+
+def ns_immutable_order(keys):
+    """Enumeration order of an NSDictionary built in one go from `keys`."""
+    level = next(i for i, c in enumerate(_CAPACITIES) if c >= len(keys))
+    tab = [None] * _PRIMES[level]
+    for k in keys:
+        _table_put(tab, k)
+    return [k for k in tab if k is not None]
+
+
+# ------------------------------------------------------------ CoreFoundation binary plist
+# CFBinaryPlist writes one object per *visit* for arrays, dictionaries, UIDs and booleans, and
+# one object per distinct *pointer* for strings, numbers, dates and data (a pointer set, not an
+# equality set). A later visit of an already-written UID or boolean is therefore an unreferenced
+# copy in the table, and two strings with equal text but different pointers are both written.
+# The node classes below stand for those pointers: build one node per pointer and share it.
+
+class PStr:
+    __slots__ = ("v",)
+
+    def __init__(self, v):
+        self.v = v
+
+
+class PInt:
+    __slots__ = ("v",)
+
+    def __init__(self, v):
+        self.v = v
+
+
+class PReal:
+    __slots__ = ("v", "width", "tag")
+
+    def __init__(self, v, width=8, tag="l"):
+        self.v = v
+        self.width = width
+        self.tag = tag  # which NSNumber flavour an integer is: "l" (NSInteger) or "i" (int)
+
+
+class PBool:
+    __slots__ = ("v",)
+
+    def __init__(self, v):
+        self.v = v
+
+
+class PData:
+    __slots__ = ("v",)
+
+    def __init__(self, v):
+        self.v = v
+
+
+class PUid:
+    __slots__ = ("v",)
+
+    def __init__(self, v):
+        self.v = v
+
+
+class PArr:
+    __slots__ = ("items",)
+
+    def __init__(self, items):
+        self.items = items
+
+
+class PDict:
+    __slots__ = ("pairs",)
+
+    def __init__(self, pairs):
+        self.pairs = pairs  # [(key node, value node)] in the order they are enumerated
+
+
+def _bytes_for(n):
+    for size in (1, 2, 4):
+        if n < (1 << (8 * size)):
+            return size
+    return 8
+
+
+def _plist_int(v):
+    if v < 0:
+        return b"\x13" + (v & _M64).to_bytes(8, "big")
+    size = _bytes_for(v)
+    return bytes([0x10 | {1: 0, 2: 1, 4: 2, 8: 3}[size]]) + v.to_bytes(size, "big")
+
+
+def _plist_count(marker, n):
+    return bytes([marker | n]) if n < 15 else bytes([marker | 0xF]) + _plist_int(n)
+
+
+def cf_binary_plist(root):
+    """Serialize `root` (P* nodes) the way CFPropertyListCreateData does for the binary format."""
+    objlist, table, seen = [], {}, set()
+
+    def flatten(o):
+        if isinstance(o, (PStr, PInt, PReal, PData)):
+            if id(o) in seen:
+                return
+            seen.add(id(o))
+        table.setdefault(id(o), len(objlist))
+        objlist.append(o)
+        if isinstance(o, PDict):
+            for k, _ in o.pairs:
+                flatten(k)
+            for _, v in o.pairs:
+                flatten(v)
+        elif isinstance(o, PArr):
+            for x in o.items:
+                flatten(x)
+
+    flatten(root)
+    ref_size = _bytes_for(len(objlist) - 1) if len(objlist) > 1 else 1
+    ref_size = {1: 1, 2: 2, 3: 4, 4: 4}.get(ref_size, ref_size)
+
+    def ref(o):
+        return table[id(o)].to_bytes(ref_size, "big")
+
+    out = bytearray(b"bplist00")
+    offsets = []
+    for o in objlist:
+        offsets.append(len(out))
+        if isinstance(o, PStr):
+            try:
+                data = o.v.encode("ascii")
+                out += _plist_count(0x50, len(data)) + data
+            except UnicodeEncodeError:
+                units = o.v.encode("utf-16-be")
+                out += _plist_count(0x60, len(units) // 2) + units
+        elif isinstance(o, PInt):
+            out += _plist_int(o.v)
+        elif isinstance(o, PReal):
+            out += (b"\x22" + struct.pack(">f", o.v)) if o.width == 4 else (b"\x23" + struct.pack(">d", o.v))
+        elif isinstance(o, PBool):
+            out += b"\x09" if o.v else b"\x08"
+        elif isinstance(o, PData):
+            out += _plist_count(0x40, len(o.v)) + o.v
+        elif isinstance(o, PUid):
+            size = _bytes_for(o.v)
+            out += bytes([0x80 | (size - 1)]) + o.v.to_bytes(size, "big")
+        elif isinstance(o, PArr):
+            out += _plist_count(0xA0, len(o.items)) + b"".join(ref(x) for x in o.items)
+        elif isinstance(o, PDict):
+            out += (_plist_count(0xD0, len(o.pairs)) + b"".join(ref(k) for k, _ in o.pairs)
+                    + b"".join(ref(v) for _, v in o.pairs))
+        else:
+            raise TypeError(o)
+    table_off = len(out)
+    off_size = _bytes_for(table_off)
+    for off in offsets:
+        out += off.to_bytes(off_size, "big")
+    out += bytes(6) + bytes([off_size, ref_size]) + struct.pack(">QQQ", len(objlist), 0, table_off)
+    return bytes(out)
+
+
+# ------------------------------------------------------ NSKeyedArchiver emulation
+# The graph is built from these, then Archiver walks it the way NSKeyedArchiver does.
+
+class Ob:
+    """An archived object: `fields` is [(key, value)] in the order its encodeWithCoder: runs."""
     __slots__ = ("kind", "fields")
 
-    def __init__(self, kind, **fields):
+    def __init__(self, kind, fields):
         self.kind = kind
         self.fields = fields
+
+
+def Node(kind, **fields):
+    return Ob(kind, list(fields.items()))
+
+
+class Cond:
+    """encodeConditionalObject:forKey: -- the target's UID if it is archived anywhere, else null."""
+    __slots__ = ("target",)
+
+    def __init__(self, target):
+        self.target = target
 
 
 class Arr:
@@ -289,264 +589,483 @@ class Arr:
         self.mutable = mutable
 
 
-class Box:
-    """A scalar encoded as an object reference (encodeObject), not inline."""
-    __slots__ = ("v",)
-
-    def __init__(self, v):
-        self.v = v
-
-
 class SetArr(Arr):
-    __slots__ = ("is_set",)
+    __slots__ = ()
 
     def __init__(self, items):
         super().__init__(items, mutable=False)
-        self.is_set = True
 
 
 class Dict:
+    """`items` is [(key, value)] already in enumeration order."""
     __slots__ = ("items", "mutable")
 
     def __init__(self, items, mutable=True):
-        self.items = items
+        self.items = list(items)
         self.mutable = mutable
 
 
-# ------------------------------------------------------ NSKeyedArchiver writer
+class Box:
+    """A number or string archived as an object. `width` 4 stores a float as a 4-byte real."""
+    __slots__ = ("v", "width", "tag")
 
-class Writer:
-    """Single-pass NSKeyedArchiver writer with named forward references."""
+    def __init__(self, v, width=8, tag="l"):
+        self.v = v
+        self.width = width
+        self.tag = tag  # which NSNumber flavour an integer is: "l" (NSInteger) or "i" (int)
 
+
+# Classes whose own name is archived as two separate strings (the $classname and the head of
+# $classes), where every other class shares one; and ancestors that are a new string in each
+# class that lists them. Both read off Xcode's output.
+_OWN_FRESH = {"NSManagedObjectModel", "NSEntityDescription", "NSAttributeDescription",
+              "NSRelationshipDescription", "NSFetchRequest", "NSFetchIndexDescription",
+              "NSFetchIndexElementDescription", "NSDerivedAttributeDescription",
+              "NSDecimalNumberPlaceholder", "NSVariableExpression",
+              "NSComparisonPredicateOperator"}
+_ANCESTOR_FRESH = {"NSPropertyDescription"}
+
+# Integers archived as NSInteger rather than int are different NSNumber objects from an equal
+# int, and CoreFoundation writes them separately.
+_LONG_KEYS = {"NSFetchIndexElementType", "NSResultType", "NSAllocationType", "NSModifier",
+              "NSOptions", "NSExpressionType", "NSFlags", "NSVariant", "NSOperatorType",
+              "NSCompoundPredicateType", "NSPosition"}
+
+# The key order Xcode writes for classes whose archived dictionaries were read off its output
+# as they are (their encode order is not known well enough to rebuild the hash order).
+_TABLE_ORDER = {
+    "fetchrequest": ["NSSortDescriptors", "NSValuesToFetch", "NSPredicate", "NSEntity",
+                     "NSHasFetchRequestFlags", "NSFetchRequestFlags", "NSResultType",
+                     "NSValuesToGroupBy", "NSHavingPredicate", "NSFetchOffset", "NSFetchLimit",
+                     "$class", "NSBatchSize", "NSRelationshipKeyPathsForPrefetching",
+                     "NSAllocationType"],
+    "index": ["NSIndexName", "NSPartialIndexPredicate", "NSIndexElements", "NSEntity", "$class"],
+    "indexel": ["$class", "NSPropertyName", "NSFetchIndexElementType", "NSFetchIndexDescription",
+                "NSAscending"],
+    "comp": ["$class", "NSRightExpression", "NSLeftExpression", "NSPredicateOperator"],
+    "cmpop": ["$class", "NSModifier", "NSVariant", "NSOptions", "NSOperatorType"],
+    "eqop": ["$class", "NSModifier", "NSNegate", "NSOptions", "NSOperatorType"],
+    "matchop": ["$class", "NSModifier", "NSFlags", "NSOperatorType"],
+    "compoundpred": ["NSCompoundPredicateType", "NSSubpredicates", "$class"],
+    "constant": ["NSConstantValue", "NSExpressionType", "$class"],
+    "keypath": ["NSOperand", "NSSelectorName", "NSExpressionType", "NSArguments", "$class"],
+    "keyspec": ["$class", "NSExpressionType", "NSKeyPath"],
+    "self": ["NSExpressionType", "$class"],
+    "variable": ["NSVariable", "NSExpressionType", "$class"],
+}
+
+
+# The order Core Data sets the keys of its description objects in, where that differs from the
+# order it archives their values in (a default value is archived before the value class name,
+# yet the class name key goes into the dictionary first).
+_INSERTION_ORDER = {
+    "attr": ["NSValidationWarnings", "NSValidationPredicates", "NSAllowsCloudEncryption",
+             "NSVersionHashModifier", "NSUserInfo", "NSIndexedBySpotlight", "NSIsIndexed",
+             "NSIsTransient", "NSIsOptional", "NSRenamingIdentifier", "NSPropertyName",
+             "NSEntity", "_P", "NSAttributeType", "NSAttributeValueClassName",
+             "NSDefaultValue", "NSValueTransformerName", "NSFlagsKey", "$class"],
+}
+
+
+class Archiver:
     def __init__(self):
-        self.objects = ["$null"]
-        self.scalars = {}
+        self.objects = [PStr("$null")]
+        self.by_id = {}
+        self.by_val = {}
         self.classes = {}
-        self.nodes = {}      # key -> body dict (values: raw | Ref | Node | Arr | Dict | SetArr)
-        self.uids = {}       # key -> UID
-        self.order = []
+        self.reserved = set()
+        self.lits = {}
+        self.cnames = {}
+        self.inl = {}
+        self.uids = {}
+        self.true, self.false = PBool(True), PBool(False)
 
-    def declare(self, key, body):
-        self.nodes[key] = body
-        self.order.append(key)
-        return Ref(key)
+    # canonical pointers
+    def lit(self, text):
+        if text not in self.lits:
+            self.lits[text] = PStr(text)
+        return self.lits[text]
 
-    def ref(self, key):
-        return Ref(key)
+    def cname(self, text):
+        """The string a class name is archived as: one object per name, but not the same object
+        as a dictionary key spelled the same way (unless Foundation tags it)."""
+        if is_tagged_string(text):
+            return self.lit(text)
+        if text not in self.cnames:
+            self.cnames[text] = PStr(text)
+        return self.cnames[text]
 
-    def _uid(self, v):
-        if v is None:
-            return plistlib.UID(0)
-        if isinstance(v, plistlib.UID):
-            return v
-        if isinstance(v, Ref):
-            return self.uids[v.key]
-        if isinstance(v, Box):
-            key = ("obj", type(v.v).__name__, v.v)
-            if key not in self.scalars:
-                self.objects.append(v.v)
-                self.scalars[key] = plistlib.UID(len(self.objects) - 1)
-            return self.scalars[key]
-        if isinstance(v, (str,)):
-            if v not in self.scalars:
-                self.objects.append(v)
-                self.scalars[v] = plistlib.UID(len(self.objects) - 1)
-            return self.scalars[v]
-        if isinstance(v, (int, float, bool, bytes)):
-            return v  # Apple's momc stores numbers, bools and bytes inline in object bodies
-        if isinstance(v, Arr) and not isinstance(v, SetArr):
-            return self._emit({"NS.objects": [self._uid(x) for x in v.items],
-                               "$class": self._cls("marray" if v.mutable else "array")})
-        if isinstance(v, SetArr):
-            return self._emit({"NS.objects": [self._uid(x) for x in v.items],
-                               "$class": self._cls("set")})
-        if isinstance(v, Dict):
-            return self._emit({"NS.keys": [self._uid(k) for k in v.items],
-                               "NS.objects": [self._uid(x) for x in v.items.values()],
-                               "$class": self._cls("mdict" if v.mutable else "dict")})
-        if isinstance(v, Node):
-            fields = {k: self._uid(x) for k, x in v.fields.items()}
-            fields["$class"] = self._cls(v.kind)
-            return self._emit(fields)
-        die(f"unsupported archive value {v!r}")
+    def uid(self, n):
+        if n not in self.uids:
+            self.uids[n] = PUid(n)
+        return self.uids[n]
 
-    def _cls(self, kind):
+    def inline(self, v, tag="i"):
+        if isinstance(v, bool):
+            return self.true if v else self.false
+        if isinstance(v, float):
+            key = ("r", v)
+            if key not in self.inl:
+                self.inl[key] = PReal(v, 8)
+            return self.inl[key]
+        if isinstance(v, bytes):
+            key = ("d", v)
+            if key not in self.inl:
+                self.inl[key] = PData(v)
+            return self.inl[key]
+        key = (tag, v)
+        if key not in self.inl:
+            self.inl[key] = PInt(v)
+        return self.inl[key]
+
+    def _append(self, node):
+        self.objects.append(node)
+        return len(self.objects) - 1
+
+    def _by_value(self, key, make):
+        if key not in self.by_val:
+            self.by_val[key] = self._append(make())
+        return self.uid(self.by_val[key])
+
+    def cls_uid(self, kind):
         if kind not in self.classes:
-            name, anc = CLASSES[kind]
-            self.objects.append({"$classname": name, "$classes": [name, *anc]})
-            self.classes[kind] = plistlib.UID(len(self.objects) - 1)
-        return self.classes[kind]
+            name, ancestors = CLASSES[kind]
 
-    def _emit(self, body):
-        self.objects.append(body)
-        return plistlib.UID(len(self.objects) - 1)
+            first = PStr(name) if name in _OWN_FRESH else self.cname(name)
+            classes0 = PStr(name) if name in _OWN_FRESH else first
+            classes = [classes0, *[PStr(x) if x in _ANCESTOR_FRESH else self.cname(x)
+                                   for x in ancestors]]
+            order = ns_mutable_order(["$classname", "$classes"])
+            vals = {"$classname": first, "$classes": PArr(classes)}
+            self.classes[kind] = self._append(PDict([(self.lit(k), vals[k]) for k in order]))
+        return self.uid(self.classes[kind])
 
-    def dump(self, root_key):
-        # assign final UIDs to declared objects in declaration order, then serialize
-        for key in self.order:
-            self.objects.append(None)
-            self.uids[key] = plistlib.UID(len(self.objects) - 1)
-        for idx, key in enumerate(self.order):
-            body = self.nodes[key]
-            fields = {k: self._uid(x) for k, x in body.items()}
-            fields["$class"] = self._cls(node_kinds[key])
-            self.objects[self.objects.index(None)] = fields
-        doc = {"$version": 100000, "$archiver": "NSKeyedArchiver",
-               "$top": {"root": self.uids[root_key]}, "$objects": self.objects}
-        return plistlib.dumps(doc, fmt=plistlib.FMT_BINARY)
+    def enc(self, v):
+        """Archive `v`; returns the node to store in the parent (a UID, or an inline scalar)."""
+        if v is None:
+            return self.uid(0)
+        if isinstance(v, (bool, int, float, bytes)):
+            return self.inline(v)
+        if isinstance(v, str):
+            # a tagged-pointer string is the same object wherever it is met
+            return self._by_value(("s", v), lambda: self.lit(v) if is_tagged_string(v) else PStr(v))
+        if isinstance(v, Box):
+            if isinstance(v.v, str):
+                return self.enc(v.v)
+            # equal numbers are archived once: Integer 16 and Integer 64 defaults of 0 share an
+            # object, but 0, 0.0 and NO are three (a float keeps the width of the first met)
+            if isinstance(v.v, bool):
+                return self._by_value(("b", v.v), lambda: self.true if v.v else self.false)
+            if isinstance(v.v, float):
+                return self._by_value(("f", v.v), lambda: PReal(v.v, v.width) if v.width == 4
+                                      else self.inline(v.v))
+            return self._by_value(("n", v.v), lambda: self.inline(v.v, v.tag))
+        idx = None
+        if isinstance(v, Ob) and v.kind in ("date", "decimal", "self"):
+            key = (v.kind, tuple(v.fields))  # equal numbers and dates are archived once, and so is the one self expression
+            if key in self.by_val:
+                return self.uid(self.by_val[key])
+            self.by_val[key] = len(self.objects)
+        if id(v) in self.by_id:
+            if id(v) not in self.reserved:
+                return self.uid(self.by_id[id(v)])
+            self.reserved.discard(id(v))  # a conditional reference got here first
+            idx = self.by_id[id(v)]
+        if isinstance(v, Ob):
+            return self._object(v, v.kind, v.fields, idx)
+        if isinstance(v, Arr):
+            kind = "set" if isinstance(v, SetArr) else ("marray" if v.mutable else "array")
+            return self._object(v, kind, [("NS.objects", _Items(v.items))], idx)
+        if isinstance(v, Dict):
+            kind = "mdict" if v.mutable else "dict"
+            return self._object(v, kind, [("NS.keys", _Items([k for k, _ in v.items])),
+                                          ("NS.objects", _Items([x for _, x in v.items]))], idx)
+        raise TypeError(f"unsupported archive value {v!r}")
+
+    def _conditional(self, target):
+        """encodeConditionalObject: an unseen object gets its UID now and its body whenever
+        something archives it for real."""
+        if target is None:
+            return self.uid(0)
+        if id(target) not in self.by_id:
+            self.by_id[id(target)] = self._append(None)
+            self.reserved.add(id(target))
+        return self.uid(self.by_id[id(target)])
+
+    def _object(self, key_obj, kind, fields, idx=None):
+        if idx is None:
+            idx = self._append(None)
+            self.by_id[id(key_obj)] = idx
+        slots = []
+        for k, val in fields:
+            if isinstance(val, _Items):
+                node = PArr([self.enc(x) for x in val.items])
+            elif isinstance(val, Cond):
+                node = self._conditional(val.target)
+            elif k in _LONG_KEYS and isinstance(val, int) and not isinstance(val, bool):
+                node = self.inline(val, "l")
+            else:
+                node = self.enc(val)
+            slots.append((k, node))
+        slots.append(("$class", self.cls_uid(kind)))
+        by_key = dict(slots)
+        literal = _TABLE_ORDER.get(kind)
+        inserted = _INSERTION_ORDER.get(kind)
+        if literal:
+            order = [k for k in literal if k in by_key]
+        elif inserted:
+            order = ns_mutable_order([k for k in inserted if k in by_key])
+        else:
+            order = ns_mutable_order([k for k, _ in slots])
+        self.objects[idx] = PDict([(self.lit(k), by_key[k]) for k in order])
+        return self.uid(idx)
 
 
-node_kinds = {}
+class _Items:
+    __slots__ = ("items",)
+
+    def __init__(self, items):
+        self.items = items
+
+
+def archive_model(root):
+    ar = Archiver()
+    uid = ar.enc(root)  # the root is the first object after $null, so it takes UID 1
+    objs = ar.objects
+    top = PDict([(ar.lit("root"), uid)])
+    doc = PDict([(ar.lit("$version"), ar.inline(100000)),
+                 (ar.lit("$archiver"), ar.lit("NSKeyedArchiver")),
+                 (ar.lit("$top"), top),
+                 (ar.lit("$objects"), PArr(objs))])
+    return cf_binary_plist(doc)
+
 
 # ------------------------------------------------------------------- compile
 
+def xcode_major(opts):
+    """The Xcode generation to imitate: MOMC_XCODE_MAJOR, else the SDK's major version, else 26."""
+    env = os.environ.get("MOMC_XCODE_MAJOR")
+    if env:
+        return int(env)
+    m = re.search(r"(\d+)\.\d+\.sdk/*$", opts.get("sdkroot") or "")
+    if m and int(m.group(1)) >= 27:
+        return 27
+    return 26
+
+
+def _sorted_names(names):
+    return sorted(names, key=lambda n: n.encode("utf-16-be"))
+
+
+def _dict_in_order(pairs, order_fn):
+    """A Dict whose items follow `order_fn` applied to the insertion order of `pairs`."""
+    by_key = dict(pairs)
+    return [(k, by_key[k]) for k in order_fn([k for k, _ in pairs])]
+
+
 def build_mom_data(model, opts):
-    w = Writer()
     ents_by_name = {e.name: e for e in model.entities}
+    empty_dict = Dict([], mutable=False)  # NSDictionary's empty singleton
 
     def class_name(ent):
         # representedClassName ".X" means "current product module": momc resolves the
         # leading dot to --module when one is passed, and keeps bare names untouched.
-        cn = ent.class_name
-        if cn.startswith(".") and opts["module"]:
+        cn = ent.represented
+        if cn == "NSManagedObject":
+            return None  # the default class is stored as nil
+        if cn and cn.startswith(".") and opts["module"]:
             return opts["module"] + cn
         return cn
 
-    # property objects (need refs to their entity, inverse rels, dest entities)
-    prop_keys = {}
+    def user_info(info):
+        if not info:
+            return empty_dict
+        pairs = list(info.items())
+        return Dict(_dict_in_order(pairs, ns_immutable_order), mutable=False)
 
-    def prop_body_key(ent_name, prop_name):
-        return f"prop:{ent_name}:{prop_name}"
+    xcode = xcode_major(opts)
+    stamp = COMPILER_STAMPS[xcode]
+    # an attribute that is the only element of a fetch index is flagged as indexed
+    indexed = {(e.name, ix.elements[0][0]) for e in model.entities for ix in e.indexes
+               if len(ix.elements) == 1}
+    ent_obj = {e.name: Ob("entity", []) for e in model.entities}
+    model_obj = Ob("model", [])
+    prop_obj = {}
+    for e in model.entities:
+        for p in e.props:
+            prop_obj[(e.name, p.name)] = Ob("attr" if isinstance(p, Attr) else "rel", [])
+
+    def attr_fields(e, at):
+        flags = 241
+        f = []
+        if at.optional:
+            flags += 2
+        if at.transient:
+            flags += 8
+        if at.cloud_encryption:
+            f.append(("NSAllowsCloudEncryption", True))
+            flags += 2048
+        if at.hash_modifier:
+            f.append(("NSVersionHashModifier", at.hash_modifier))
+            flags -= 0x80
+        if at.user_info:
+            f.append(("NSUserInfo", user_info(at.user_info)))
+            flags -= 0x40
+        if at.spotlight:
+            f.append(("NSIndexedBySpotlight", True))
+            flags += 256
+        if (e.name, at.name) in indexed:
+            f.append(("NSIsIndexed", True))
+        if at.transient:
+            f.append(("NSIsTransient", True))
+        if at.optional:
+            f.append(("NSIsOptional", True))
+        f += [
+            ("NSRenamingIdentifier", at.renaming),
+            ("NSPropertyName", at.name),
+            ("NSEntity", Cond(ent_obj[e.name])),
+            ("_P", flags),
+            ("NSAttributeType", at.type),
+            ("NSAttributeValueClassName", (at.custom_class if at.type == 1800 and at.custom_class
+                                           else ATTR_CLASSES.get(at.type))),
+            ("NSDefaultValue", default_value(at)),
+            ("NSValueTransformerName", at.transformer),
+            ("NSFlagsKey", (4 if at.external else 0) + (16 if at.preserve else 0)),
+        ]
+        return f
+
+    def rel_fields(e, r):
+        flags = 241
+        f = []
+        if r.optional:
+            flags += 2
+        if r.transient:
+            flags += 8
+        if r.ordered:
+            flags += 1024
+        if r.transient:
+            f.append(("NSIsTransient", True))
+        if r.ordered:
+            f.append(("NSIsOrdered", True))
+        if r.hash_modifier:
+            f.append(("NSVersionHashModifier", r.hash_modifier))
+            flags -= 0x80
+        if r.user_info:
+            f.append(("NSUserInfo", user_info(r.user_info)))
+            flags -= 0x40
+        f += [("NSMinCount", r.min_count), ("NSMaxCount", r.max_count),
+              ("NSDeleteRule", r.delete_rule)]
+        if r.optional:
+            f.append(("NSIsOptional", True))
+        inv = find_inverse(model, r)
+        f += [
+            ("NSRenamingIdentifier", r.renaming),
+            ("NSPropertyName", r.name),
+            ("NSEntity", Cond(ent_obj[e.name])),
+            ("_P", flags),
+            ("NSDestinationEntity", Cond(ent_obj[r.dest])),
+            ("_NSDestinationEntityName", r.dest),
+            ("NSInverseRelationship", Cond(prop_obj[(r.inverse_entity, r.inverse_name)] if inv else None)),
+            ("_NSInverseRelationshipName", r.inverse_name),
+        ]
+        return f
 
     for e in model.entities:
-        for at in e.attrs:
-            key = prop_body_key(e.name, at.name)
-            node_kinds[key] = "attr"
-            w.declare(key, {
-                "NSDefaultValue": default_value(at),
-                "_P": 241 + (2 if at.optional else 0) + (8 if at.transient else 0),
-                "NSAttributeType": at.type,
-                "NSAttributeValueClassName": (at.custom_class if at.type == 1800 and at.custom_class
-                                              else ATTR_CLASSES.get(at.type)),
-                "NSEntity": w.ref(f"ent:{e.name}"),
-                "NSValueTransformerName": at.transformer,
-                "NSPropertyName": at.name,
-                "NSFlagsKey": 4 if at.external else 0,
-                "NSRenamingIdentifier": at.renaming,
-                **({"NSIsOptional": True} if at.optional else {}),
-                **({"NSIsTransient": True} if at.transient else {}),
-            })
-        for r in e.rels:
-            key = prop_body_key(e.name, r.name)
-            node_kinds[key] = "rel"
-            inv = find_inverse(model, r)
-            w.declare(key, {
-                "_P": 241 + (2 if r.optional else 0) + (1024 if r.ordered else 0),
-                "NSDestinationEntity": w.ref(f"ent:{r.dest}"),
-                "NSEntity": w.ref(f"ent:{e.name}"),
-                "NSDeleteRule": r.delete_rule,
-                "NSInverseRelationship": (w.ref(prop_body_key(r.inverse_entity, r.inverse_name))
-                                          if inv else None),
-                "_NSInverseRelationshipName": r.inverse_name,
-                "NSMaxCount": r.max_count,
-                "NSMinCount": r.min_count,
-                "NSPropertyName": r.name,
-                "NSRenamingIdentifier": r.renaming,
-                "_NSDestinationEntityName": r.dest,
-                **({"NSIsOptional": True} if r.optional else {}),
-                **({"NSIsOrdered": True} if r.ordered else {}),
-            })
+        for p in e.props:
+            ob = prop_obj[(e.name, p.name)]
+            ob.fields = attr_fields(e, p) if isinstance(p, Attr) else rel_fields(e, p)
 
     # fetch index objects
+    idx_obj = {}
     for e in model.entities:
         for ix in e.indexes:
-            for j, (pname, asc) in enumerate(ix.elements):
-                key = f"idxel:{e.name}:{ix.name}:{j}"
-                node_kinds[key] = "indexel"
-                w.declare(key, {
-                    "NSPropertyName": pname,
-                    "NSFetchIndexElementType": 0,
-                    "NSFetchIndexDescription": w.ref(f"idx:{e.name}:{ix.name}"),
-                    "NSAscending": asc,
-                })
-            key = f"idx:{e.name}:{ix.name}"
-            node_kinds[key] = "index"
-            w.declare(key, {
-                "NSIndexName": ix.name,
-                "NSPartialIndexPredicate": None,
-                "NSIndexElements": Arr([w.ref(f"idxel:{e.name}:{ix.name}:{j}")
-                                        for j in range(len(ix.elements))], mutable=False),
-                "NSEntity": w.ref(f"ent:{e.name}"),
-            })
+            idx = Ob("index", [])
+            els = []
+            for pname, asc in ix.elements:
+                els.append(Ob("indexel", [
+                    ("NSPropertyName", pname),
+                    ("NSFetchIndexElementType", 0),
+                    ("NSFetchIndexDescription", Cond(idx)),
+                    ("NSAscending", asc),
+                ]))
+            idx.fields = [
+                ("NSIndexName", ix.name),
+                ("NSPartialIndexPredicate", None),
+                ("NSIndexElements", Arr(els, mutable=False)),
+                ("NSEntity", Cond(ent_obj[e.name])),
+            ]
+            idx_obj[(e.name, ix.name)] = idx
 
-    # entities
     for e in model.entities:
-        key = f"ent:{e.name}"
-        node_kinds[key] = "entity"
-        body = {
-            "NSEntityName": e.name,
-            "NSClassNameForEntity": class_name(e),
-            "NSUserInfo": Dict(dict(e.user_info), mutable=bool(e.user_info)),
-            "NSSubentities": Dict({s.name: w.ref(f"ent:{s.name}")
-                                   for s in model.entities if s.parent == e.name}),
-            "NSVersionHashModifier": e.hash_modifier,
-            "NSProperties": Dict(
-                {p_name(at_or_rel): w.ref(prop_body_key(e.name, p_name(at_or_rel)))
-                 for at_or_rel in [*e.attrs, *e.rels]}),
-            "NSRenamingIdentifier": e.renaming,
-            "NSManagedObjectModel": w.ref("model"),
-            "NSSuperentity": None if not e.parent else w.ref(f"ent:{e.parent}"),
-        }
+        children = _sorted_names(s.name for s in model.entities if s.parent == e.name)
+        subs = _dict_in_order([(n, ent_obj[n]) for n in children], ns_mutable_order)
+        # Core Data fills the property dictionary attributes first, each group sorted by name
+        in_order = (sorted(e.attrs, key=lambda p: p.name.encode("utf-16-be"))
+                    + sorted(e.rels, key=lambda p: p.name.encode("utf-16-be")))
+        props = _dict_in_order([(p.name, prop_obj[(e.name, p.name)]) for p in in_order],
+                               ns_mutable_order)
+        f = [("NSEntityName", e.name), ("NSClassNameForEntity", class_name(e))]
         if e.abstract:
-            body["NSIsAbstract"] = True
+            f.append(("NSIsAbstract", True))
+        f += [
+            ("NSManagedObjectModel", Cond(model_obj)),
+            ("NSSuperentity", Cond(ent_obj[e.parent] if e.parent else None)),
+            ("NSSubentities", Dict(subs)),
+            ("NSProperties", Dict(props)),
+            ("NSUserInfo", user_info(e.user_info)),
+            ("NSVersionHashModifier", e.hash_modifier),
+            ("NSRenamingIdentifier", (e.element_id or e.name) if xcode < 27 else e.name),
+        ]
         if e.unique_tuples:
-            body["NSUniqueTuples"] = Arr(
-                [Arr([p for p in tup]) for tup in e.unique_tuples])
+            f.append(("NSUniqueTuples", Arr([Arr([p for p in tup]) for tup in e.unique_tuples])))
         if e.indexes:
-            body["NSFetchIndexDescriptions"] = Arr(
-                [w.ref(f"idx:{e.name}:{ix.name}") for ix in e.indexes])
+            f.append(("NSFetchIndexDescriptions",
+                      Arr([idx_obj[(e.name, ix.name)] for ix in e.indexes])))
             multi = [ix for ix in e.indexes if len(ix.elements) > 1]
-            body["NSCompoundIndexes"] = Arr(
-                [Arr([p for p, _ in ix.elements]) for ix in multi])
-        w.declare(key, body)
+            f.append(("NSCompoundIndexes", Arr([Arr([p for p, _ in ix.elements]) for ix in multi])))
+        ent_obj[e.name].fields = f
 
     # fetch request templates
+    fr_obj = {}
     for fr in model.fetch_requests:
-        key = f"fr:{fr.name}"
-        node_kinds[key] = "fetchrequest"
-        w.declare(key, {
-            "NSSortDescriptors": None,
-            "NSValuesToFetch": None,
-            "NSPredicate": parse_predicate(fr.predicate),
-            "NSEntity": w.ref(f"ent:{fr.entity}"),
-            "NSHasFetchRequestFlags": True,
-            "NSFetchRequestFlags": 30,
-            "NSResultType": 0,
-            "NSValuesToGroupBy": None,
-            "NSHavingPredicate": None,
-            "NSFetchOffset": 0,
-            "NSFetchLimit": 0,
-            "NSBatchSize": 0,
-            "NSRelationshipKeyPathsForPrefetching": None,
-            "NSAllocationType": 0,
-        })
+        fr_obj[fr.name] = Ob("fetchrequest", [
+            ("NSSortDescriptors", None),
+            ("NSValuesToFetch", None),
+            ("NSPredicate", parse_predicate(fr.predicate)),
+            ("NSEntity", Cond(ent_obj[fr.entity])),
+            ("NSHasFetchRequestFlags", True),
+            ("NSFetchRequestFlags", 30),
+            ("NSResultType", 0),
+            ("NSValuesToGroupBy", None),
+            ("NSHavingPredicate", None),
+            ("NSFetchOffset", 0),
+            ("NSFetchLimit", 0),
+            ("NSBatchSize", 0),
+            ("NSRelationshipKeyPathsForPrefetching", None),
+            ("NSAllocationType", 0),
+        ])
 
-    # model
-    node_kinds["model"] = "model"
-    model_body = {
-        "NSEntities": Dict({e.name: w.ref(f"ent:{e.name}") for e in model.entities}),
-        "CDMCompilerToolVersion": COMPILER_TOOL_VERSION,
-        "CDMCompilerXcodeVersion": COMPILER_XCODE_VERSION,
-        "NSFetchRequestTemplates": (Dict({fr.name: w.ref(f"fr:{fr.name}")})
-                                     if model.fetch_requests else None),
-        "NSVersionIdentifiers": SetArr([model.identifier]),
-    }
+    # entities are archived in the order of a dictionary that was filled twice (momc builds
+    # it, then Core Data copies it), each time from the sorted names
+    names = _sorted_names(ents_by_name)
+    ent_items = [(n, ent_obj[n]) for n in ns_mutable_order(ns_mutable_order(names))]
+    model_fields = [
+        ("NSEntities", Dict(ent_items)),
+        ("CDMCompilerToolVersion", stamp[0]),
+        ("CDMCompilerXcodeVersion", stamp[1]),
+    ]
     if model.configurations:
-        model_body["NSConfigurations"] = Dict(
-            {name: SetArr([w.ref(f"ent:{m}") for m in members])
-             for name, members in model.configurations})
-    w.declare("model", model_body)
-    return w.dump("model")
+        model_fields.append(("NSConfigurations", Dict(_dict_in_order(
+            [(name, SetArr([ent_obj[m] for m in members])) for name, members in model.configurations],
+            ns_mutable_order))))
+    model_fields += [
+        ("NSFetchRequestTemplates",
+         Dict(_dict_in_order([(n, o) for n, o in fr_obj.items()], ns_mutable_order))
+         if fr_obj else None),
+        ("NSVersionIdentifiers", SetArr([model.identifier])),
+    ]
+    model_obj.fields = model_fields
+    return archive_model(model_obj)
 
 
 def p_name(at_or_rel):
@@ -577,8 +1096,10 @@ def default_value(at):
         mant = int((whole or "0") + frac) if (whole + frac) else 0
         return Node("decimal", **{"NS.mantissa": mant.to_bytes(16, "little"),
                                   "NS.negative": neg, "NS.exponent": -len(frac),
-                                  "NS.length": max(1, (mant.bit_length() + 15) // 16),
-                                  "NS.compact": True, "NS.mantissa.bo": 1})
+                                  "NS.compact": True, "NS.mantissa.bo": 1,
+                                  "NS.length": max(1, (mant.bit_length() + 15) // 16)})
+    if isinstance(v, float):
+        return Box(v, width=4 if at.type == 600 else 8)
     return Box(v)  # NSNumber/NSString defaults go through encodeObject, like momc
 
 
@@ -671,8 +1192,8 @@ def _parse_atom(toks, i):
         die(f"expected comparison operator after {val!r}")
     op = toks[i + 1][1]
     rkind, rval = toks[i + 2]
-    lhs = Node("keypath", NSOperand=Node("self", NSExpressionType=1),
-               NSSelectorName="valueForKey:", NSExpressionType=3,
+    lhs = Node("keypath", NSSelectorName="valueForKey:",
+               NSOperand=Node("self", NSExpressionType=1), NSExpressionType=3,
                NSArguments=Arr([Node("keyspec", NSExpressionType=10, NSKeyPath=val)]))
     if rkind == "var":
         rhs = Node("variable", NSVariable=rval[1:], NSExpressionType=2)
@@ -688,12 +1209,12 @@ def _const(val, kind):
         return Node("constant", NSConstantValue=re.sub(r"\\(.)", r"\1", val[1:-1]),
                     NSExpressionType=0)
     if kind == "num":
-        return Node("constant", NSConstantValue=(float(val) if "." in val else int(val)),
+        return Node("constant", NSConstantValue=Box(float(val) if "." in val else int(val), tag="i"),
                     NSExpressionType=0)
     if val in ("YES", "true", "TRUE"):
-        return Node("constant", NSConstantValue=True, NSExpressionType=0)
+        return Node("constant", NSConstantValue=Box(True), NSExpressionType=0)
     if val in ("NO", "false", "FALSE"):
-        return Node("constant", NSConstantValue=False, NSExpressionType=0)
+        return Node("constant", NSConstantValue=Box(False), NSExpressionType=0)
     if val in ("NIL", "nil", "NULL", "null"):
         return Node("constant", NSConstantValue=None, NSConstantValueClassName=None,
                     NSExpressionType=0)
@@ -701,49 +1222,99 @@ def _const(val, kind):
 
 
 # ------------------------------------------- version hashes and plist bookkeeping
-# NSEntityDescription.versionHash is recomputed by Core Data at load time from the model
-# description, so models that decode identically hash identically at runtime. The copies in
-# VersionInfo.plist are computed the same way from the same inputs.
+# NSEntityDescription.versionHash, as Core Data computes it (read off the SHA-256 update
+# calls CoreData makes in -[NSEntityDescription _newVersionHashInStyle:] and the property
+# and relationship equivalents). VersionInfo.plist carries the very same per-entity digests.
+# What goes in, in order:
+#   property:     name, 2 flag bytes (optional = 0x01, derived = 0x04), versionHashModifier
+#   attribute:    property digest, attributeType (int32 LE), 0x01 if external binary storage,
+#                 0x01 if preserved after deletion
+#   relationship: property digest, destination entity name, inverse name (when there is one),
+#                 maxCount and minCount (int32 LE), 0x01 0x00 when ordered
+#   entity:       name, abstract byte, the parent entity's digest, the digest of every
+#                 non-transient property (inherited ones too) in name order, versionHashModifier,
+#                 then each uniqueness constraint as its names joined with "." (sorted)
+# Not hashed: class name, user info, default and min/max values, renaming identifiers
+# (elementID), delete rules, transient properties, indexes, scalar usage.
+
+def _u16key(s):
+    return s.encode("utf-16-be")
+
+
+def _prop_digest(p):
+    h = hashlib.sha256()
+    h.update(p.name.encode())
+    h.update(bytes([1 if p.optional else 0, 0]))
+    if p.hash_modifier:
+        h.update(p.hash_modifier.encode())
+    return h.digest()
+
+
+def _attr_digest(at):
+    h = hashlib.sha256()
+    h.update(_prop_digest(at))
+    h.update(at.type.to_bytes(4, "little"))
+    if at.external:
+        h.update(b"\x01")
+    if at.preserve:
+        h.update(b"\x01")
+    return h.digest()
+
+
+def _rel_digest(r):
+    h = hashlib.sha256()
+    h.update(_prop_digest(r))
+    h.update(r.dest.encode())
+    if r.inverse_name:
+        h.update(r.inverse_name.encode())
+    h.update(r.max_count.to_bytes(4, "little"))
+    h.update(r.min_count.to_bytes(4, "little"))
+    if r.ordered:
+        h.update(b"\x01\x00")
+    return h.digest()
+
+
+def entity_version_hash(model, ent):
+    ents = {e.name: e for e in model.entities}
+    h = hashlib.sha256()
+    h.update(ent.name.encode())
+    h.update(b"\x01" if ent.abstract else b"\x00")
+    chain = []
+    cur = ent
+    while cur.parent:
+        cur = ents[cur.parent]
+        chain.append(cur)
+    if ent.parent:
+        h.update(entity_version_hash(model, ents[ent.parent]))
+    props = []
+    for e in [ent, *chain]:
+        props += [(a.name, _attr_digest(a)) for a in e.attrs if not a.transient]
+        props += [(r.name, _rel_digest(r)) for r in e.rels if not r.transient]
+    for _, d in sorted(props, key=lambda x: _u16key(x[0])):
+        h.update(d)
+    if ent.hash_modifier:
+        h.update(ent.hash_modifier.encode())
+    for c in sorted(".".join(t) for t in ent.unique_tuples):
+        h.update(c.encode())
+    return h.digest()
+
 
 def plist_hashes(model):
     return {e.name: entity_version_hash(model, e) for e in model.entities}
 
 
-def entity_version_hash(model, ent):
-    ents = {e.name: e for e in model.entities}
-
-    def h(s):
-        b = hashlib.sha256(s.encode()).digest()
-        return b
-
-    parts = [ent.name, ent.class_name, "1" if ent.abstract else "0",
-             ent.hash_modifier or "", ent.renaming]
-    for s in sorted(x.name for x in ents.values() if x.parent == ent.name):
-        parts.append(f"subentity:{s}:{entity_version_hash(model, ents[s]).hex()}")
-    for p in [*ent.attrs, *ent.rels]:
-        if isinstance(p, Attr):
-            parts.append(f"attr:{p.name}:{p.type}:{int(p.optional)}:{int(p.transient)}:"
-                         f"{int(p.external)}:{repr(p.default)}:{p.transformer or ''}:"
-                         f"{p.custom_class or ''}")
-        else:
-            parts.append(f"rel:{p.name}:{p.dest}:{p.inverse_entity}.{p.inverse_name or ''}:"
-                         f"{int(p.to_many)}:{int(p.ordered)}:{p.min_count}:{p.max_count}:"
-                         f"{p.delete_rule}:{int(p.optional)}")
-    for tup in ent.unique_tuples:
-        parts.append("unique:" + ",".join(tup))
-    return h("\n".join(parts))
-
-
 def model_checksum(model):
-    payload = model.name + "\n" + model.identifier + "\n" + "\n".join(
-        f"{e.name}:{entity_version_hash(model, e).hex()}" for e in model.entities)
-    return base64.b64encode(hashlib.sha256(payload.encode()).digest()).decode()
+    """The version checksum: SHA-256 over the entity digests, in entity-name order."""
+    hs = plist_hashes(model)
+    payload = b"".join(hs[n] for n in sorted(hs, key=_u16key))
+    return base64.b64encode(hashlib.sha256(payload).digest()).decode()
 
 
 # ------------------------------------------------------------------ diagnostics
 
 def model_warnings(opts, model):
-    vd = str(model.dir)
+    vd = os.path.abspath(model.dir)
+    has_children = {e.parent for e in model.entities if e.parent}
     for e in model.entities:
         for at in e.attrs:
             if at.type == 1800 and not at.transformer:
@@ -751,20 +1322,33 @@ def model_warnings(opts, model):
                      f"{e.name}.{at.name} is using a nil or insecure value transformer. Please "
                      "switch to NSSecureUnarchiveFromDataTransformerName or a custom "
                      "NSValueTransformer subclass of NSSecureUnarchiveFromDataTransformer")
+        if e.abstract and e.name not in has_children:
+            warn(opts, vd, e.name, f"abstract entity {e.name} has no children", 1)
         for r in e.rels:
+            who = f"{e.name}.{r.name}"
+            if r.delete_rule == DELETE_RULES["no action"]:
+                warn(opts, vd, who, f"Setting the No Action Delete Rule on {who} may result in "
+                                    "relationships to deleted objects", 7)
+            if not r.to_many and r.max_count > 1:
+                warn(opts, vd, who, f"{who} relationship is to-one, but has a maximum count "
+                                    "greater than one")
             if not r.inverse_name:
-                warn(opts, vd, f"{e.name}.{r.name}",
-                     f"{e.name}.{r.name} should have an inverse")
+                if r.to_many:
+                    warn(opts, vd, who, f"{who} does not have an inverse; this is an advanced "
+                                        "setting (no object can be in multiple destinations "
+                                        "for a specific relationship)", 7)
+                else:
+                    warn(opts, vd, who, f"{who} should have an inverse")
 
 
 _WARNED = set()
 
 
-def warn(opts, path, prop, msg):
+def warn(opts, path, prop, msg, category=2):
     if opts["no_warnings"] or msg in _WARNED:
         return  # momc emits each distinct warning once per compile
     _WARNED.add(msg)
-    print(f"{path}:{prop}: warning: {msg} [2]", file=sys.stderr)
+    print(f"{path}:{prop}: warning: {msg} [{category}]", file=sys.stderr)
 
 
 # ---------------------------------------------------------------------- compile
@@ -785,15 +1369,43 @@ def compile_mode(opts):
         (outdir / f"{m.name}.mom").write_bytes(build_mom_data(m, opts))
         hashes[m.name] = plist_hashes(m)
         sums[m.name] = model_checksum(m)
-        print(f"{src}: note: Model {m.name} version checksum: {sums[m.name]}", file=sys.stderr)
+        print(f"{m.dir.name}: note: Model {m.name} version checksum: {sums[m.name]}", file=sys.stderr)
         model_warnings(opts, m)
-    version_info = {
-        "NSManagedObjectModel_VersionChecksums": sums,
-        "NSManagedObjectModel_VersionHashes": hashes,
-        "NSManagedObjectModel_CurrentVersionName": cur,
-    }
-    with open(outdir / "VersionInfo.plist", "wb") as f:
-        plistlib.dump(version_info, f, fmt=plistlib.FMT_BINARY)
+    (outdir / "VersionInfo.plist").write_bytes(version_info_plist(models, hashes, sums, cur))
+
+
+def version_info_plist(models, hashes, sums, cur):
+    """VersionInfo.plist in the byte layout CoreFoundation gives Apple's momc."""
+    # Entity names of seven characters or fewer are tagged pointers, one object per value;
+    # longer ones are a new object at every use, and so is every digest. A version name is one
+    # object for its two dictionary keys when it is a tagged string of six characters or more,
+    # and two otherwise (the current version name is always a third). Fitted to 29 version
+    # names Apple's momc was run on; three of them (Zeta, Model3, Capture) go the other way.
+    shared = {}
+
+    def name(s):
+        if len(s) <= 7 and s.isascii():
+            return shared.setdefault(s, PStr(s))
+        return PStr(s)
+
+    names = _sorted_names(m.name for m in models)
+    ver_order = ns_immutable_order(names[::-1])
+    ver_keys = {v: name(v) if len(v) >= 6 and len(v) <= 7 else PStr(v) for v in ver_order}
+    checks = PDict([(ver_keys[v], PStr(sums[v])) for v in ver_order])
+    per_version = []
+    for v in ver_order:
+        model = next(m for m in models if m.name == v)
+        ent_names = _sorted_names(e.name for e in model.entities)
+        mom_order = ns_mutable_order(ns_mutable_order(ent_names))
+        key = ver_keys[v] if is_tagged_string(v) and len(v) >= 6 else PStr(v)
+        per_version.append((key, PDict([(name(e), PData(hashes[v][e]))
+                                        for e in ns_immutable_order(ns_immutable_order(mom_order))])))
+    top_pairs = {"NSManagedObjectModel_VersionChecksums": checks,
+                 "NSManagedObjectModel_VersionHashes": PDict(per_version)}
+    if cur is not None:
+        top_pairs = {"NSManagedObjectModel_CurrentVersionName": PStr(cur), **top_pairs}
+    order = ns_mutable_order(list(top_pairs))
+    return cf_binary_plist(PDict([(PStr(k), top_pairs[k]) for k in order]))
 
 
 # ----------------------------------------------------------------------- codegen

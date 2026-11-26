@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23231" systemVersion="23H124" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Par2" syncable="YES">
+        <attribute name="m" attributeType="String"/>
+    </entity>
+    <entity name="Chi3" parentEntity="Par2" syncable="YES">
+        <attribute name="z" attributeType="String"/>
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="Chi4" parentEntity="Par2" versionHashModifier="cm" syncable="YES">
+        <attribute name="b" attributeType="String"/>
+        <relationship name="c" destinationEntity="Par2" optional="YES" maxCount="1" deletionRule="Nullify"/>
+    </entity>
+    <entity name="U1" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+        <attribute name="b" attributeType="String"/>
+<uniquenessConstraints><uniquenessConstraint><constraint value="b"/><constraint value="a"/></uniquenessConstraint></uniquenessConstraints>    </entity>
+    <entity name="U2" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+        <attribute name="b" attributeType="String"/>
+<uniquenessConstraints><uniquenessConstraint><constraint value="b"/></uniquenessConstraint><uniquenessConstraint><constraint value="a"/></uniquenessConstraint></uniquenessConstraints>    </entity>
+    <entity name="U3" versionHashModifier="um" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+        <attribute name="b" attributeType="String"/>
+<uniquenessConstraints><uniquenessConstraint><constraint value="a"/></uniquenessConstraint></uniquenessConstraints>    </entity>
+    <entity name="U4" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+        <attribute name="b" attributeType="String"/>
+        <attribute name="c" attributeType="String"/>
+<uniquenessConstraints><uniquenessConstraint><constraint value="c"/><constraint value="a"/></uniquenessConstraint><uniquenessConstraint><constraint value="b"/></uniquenessConstraint><uniquenessConstraint><constraint value="a"/><constraint value="b"/></uniquenessConstraint></uniquenessConstraints>    </entity>
+    <entity name="M1" syncable="YES">
+        <attribute name="z" attributeType="String"/>
+        <relationship name="a" destinationEntity="M1" optional="YES" maxCount="1" deletionRule="Nullify"/>
+        <attribute name="m" attributeType="String"/>
+        <relationship name="b" destinationEntity="M1" toMany="YES" deletionRule="Nullify"/>
+    </entity>
+    <entity name="M2" syncable="YES">
+        <attribute name="x" optional="YES" versionHashModifier="am" attributeType="String"/>
+    </entity>
+    <entity name="M3" syncable="YES">
+        <attribute name="x" optional="YES" transient="YES" attributeType="String"/>
+        <attribute name="y" attributeType="String"/>
+    </entity>
+    <entity name="AbsP" isAbstract="YES" syncable="YES">
+        <attribute name="p" attributeType="String"/>
+    </entity>
+    <entity name="AbsC" parentEntity="AbsP" syncable="YES">
+        <attribute name="q" attributeType="String"/>
+    </entity>
+    <entity name="D1" syncable="YES">
+        <attribute name="a" attributeType="Decimal" defaultValueString="1.5"/>
+    </entity>
+    <entity name="Ob" syncable="YES">
+        <attribute name="a" attributeType="Binary" preserveAfterDeletion="YES"/>
+    </entity>
+    <entity name="Exo" syncable="YES">
+        <attribute name="a" attributeType="Binary" allowsExternalBinaryDataStorage="YES" optional="YES"/>
+    </entity>
+</model>
