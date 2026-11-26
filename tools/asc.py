@@ -163,6 +163,18 @@ def stamp(app_dir, build_number):
             bundle_info.setdefault("UIDeviceFamily", info.get("UIDeviceFamily", [1, 2]))
         with info_path.open("wb") as f:
             plistlib.dump(bundle_info, f, fmt=plistlib.FMT_BINARY)
+    # A package resource bundle (BNDL) at the root gets the build's keys too, but no
+    # CFBundleVersion: Xcode writes none in one.
+    for info_path in sorted(Path(app_dir).glob("*.bundle/Info.plist")):
+        with info_path.open("rb") as f:
+            bundle_info = plistlib.load(f)
+        if bundle_info.get("CFBundlePackageType") != "BNDL":
+            continue
+        bundle_info.update({k: v for k, v in keys.items() if k != "CFBundleVersion"})
+        if "BUILD_MACHINE_OS_BUILD" in os.environ:
+            bundle_info.setdefault("BuildMachineOSBuild", os.environ["BUILD_MACHINE_OS_BUILD"])
+        with info_path.open("wb") as f:
+            plistlib.dump(bundle_info, f, fmt=plistlib.FMT_BINARY)
     # The Linux link writes the deployment target into LC_BUILD_VERSION's sdk field; App Store
     # processing reads the SDK version from there (ITMS-90725). Record the SDK actually used.
     sdk_raw = sum(int(p) << s for p, s in zip((settings["Version"].split(".") + ["0", "0"])[:3], (16, 8, 0)))
