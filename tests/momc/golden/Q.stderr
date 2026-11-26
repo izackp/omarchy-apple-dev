@@ -1,0 +1,4 @@
+Q.xcdatamodel: note: Model Q version checksum: WcWZnTgXUwnY5d2IxgVCTyTmYsaPAY+8WTm5I7PQV6U=
+SRC/Q.xcdatamodeld/Q.xcdatamodel:Chi4.c: warning: Chi4.c should have an inverse [2]
+SRC/Q.xcdatamodeld/Q.xcdatamodel:M1.a: warning: M1.a should have an inverse [2]
+SRC/Q.xcdatamodeld/Q.xcdatamodel:M1.b: warning: M1.b does not have an inverse; this is an advanced setting (no object can be in multiple destinations for a specific relationship) [7]

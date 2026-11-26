@@ -1747,3 +1747,25 @@ processing rejects. `tools/car_check.py` now enforces the Apple-visible rules be
 passing control is the car Xcode's actool writes from the same catalog, not an Apple-accepted
 upload. Detail and every command are in `receipts/2026-10-14-icecubes-assets-car.md`.
 
+
+**70. `tools/momc` writes Xcode 26.6's `.mom` and `VersionInfo.plist` byte for byte, but not the
+`.omo`.** Compared on a Mac with Apple's momc 24902 (the model of Capture QR-Dev, five versions;
+Capture, CapturePro, the Dashboard's StudioApp, RestKit's and Sentry's models; seven synthetic
+models in `tests/momc` covering every attribute type, default, relationship option, inheritance,
+constraint, index, configuration and fetch request): every `.mom` is identical, and so is every
+`VersionInfo.plist` except those of several versions whose directory lists them in another order.
+The causes of the 20% size gap were all in the plist, none in the model: CoreFoundation's writer
+gives every UID, boolean and container its own object and shares a string only when it is the same
+pointer (so a UID stored twice is a second, unreferenced object), and NSKeyedArchiver writes an
+object's keys in the order a Foundation hash table enumerates them. `ns_mutable_order` reproduces
+that table (`CFStringHash` modulo the prime of its capacity, linear probing, a rehash in bucket order
+once the count passes the capacity) and fits every dictionary of every model above. The version
+hashes in `VersionInfo.plist` are the runtime `entityVersionHash` values and the checksum is the
+SHA-256 of them in entity-name order; the old code invented its own hash. The `.omo` ("momv2") is
+loaded by Core Data in preference to the `.mom` of the current version (swap the `.mom` and nothing
+changes until the `.omo` is deleted), is built from process memory with 0xdeadbeef fill, and is not
+reproduced; without it the `.mom` loads to the same entities and the same runtime hashes
+(`hash.swift`, 34 entities over 5 versions). Left over: validation (min, max, regex) and derived
+attributes are not compiled and now warn; the entity renaming identifier of an Xcode 27 SDK stays
+the entity name, as before, while 26.x uses `elementID`; an entity without `representedClassName`
+(or with `NSManagedObject`) is stored as nil, not as its own name.
