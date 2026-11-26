@@ -148,13 +148,16 @@ def stamp(app_dir, build_number):
         bundle_info.setdefault("CFBundleSupportedPlatforms", ["iPhoneOS"])
         if "BUILD_MACHINE_OS_BUILD" in os.environ:
             bundle_info.setdefault("BuildMachineOSBuild", os.environ["BUILD_MACHINE_OS_BUILD"])
+        # Every bundle, the app too: Xcode building for arm64 only writes arm64 in place of an
+        # armv7 the target's Info.plist still lists (projects from the 32-bit days do), and
+        # App Store Connect rejects a 64-bit binary without it (ITMS-90502).
+        caps = bundle_info.get("UIRequiredDeviceCapabilities", [])
+        if isinstance(caps, list) and "arm64" not in caps:
+            bundle_info["UIRequiredDeviceCapabilities"] = [c for c in caps if c != "armv7"] + ["arm64"]
         if info is None:
             info = bundle_info
         else:
             bundle_info["CFBundleShortVersionString"] = info["CFBundleShortVersionString"]
-            caps = bundle_info.get("UIRequiredDeviceCapabilities", [])
-            if isinstance(caps, list) and "arm64" not in caps:
-                bundle_info["UIRequiredDeviceCapabilities"] = [*caps, "arm64"]
             # Extensions inherit the app's device family when the target does
             # not set TARGETED_DEVICE_FAMILY (the generator writes it there).
             bundle_info.setdefault("UIDeviceFamily", info.get("UIDeviceFamily", [1, 2]))
@@ -1012,6 +1015,10 @@ def _check_info_plist(check, app, info):
         check(bool(found), f"UIMainStoryboardFile '{name}' is compiled in the bundle (ITMS-90029)")
     families = info.get("UIDeviceFamily", [])
     check(bool(families) and set(families) <= {1, 2}, f"UIDeviceFamily {families} has only iPhone/iPad (ITMS-90100)")
+    caps = info.get("UIRequiredDeviceCapabilities", [])
+    # A list of names, or a dictionary of name to required (true) or excluded (false).
+    has_arm64 = caps.get("arm64") is True if isinstance(caps, dict) else "arm64" in caps
+    check(has_arm64, f"UIRequiredDeviceCapabilities {caps} has arm64 (ITMS-90502)")
     ipad = 2 in families
     if ipad and not info.get("UIRequiresFullScreen"):
         check(IPAD_ORIENTATIONS <= set(info.get("UISupportedInterfaceOrientations~ipad", [])),

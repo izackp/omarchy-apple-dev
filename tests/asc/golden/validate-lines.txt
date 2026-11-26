@@ -13,6 +13,7 @@ ok   Info.plists have no unresolved $(...) placeholders
 ok   LC_BUILD_VERSION iOS minos (17, 0, 0) <= MinimumOSVersion 17.0
 ok   LC_BUILD_VERSION sdk (26, 0, 0) is iOS 26 or later (ITMS-90725)
 ok   UIDeviceFamily [1] has only iPhone/iPad (ITMS-90100)
+ok   UIRequiredDeviceCapabilities ['arm64'] has arm64 (ITMS-90502)
 ok   app extensions carry no Frameworks/ (ITMS-90206)
 ok   arm64 MH_EXECUTE
 ok   built against the device SDK: iphoneos27.0
