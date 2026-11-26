@@ -15,14 +15,18 @@ let package = Package(
         // macosx platform compiles with macOS 26's 13-attribute
         // rendition-key schema so AppKit resolves symbols and images (60). izackp's fork adds
         // template-rendering-intent on PNG imagesets (renditionFlags 0x8, as Xcode writes), without
-        // which a template PNG tab bar icon stays untinted.
-        .package(url: "https://github.com/izackp/AssetKit", revision: "39496d779f6539f84364452e52adc61c689d03d1"),
+        // which a template PNG tab bar icon stays untinted. 644c971 adds Xcode 26.6
+        // parity on P3 sources recognised by their ICC colorants, gray SVG rasters and unscaled PNG imagesets.
+        .package(url: "https://github.com/izackp/AssetKit", revision: "644c971e1aa0859fb273cdd078cfdaac3d3466b1"),
         .package(url: "https://github.com/tayloraswift/swift-png", from: "4.5.0"),
     ],
     targets: [
+        // The system zlib, for the deflate of CgBI PNGs (actool --compress-pngs).
+        .systemLibrary(name: "CZlib", path: "Sources/CZlib"),
         .target(
             name: "DarwinAssets",
             dependencies: [
+                "CZlib",
                 .product(name: "AssetKit", package: "AssetKit"),
                 .product(name: "PNG", package: "swift-png"),
             ]

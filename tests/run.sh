@@ -26,6 +26,9 @@ fi
 echo "== tools/xcodeproj2xtool.py fixture golden"
 bash tests/xcodeproj2xtool/golden-fixture.sh || fail=1
 
+echo "== actool classic appiconset vs Xcode 26.6 (skips without a built actool; set ACTOOL)"
+bash tests/actool/classic-icon.sh || fail=1
+
 echo "== tools/asc.py validate golden"
 python3 tests/asc/golden-validate.py || fail=1
 

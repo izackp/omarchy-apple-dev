@@ -106,6 +106,8 @@ let appIcon = option("--app-icon")
 let alternateAppIcons = Set(options["--alternate-app-icon"] ?? [])
 let includeAllAppIcons = options["--include-all-app-icons"] != nil
 let standaloneLoose = option("--standalone-icon-behavior") != "none"
+// actool --compress-pngs: loose PNG files are written as CgBI (Apple's iPhone-optimized PNG).
+let compressPNGs = options["--compress-pngs"] != nil
 let prepared = try CatalogMerge.prepare(
     inputs, appIcon: appIcon, alternateAppIcons: alternateAppIcons,
     includeAllAppIcons: includeAllAppIcons)
@@ -152,7 +154,18 @@ if result.renditionCount > 0 {
 }
 
 var partial: [String: Any] = [:]
-if let icon = singleSizeBundle ?? result.appIconBundle, appIcon == icon.primaryIconName {
+// A classic appiconset on iOS 11 or later: Xcode's two loose files and its plist shape, not AssetKit's
+// full set (see ClassicAppIcon). Single-size and Icon Composer icons keep their own bundles.
+var appIconBundle = singleSizeBundle ?? result.appIconBundle
+if singleSizeBundle == nil, iconComposer == nil, let name = appIcon, appIconBundle != nil,
+   option("--platform") ?? "iphoneos" == "iphoneos",
+   ClassicAppIcon.appliesTo(deploymentTarget: option("--minimum-deployment-target") ?? "17.0"),
+   let classic = try ClassicAppIcon.bundle(catalog: source, name: name, compress: compressPNGs) {
+    var classic = classic
+    classic.alternateIconNames = appIconBundle?.alternateIconNames ?? []
+    appIconBundle = classic
+}
+if let icon = appIconBundle, appIcon == icon.primaryIconName {
     var additions = icon.infoPlistAdditions
     // CFBundleAlternateIcons: Apple lists every compiled alternate icon with
     // just its CFBundleIconName (IceCubes oracle partial.plist), inside both
