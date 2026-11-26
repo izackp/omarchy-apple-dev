@@ -2490,6 +2490,12 @@ class Generator:
                 f.write("ALTERNATE_APP_ICONS=" + shlex.quote(" ".join(self.alternate_icon_names)) + "\n")
             if (self.setting(layers, "ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS") or "").upper() == "YES":
                 f.write("INCLUDE_ALL_APP_ICONS=YES\n")
+            # actool --accent-color: Xcode passes it when the target sets
+            # ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME, and actool then
+            # writes NSAccentColorName into the partial Info.plist.
+            accent = self.setting(layers, "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME")
+            if accent:
+                f.write(f"ACCENT_COLOR={shlex.quote(accent)}\n")
             standalone = self.setting(layers, "ASSETCATALOG_COMPILER_STANDALONE_ICON_BEHAVIOR")
             if standalone and standalone != "default":
                 f.write(f"STANDALONE_ICON_BEHAVIOR={shlex.quote(standalone)}\n")
