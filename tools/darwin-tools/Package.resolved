@@ -1,12 +1,12 @@
 {
-  "originHash" : "1a785c77a4b88a87ab41b5339563ea8a9a10469de1b88892253bd89b5b77680d",
+  "originHash" : "c90503f940e7044c0d4889ffce453103f442f69666562664444180ab0e844136",
   "pins" : [
     {
       "identity" : "assetkit",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/izackp/AssetKit",
       "state" : {
-        "revision" : "644c971e1aa0859fb273cdd078cfdaac3d3466b1"
+        "revision" : "4258a49dc8d79cb4151c854a4b49661af19f487d"
       }
     },
     {

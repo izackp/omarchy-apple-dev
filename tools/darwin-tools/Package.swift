@@ -17,7 +17,9 @@ let package = Package(
         // template-rendering-intent on PNG imagesets (renditionFlags 0x8, as Xcode writes), without
         // which a template PNG tab bar icon stays untinted. 644c971 adds Xcode 26.6
         // parity on P3 sources recognised by their ICC colorants, gray SVG rasters and unscaled PNG imagesets.
-        .package(url: "https://github.com/izackp/AssetKit", revision: "644c971e1aa0859fb273cdd078cfdaac3d3466b1"),
+        // 4258a49 adds Xcode 26.6's deepmap2 imageset compression, its rendition keys for SVG, PNG and
+        // colorset sources, its name identifiers, and its atlas packing of small images.
+        .package(url: "https://github.com/izackp/AssetKit", revision: "4258a49dc8d79cb4151c854a4b49661af19f487d"),
         .package(url: "https://github.com/tayloraswift/swift-png", from: "4.5.0"),
     ],
     targets: [
