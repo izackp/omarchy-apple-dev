@@ -1,0 +1,17 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk",
+  "--iphoneos-deployment-target",
+  "16.6",
+  "--module",
+  "M",
+  "--swift-version",
+  "5"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/Base+CoreDataClass.h\nOUT/Base+CoreDataClass.m\nOUT/Base+CoreDataProperties.h\nOUT/Base+CoreDataProperties.m\nOUT/Kid+CoreDataClass.h\nOUT/Kid+CoreDataClass.m\nOUT/Kid+CoreDataProperties.h\nOUT/Kid+CoreDataProperties.m\nOUT/Pet+CoreDataClass.h\nOUT/Pet+CoreDataClass.m\nOUT/Pet+CoreDataProperties.h\nOUT/Pet+CoreDataProperties.m\nOUT/Cat+CoreDataProperties.h\nOUT/Cat+CoreDataProperties.m\nOUT/Modc+CoreDataClass.h\nOUT/Modc+CoreDataClass.m\nOUT/Modc+CoreDataProperties.h\nOUT/Modc+CoreDataProperties.m\nOUT/oc+CoreDataModel.h\nOUT/oc+CoreDataModel.m\n",
+ "stderr": "",
+ "model": "oc.xcdatamodeld"
+}

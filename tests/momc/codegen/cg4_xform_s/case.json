@@ -1,0 +1,17 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk",
+  "--iphoneos-deployment-target",
+  "16.6",
+  "--module",
+  "M",
+  "--swift-version",
+  "5"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "xform_s.xcdatamodeld"
+}

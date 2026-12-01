@@ -1,0 +1,13 @@
+{
+ "args": [
+  "--macosx-deployment-target",
+  "13.0",
+  "--module",
+  "My-App"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "g248.xcdatamodeld"
+}

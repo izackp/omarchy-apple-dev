@@ -1,0 +1,17 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.5.sdk",
+  "--watchos-deployment-target",
+  "9.0",
+  "--module",
+  "M",
+  "--swift-version",
+  "5"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "watch_sw.xcdatamodeld"
+}

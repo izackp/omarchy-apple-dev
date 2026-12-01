@@ -1,0 +1,3 @@
+cdtool: Failed to parse model XML with failure reason Unable to parse the format string "a"
+cdtool hash unarchiving error: The data isn’t in the correct format.
+@SRC@/probe-y21.xcdatamodeld/y21.xcdatamodel:: error: cdtool cannot compile [0]

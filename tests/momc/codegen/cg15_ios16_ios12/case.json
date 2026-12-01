@@ -1,0 +1,15 @@
+{
+ "args": [
+  "--iphoneos-deployment-target",
+  "16.6",
+  "--iphoneos-deployment-target",
+  "12.0",
+  "--swift-version",
+  "5"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "ios16_ios12.xcdatamodeld"
+}

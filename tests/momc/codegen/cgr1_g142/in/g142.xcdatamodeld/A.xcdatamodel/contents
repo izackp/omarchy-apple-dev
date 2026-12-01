@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="11117" systemVersion="23A344" minimumToolsVersion="Xcode 12.0">
+<entity name="Log" representedClassName="Log" syncable="YES" codeGenerationType="class"><relationship name="class_" optional="YES" deletionRule="Nullify" destinationEntity="Shop" maxCount="1"/><relationship name="value2" optional="YES" deletionRule="Nullify" destinationEntity="Y2" toMany="YES" ordered="YES"/></entity>
+<entity name="Shop" representedClassName="Shop" syncable="YES" codeGenerationType="class"><relationship name="alpha" optional="YES" deletionRule="Nullify" destinationEntity="Shop" maxCount="1"/></entity>
+<entity name="Y2" representedClassName="Y2" syncable="YES" codeGenerationType="none"><attribute name="_u6" attributeType="Transformable" /><attribute name="delta" attributeType="Integer 16" /><attribute name="info" attributeType="Integer 16" optional="YES" usesScalarValueType="YES"/><attribute name="NSThing" attributeType="Decimal" /></entity>
+<entity name="Photo" representedClassName="Photo" syncable="YES" codeGenerationType="none"><attribute name="y" attributeType="Binary" /><relationship name="gamma" optional="YES" deletionRule="Nullify" destinationEntity="Shop" maxCount="1"/></entity>
+</model>

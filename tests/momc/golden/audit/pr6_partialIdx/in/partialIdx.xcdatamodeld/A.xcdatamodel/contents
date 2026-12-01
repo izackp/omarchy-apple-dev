@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" >
+<entity name="E" representedClassName="E" syncable="YES" ><attribute name="a" optional="YES" attributeType="String"/><attribute name="b" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/><fetchIndex name="byA" partialIndexPredicate="b &gt; 3"><fetchIndexElement property="a" type="Binary" order="ascending"/></fetchIndex></entity>
+</model>

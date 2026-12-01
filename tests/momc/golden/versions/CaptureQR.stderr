@@ -1,0 +1,8 @@
+CapV1b.xcdatamodel: note: Model CapV1b version checksum: cqh7rsISiQnGDDCgfVIcr3LeRCKmXDlYGiW/w/eWPZE=
+CapV3.xcdatamodel: note: Model CapV3 version checksum: cvY2kk/E9IgRRm4DOfZA7du3q2cPFooF88j18LYJvAk=
+CapV2.xcdatamodel: note: Model CapV2 version checksum: p6wdxzKn+LH5WaGoSfNwzh0kMrNW5VF0qBNhVEWTh/g=
+Cap.xcdatamodel: note: Model Cap version checksum: jpncaAdsifsaVyaLAwUxw6gU6jQ/eX5GUCzvcOR6VwQ=
+CapV2b.xcdatamodel: note: Model CapV2b version checksum: GbyDQ/ARIcuYZbxASQYA/AfT3l7T4d1u3XnLOBxl2mM=
+@SRC@/Cap.xcdatamodel:Gallery.gradeList: warning: Gallery.gradeList does not have an inverse; this is an advanced setting (no object can be in multiple destinations for a specific relationship) [7]
+@SRC@/Cap.xcdatamodel:Gallery.periodList: warning: Gallery.periodList does not have an inverse; this is an advanced setting (no object can be in multiple destinations for a specific relationship) [7]
+@SRC@/Cap.xcdatamodel:Gallery.teacherList: warning: Gallery.teacherList does not have an inverse; this is an advanced setting (no object can be in multiple destinations for a specific relationship) [7]

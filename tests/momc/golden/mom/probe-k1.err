@@ -1,0 +1,2 @@
+@SRC@/probe-k1.xcdatamodeld/k1.xcdatamodel:Location: error: Composite Attributes feature requires iOS deployment target 17.0 or later [4]
+@SRC@/probe-k1.xcdatamodeld/k1.xcdatamodel:Location: warning: A composite type must have one or more elements. [9]

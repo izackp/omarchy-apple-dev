@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="6252" systemVersion="23A344" minimumToolsVersion="Xcode 8.0" sourceLanguage="Objective-C">
+<entity name="Thing" representedClassName="NSManagedObject" syncable="YES" codeGenerationType="category"><attribute name="name" attributeType="Binary" /><relationship name="NSThing" optional="YES" deletionRule="Nullify" destinationEntity="Thing" maxCount="1"/><relationship name="alpha" optional="YES" deletionRule="Nullify" destinationEntity="Thing" maxCount="1"/></entity>
+</model>

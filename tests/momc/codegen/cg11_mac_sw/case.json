@@ -1,0 +1,17 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+  "--macosx-deployment-target",
+  "13.0",
+  "--module",
+  "M",
+  "--swift-version",
+  "5"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "mac_sw.xcdatamodeld"
+}

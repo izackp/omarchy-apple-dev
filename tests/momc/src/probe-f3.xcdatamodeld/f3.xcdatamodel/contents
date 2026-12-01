@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="E" representedClassName="E" syncable="YES" codeGenerationType="class">
+        <attribute name="a" optional="YES" attributeType="String"/>
+        <fetchedProperty name="fp" optional="YES"><fetchRequest name="fetchedPropertyFetchRequest" entity="E" predicateString="a == $FETCH_SOURCE.a"/></fetchedProperty>
+        <fetchedProperty name="gp" optional="YES"><fetchRequest name="fetchedPropertyFetchRequest" entity="E" predicateString="a != $FETCH_SOURCE.a"/></fetchedProperty>
+    </entity>
+</model>

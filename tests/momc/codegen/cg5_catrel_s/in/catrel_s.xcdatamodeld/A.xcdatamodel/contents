@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" >
+<entity name="C" representedClassName="C" syncable="YES" codeGenerationType="category"><relationship name="r" deletionRule="Nullify" destinationEntity="D" optional="YES" maxCount="1"/><relationship name="m" deletionRule="Nullify" destinationEntity="D" optional="YES" toMany="YES"/><attribute name="t" attributeType="Transformable" customClassName="Foo.Bar"/><relationship name="s" deletionRule="Nullify" destinationEntity="C" optional="YES" maxCount="1"/></entity><entity name="D" representedClassName="D" syncable="YES" codeGenerationType="class"><attribute name="a" attributeType="String" optional="YES"/></entity>
+</model>

@@ -1,0 +1,3 @@
+SRC/t1o/T1o.xcdatamodel:A.a1100: error: UUID Attributes feature requires Xcode 9.0 model file format or later [4]
+SRC/t1o/T1o.xcdatamodel:A.a1200: error: URI Attributes feature requires Xcode 9.0 model file format or later [4]
+SRC/t1o/T1o.xcdatamodel:A.a1800: warning: A.a1800 is using a nil or insecure value transformer. Please switch to NSSecureUnarchiveFromDataTransformerName or a custom NSValueTransformer subclass of NSSecureUnarchiveFromDataTransformer [2]

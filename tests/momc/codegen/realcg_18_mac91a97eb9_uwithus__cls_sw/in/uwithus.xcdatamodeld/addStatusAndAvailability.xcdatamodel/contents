@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="3401" systemVersion="13B42" minimumToolsVersion="Automatic" macOSVersion="Automatic" iOSVersion="Automatic">
+    <entity codeGenerationType="class" name="Child" representedClassName="Child" parentEntity="RemoteObject" syncable="YES">
+        <attribute name="color" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="firstName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="lastAvailable" optional="YES" attributeType="Date" syncable="YES"/>
+        <attribute name="lastName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="photo" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="statusMessage" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="connectedChildrenInverse" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Family" inverseName="connectedChildren" inverseEntity="Family" syncable="YES"/>
+        <relationship name="family" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Family" inverseName="children" inverseEntity="Family" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="Family" representedClassName="Family" parentEntity="RemoteObject" syncable="YES">
+        <attribute name="name" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="children" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Child" inverseName="family" inverseEntity="Child" syncable="YES"/>
+        <relationship name="connectedChildren" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Child" inverseName="connectedChildrenInverse" inverseEntity="Child" syncable="YES"/>
+        <relationship name="connectedFamilyInverse" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="FamilyConnection" inverseName="connectedFamily" inverseEntity="FamilyConnection" syncable="YES"/>
+        <relationship name="familyConnections" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="FamilyConnection" inverseName="family" inverseEntity="FamilyConnection" syncable="YES"/>
+        <relationship name="users" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="User" inverseName="family" inverseEntity="User" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="FamilyConnection" representedClassName="FamilyConnection" parentEntity="RemoteObject" syncable="YES">
+        <relationship name="connectedFamily" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Family" inverseName="connectedFamilyInverse" inverseEntity="Family" syncable="YES"/>
+        <relationship name="family" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Family" inverseName="familyConnections" inverseEntity="Family" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="RemoteObject" representedClassName="RemoteObject" isAbstract="YES" syncable="YES">
+        <attribute name="id" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="User" representedClassName="User" parentEntity="RemoteObject" syncable="YES">
+        <attribute name="birthDate" optional="YES" attributeType="Date" syncable="YES"/>
+        <attribute name="email" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="firstName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="lastName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="photo" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="zipCode" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="family" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Family" inverseName="users" inverseEntity="Family" syncable="YES"/>
+        <relationship name="userAlerts" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="UserAlert" inverseName="user" inverseEntity="UserAlert" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="UserAlert" representedClassName="UserAlert" parentEntity="RemoteObject" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" syncable="YES"/>
+        <attribute name="message" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="referencedFamilyName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="referencedUserFullName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="userAlertMessageType" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="viewed" optional="YES" attributeType="Boolean" syncable="YES"/>
+        <relationship name="user" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="User" inverseName="userAlerts" inverseEntity="User" syncable="YES"/>
+    </entity>
+    <elements>
+        <element name="Child" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="Family" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="FamilyConnection" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="RemoteObject" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="User" positionX="0" positionY="0" width="0" height="0"/>
+        <element name="UserAlert" positionX="0" positionY="0" width="0" height="0"/>
+    </elements>
+</model>

@@ -1,0 +1,15 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/WatchOS.platform/Developer/SDKs/WatchOS26.5.sdk",
+  "--watchos-deployment-target",
+  "5.0",
+  "--swift-version",
+  "4"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/Photo+CoreDataClass.h\nOUT/Photo+CoreDataClass.m\nOUT/Photo+CoreDataProperties.h\nOUT/Photo+CoreDataProperties.m\nOUT/account+CoreDataClass.h\nOUT/account+CoreDataClass.m\nOUT/account+CoreDataProperties.h\nOUT/account+CoreDataProperties.m\nOUT/d112+CoreDataModel.h\nOUT/d112+CoreDataModel.m\n",
+ "stderr": "",
+ "model": "d112.xcdatamodeld"
+}

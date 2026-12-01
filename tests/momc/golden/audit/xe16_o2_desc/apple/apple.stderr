@@ -1,0 +1,2 @@
+/Users/isaacpaul/pd-compare/omo-probe/audit/xe16/in/o2_desc/o2_desc.xcdatamodeld/A.xcdatamodel:E|ad[0]: error: Non-ascending elements are not compatible with the current deployment target. [4]
+/Users/isaacpaul/pd-compare/omo-probe/audit/xe16/in/o2_desc/o2_desc.xcdatamodeld/A.xcdatamodel:E: error: Fetch Indexes feature requires Xcode 9.0 model file format or later [4]

@@ -1,0 +1,14 @@
+//
+//  Job+CoreDataClass.m
+//  
+//
+//  Created by Isaac Paul on 11/30/26.
+//
+//  This file was automatically generated and should not be edited.
+//
+
+#import "Job+CoreDataClass.h"
+
+@implementation Job
+
+@end

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="E" representedClassName="E" syncable="YES" codeGenerationType="class">
+        <attribute name="a" optional="YES" attributeType="String"/>
+        <attribute name="b" optional="YES" attributeType="String"/>
+        <attribute name="n" optional="YES" attributeType="Integer 32"/>
+    </entity>
+    <entity name="F" representedClassName="F" syncable="YES" codeGenerationType="class">
+        <attribute name="a" optional="YES" attributeType="String"/>
+        <attribute name="b" optional="YES" attributeType="String"/>
+        <attribute name="n" optional="YES" attributeType="Integer 32"/>
+    </entity>
+    <configuration name="Alpha"><memberEntity name="E"/></configuration>
+    <configuration name="Beta"><memberEntity name="F"/></configuration>
+    <configuration name="Gamma"><memberEntity name="E"/></configuration>
+    <configuration name="Delta"><memberEntity name="F"/></configuration>
+</model>

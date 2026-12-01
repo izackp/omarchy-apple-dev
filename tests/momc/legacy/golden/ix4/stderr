@@ -1,0 +1,2 @@
+SRC/ix4/IX4.xcdatamodel:A.b: warning: A.b relationship is to-one, but has a maximum count greater than one [2]
+SRC/ix4/IX4.xcdatamodel:B.a: warning: B.a relationship is to-one, but has a maximum count greater than one [2]

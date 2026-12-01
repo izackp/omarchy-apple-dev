@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="14490" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Objective-C">
+<entity name="Dog" representedClassName="NSManagedObject" syncable="YES" codeGenerationType="category"><attribute name="delta" attributeType="Transformable" optional="YES" customClassName="NSDictionary"/><attribute name="parent" attributeType="Double" usesScalarValueType="NO"/><relationship name="a4" optional="YES" deletionRule="Nullify" destinationEntity="Zed" maxCount="1"/></entity>
+<entity name="Zed" representedClassName="Zed" syncable="YES" codeGenerationType="class"><attribute name="count" attributeType="Integer 16" optional="YES"/><attribute name="NSThing" attributeType="Date" usesScalarValueType="NO"/><attribute name="class_6" attributeType="Decimal" /><attribute name="beta6" attributeType="Integer 16" usesScalarValueType="YES"/><attribute name="kappa9" attributeType="String" /><attribute name="y" attributeType="Double" optional="YES"/></entity>
+</model>

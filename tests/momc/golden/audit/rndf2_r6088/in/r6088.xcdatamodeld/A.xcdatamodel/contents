@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Objective-C" userDefinedModelVersionIdentifier="">
+<entity name="Photo" representedClassName="Photo" syncable="YES" codeGenerationType="category"><attribute name="date" attributeType="Decimal" optional="YES"/>
+<attribute name="r" attributeType="Transformable" optional="YES" valueTransformerName="NSSecureUnarchiveFromData" customClassName="NSDictionary"/>
+<attribute name="a8" attributeType="Float" defaultValueString="2.5" usesScalarValueType="NO"/>
+<relationship name="psi" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="B" inverseName="omicron" inverseEntity="B"/>
+<uniquenessConstraints><uniquenessConstraint><constraint value="date"/><constraint value="a8"/></uniquenessConstraint></uniquenessConstraints></entity>
+<entity name="B" representedClassName="B" syncable="YES"><attribute name="sigma" attributeType="UUID" optional="YES"/>
+<attribute name="xi" attributeType="URI" optional="YES" indexed="YES"/>
+<attribute name="kids" attributeType="URI" optional="YES" indexed="YES"/>
+<relationship name="omicron" optional="YES" deletionRule="Nullify" maxCount="1" destinationEntity="Photo" inverseName="psi" inverseEntity="Photo"/>
+<relationship name="count1" deletionRule="Nullify" maxCount="1" destinationEntity="C" inverseName="kappa" inverseEntity="C"/></entity>
+<entity name="C" representedClassName="C" parentEntity="Photo" syncable="YES" versionHashModifier="em"><attribute name="a3" attributeType="Date" optional="YES"/>
+<attribute name="id" attributeType="Float" defaultValueString="0.0"/>
+<attribute name="zeta" attributeType="Integer 16" optional="YES" usesScalarValueType="NO"/>
+<relationship name="kappa" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="B" inverseName="count1" inverseEntity="B"/>
+<userInfo><entry key="ek" value="ev"/></userInfo></entity>
+<configuration name="Cfg0"><memberEntity name="B"/></configuration>
+<elements><element name="Photo" positionX="94" positionY="138" width="128" height="200"/><element name="B" positionX="294" positionY="187" width="128" height="131"/><element name="C" positionX="221" positionY="271" width="128" height="59"/></elements>
+</model>

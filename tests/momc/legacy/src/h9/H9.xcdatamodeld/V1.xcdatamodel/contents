@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23H124" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<entity name="Ea" representedClassName="Ea"  syncable="YES" codeGenerationType="class"><attribute name="a" optional="YES" attributeType="String" elementID="öld"/></entity><elements><element name="Ea" positionX="0" positionY="0" width="128" height="100"/></elements></model>

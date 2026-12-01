@@ -1,0 +1,1 @@
+SRC/t7/T7.xcdatamodel:A.me: warning: A.me relationship is to-one, but has a maximum count greater than one [2]

@@ -1,0 +1,7 @@
+CoreData: error: Cannot use uniqueness constraints { (
+        (
+        date,
+        a8
+    )
+) } on entity 'C' due to relationship 'kappa' having a mandatory to-one inverse relationship 'count1' and not using a cascade delete rule on 'kappa'
+A.xcdatamodel: note: Model A version checksum: PMkX6vl40CAQb7KT2v7M8WmSqt+9aoTk6FrXcbLn5RQ=

@@ -1,0 +1,17 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk",
+  "--watchos-deployment-target",
+  "5.0",
+  "--module",
+  "M",
+  "--swift-version",
+  "6"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/Zed+CoreDataClass.h\nOUT/Zed+CoreDataClass.m\nOUT/Zed+CoreDataProperties.h\nOUT/Zed+CoreDataProperties.m\nOUT/NSManagedObject+CoreDataClass.h\nOUT/NSManagedObject+CoreDataClass.m\nOUT/NSManagedObject+CoreDataProperties.h\nOUT/NSManagedObject+CoreDataProperties.m\nOUT/d130+CoreDataModel.h\nOUT/d130+CoreDataModel.m\n",
+ "stderr": "",
+ "model": "d130.xcdatamodeld"
+}

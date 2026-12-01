@@ -1,0 +1,1 @@
+@SRC@/probe-k4.xcdatamodeld/k4.xcdatamodel:Location: error: Composite Attributes feature requires iOS deployment target 17.0 or later [4]

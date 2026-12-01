@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" >
+<entity name="X" representedClassName="X" syncable="YES" ><attribute name="u" optional="YES" attributeType="String" /><relationship name="f" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="R" inverseName="b" inverseEntity="R"/><uniquenessConstraints><uniquenessConstraint><constraint value="u"/></uniquenessConstraint></uniquenessConstraints></entity><entity name="R" representedClassName="R" syncable="YES" ><relationship name="b" maxCount="1" deletionRule="Nullify" destinationEntity="X" inverseName="f" inverseEntity="X"/></entity>
+</model>

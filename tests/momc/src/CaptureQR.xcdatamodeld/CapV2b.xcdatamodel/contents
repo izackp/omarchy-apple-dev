@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="15702" systemVersion="19F96" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="v2b">
+    <entity name="Crop" representedClassName=".Crop" syncable="YES">
+        <attribute name="bottomRightX" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="bottomRightY" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="hasSet" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="String"/>
+        <attribute name="topLeftX" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="topLeftY" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="Gallery" representedClassName="PhotoDayShared.Gallery" syncable="YES">
+        <attribute name="accessCode" optional="YES" attributeType="String"/>
+        <attribute name="coverImage" optional="YES" attributeType="String"/>
+        <attribute name="created_at" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="date" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="expiresAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="jobStatus" optional="YES" attributeType="String"/>
+        <attribute name="jobType" optional="YES" attributeType="String"/>
+        <attribute name="labels" optional="YES" attributeType="Binary"/>
+        <attribute name="lastModifiedDateFromLastRefresh" attributeType="Date" defaultDateTimeInterval="-595929600" usesScalarValueType="NO"/>
+        <attribute name="metaLabID" optional="YES" attributeType="String"/>
+        <attribute name="metaLabName" optional="YES" attributeType="String"/>
+        <attribute name="metaStudioID" optional="YES" attributeType="String"/>
+        <attribute name="metaStudioName" optional="YES" attributeType="String"/>
+        <attribute name="name" attributeType="String"/>
+        <attribute name="studioEmail" optional="YES" attributeType="String"/>
+        <attribute name="studioID" optional="YES" attributeType="String"/>
+        <attribute name="studioName" optional="YES" attributeType="String"/>
+        <attribute name="updated_at" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="localStudentList" toMany="YES" deletionRule="Cascade" destinationEntity="Student" inverseName="galleryAsLocal" inverseEntity="Student"/>
+        <relationship name="ownerList" toMany="YES" deletionRule="Nullify" ordered="YES" destinationEntity="User" inverseName="galleryList" inverseEntity="User"/>
+        <relationship name="studentList" toMany="YES" deletionRule="Nullify" destinationEntity="Student" inverseName="gallery" inverseEntity="Student"/>
+    </entity>
+    <entity name="LocalImage" representedClassName=".LocalImage" syncable="YES">
+        <attribute name="filePath" optional="YES" attributeType="String"/>
+        <attribute name="fileSize" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="isDirty" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="lastUploadError" optional="YES" attributeType="String"/>
+        <attribute name="markedForDeletion" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="modifiedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="needsUpload" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="onlineUrl" optional="YES" attributeType="String"/>
+        <attribute name="thumbnail" optional="YES" attributeType="Binary"/>
+        <attribute name="uploadTries" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="student" maxCount="1" deletionRule="Nullify" destinationEntity="Student" inverseName="cachedPhoto" inverseEntity="Student"/>
+    </entity>
+    <entity name="NotificationSessionInfo" representedClassName=".NotificationSessionInfo" syncable="YES">
+        <attribute name="customerID" optional="YES" attributeType="String"/>
+        <attribute name="deviceID" optional="YES" attributeType="String"/>
+        <attribute name="identifier" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="Student" representedClassName=".Student" syncable="YES">
+        <attribute name="absent" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="accessId" optional="YES" attributeType="String"/>
+        <attribute name="clientMarker" optional="YES" attributeType="String"/>
+        <attribute name="coach" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" attributeType="Date" defaultDateTimeInterval="-595929600" usesScalarValueType="NO"/>
+        <attribute name="department" optional="YES" attributeType="String"/>
+        <attribute name="division" optional="YES" attributeType="String"/>
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="event" optional="YES" attributeType="String"/>
+        <attribute name="firstName" optional="YES" attributeType="String"/>
+        <attribute name="grade" optional="YES" attributeType="String"/>
+        <attribute name="hidden" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="homeRoom" optional="YES" attributeType="String"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="instructor" optional="YES" attributeType="String"/>
+        <attribute name="isDirty" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="jobId" optional="YES" attributeType="String"/>
+        <attribute name="lastName" optional="YES" attributeType="String"/>
+        <attribute name="lastUploadError" optional="YES" attributeType="String"/>
+        <attribute name="league" optional="YES" attributeType="String"/>
+        <attribute name="organization" optional="YES" attributeType="String"/>
+        <attribute name="other" optional="YES" attributeType="String"/>
+        <attribute name="other2" optional="YES" attributeType="String"/>
+        <attribute name="other3" optional="YES" attributeType="String"/>
+        <attribute name="period" optional="YES" attributeType="Integer 32" usesScalarValueType="NO"/>
+        <attribute name="phone" optional="YES" attributeType="String"/>
+        <attribute name="position" optional="YES" attributeType="String"/>
+        <attribute name="school" optional="YES" attributeType="String"/>
+        <attribute name="sessionEnd" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="sessionPhotoFileName" optional="YES" attributeType="String"/>
+        <attribute name="sessionPhotoUrl" optional="YES" attributeType="String"/>
+        <attribute name="sessionStart" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="sportType" optional="YES" attributeType="String"/>
+        <attribute name="studentId" optional="YES" attributeType="String"/>
+        <attribute name="subjectId" optional="YES" attributeType="String"/>
+        <attribute name="teacher" optional="YES" attributeType="String"/>
+        <attribute name="teacherName" optional="YES" attributeType="String"/>
+        <attribute name="team" optional="YES" attributeType="String"/>
+        <attribute name="track" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" attributeType="Date" defaultDateTimeInterval="-595929600" usesScalarValueType="NO"/>
+        <attribute name="uploadIndividually" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <relationship name="cachedPhoto" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="LocalImage" inverseName="student" inverseEntity="LocalImage"/>
+        <relationship name="gallery" optional="YES" maxCount="1" deletionRule="Nullify" ordered="YES" destinationEntity="Gallery" inverseName="studentList" inverseEntity="Gallery"/>
+        <relationship name="galleryAsLocal" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Gallery" inverseName="localStudentList" inverseEntity="Gallery"/>
+    </entity>
+    <entity name="User" representedClassName="User" syncable="YES">
+        <attribute name="accessToken" optional="YES" attributeType="String"/>
+        <attribute name="created_at" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="firstName" optional="YES" attributeType="String"/>
+        <attribute name="hasLoggedInBefore" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="isPhotoDay" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="lastLogin" attributeType="Date" defaultDateTimeInterval="-595929600" usesScalarValueType="NO"/>
+        <attribute name="lastName" optional="YES" attributeType="String"/>
+        <attribute name="phone" optional="YES" attributeType="String"/>
+        <attribute name="shippingEmail" optional="YES" attributeType="String"/>
+        <attribute name="shippingPhone" optional="YES" attributeType="String"/>
+        <attribute name="stripeId" optional="YES" attributeType="String"/>
+        <attribute name="studioId" optional="YES" attributeType="String"/>
+        <attribute name="updated_at" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="wantsSMSNotifications" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <relationship name="galleryList" toMany="YES" deletionRule="Nullify" ordered="YES" destinationEntity="Gallery" inverseName="ownerList" inverseEntity="Gallery"/>
+    </entity>
+    <elements>
+        <element name="Crop" positionX="-45" positionY="144" width="128" height="135"/>
+        <element name="Gallery" positionX="-63" positionY="18" width="128" height="375"/>
+        <element name="LocalImage" positionX="-45" positionY="144" width="128" height="210"/>
+        <element name="NotificationSessionInfo" positionX="-54" positionY="135" width="128" height="90"/>
+        <element name="Student" positionX="-54" positionY="135" width="128" height="703"/>
+        <element name="User" positionX="-63" positionY="-18" width="128" height="300"/>
+    </elements>
+</model>

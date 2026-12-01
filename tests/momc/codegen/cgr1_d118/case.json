@@ -1,0 +1,15 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+  "--watchos-deployment-target",
+  "5.0",
+  "--iphoneos-deployment-target",
+  "16.6"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/Shop+CoreDataClass.h\nOUT/Shop+CoreDataClass.m\nOUT/Shop+CoreDataProperties.h\nOUT/Shop+CoreDataProperties.m\nOUT/d118+CoreDataModel.h\nOUT/d118+CoreDataModel.m\n",
+ "stderr": "",
+ "model": "d118.xcdatamodeld"
+}

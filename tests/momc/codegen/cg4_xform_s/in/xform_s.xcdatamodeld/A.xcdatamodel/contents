@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" >
+<entity name="T" representedClassName="T" syncable="YES" codeGenerationType="class"><attribute name="t1" attributeType="Transformable" optional="YES" valueTransformerName="MyT"/><attribute name="t2" attributeType="Transformable" optional="YES" valueTransformerName="MyT" customClassName="NSArray"/><attribute name="t3" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromDataTransformer"/><attribute name="t4" attributeType="Transformable" customClassName="NSDictionary"/></entity>
+</model>

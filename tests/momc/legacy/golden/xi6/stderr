@@ -1,0 +1,6 @@
+SRC/xi6/XI6.xcdatamodel:A.a: warning: A.a should have an inverse [2]
+SRC/xi6/XI6.xcdatamodel:A.m: warning: A.m should have an inverse [2]
+SRC/xi6/XI6.xcdatamodel:A.q: warning: A.q should have an inverse [2]
+SRC/xi6/XI6.xcdatamodel:A.t: warning: A.t should have an inverse [2]
+SRC/xi6/XI6.xcdatamodel:A.y: warning: A.y does not have an inverse; this is an advanced setting (no object can be in multiple destinations for a specific relationship) [7]
+SRC/xi6/XI6.xcdatamodel:B.r: warning: B.r should have an inverse [2]

@@ -1,0 +1,1 @@
+SRC/ty1800/TY.xcdatamodel:A.a: warning: A.a is using a nil or insecure value transformer. Please switch to NSSecureUnarchiveFromDataTransformerName or a custom NSValueTransformer subclass of NSSecureUnarchiveFromDataTransformer [2]

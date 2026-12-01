@@ -1,0 +1,13 @@
+{
+ "args": [
+  "--appletvos-deployment-target",
+  "16.0",
+  "--module",
+  "App Name"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/Order+CoreDataProperties.h\nOUT/Order+CoreDataProperties.m\nOUT/Node+CoreDataProperties.h\nOUT/Node+CoreDataProperties.m\nOUT/Photo+CoreDataClass.h\nOUT/Photo+CoreDataClass.m\nOUT/Photo+CoreDataProperties.h\nOUT/Photo+CoreDataProperties.m\nOUT/My_Ent+CoreDataProperties.h\nOUT/My_Ent+CoreDataProperties.m\nOUT/Pet+CoreDataProperties.h\nOUT/Pet+CoreDataProperties.m\nOUT/d222+CoreDataModel.h\nOUT/d222+CoreDataModel.m\n",
+ "stderr": "",
+ "model": "d222.xcdatamodeld"
+}

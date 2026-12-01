@@ -1,0 +1,6 @@
+SRC/ix1/IX1.xcdatamodel:A.b: warning: A.b relationship is to-one, but has a maximum count greater than one [2]
+SRC/ix1/IX1.xcdatamodel:A.b: warning: A.b should have an inverse [2]
+SRC/ix1/IX1.xcdatamodel:A.d: warning: A.d relationship is to-one, but has a maximum count greater than one [2]
+SRC/ix1/IX1.xcdatamodel:A.d: warning: A.d should have an inverse [2]
+SRC/ix1/IX1.xcdatamodel:A.f: warning: A.f relationship is to-one, but has a maximum count greater than one [2]
+SRC/ix1/IX1.xcdatamodel:A.f: warning: A.f should have an inverse [2]

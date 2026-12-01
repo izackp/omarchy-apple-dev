@@ -1,0 +1,27 @@
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24902" systemVersion="24H232" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<entity name="Crop" syncable="YES">
+    <attribute name="a" optional="YES" attributeType="String"/>
+</entity>
+<entity name="Gallery" syncable="YES">
+    <attribute name="a" optional="YES" attributeType="String"/>
+</entity>
+</model>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24902" systemVersion="24H232" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<entity name="Crop" syncable="YES">
+    <attribute name="a" optional="YES" attributeType="String"/>
+</entity>
+<entity name="Gallery" syncable="YES">
+    <attribute name="a" optional="YES" attributeType="String"/>
+</entity>
+<entity name="LocalImage" syncable="YES">
+    <attribute name="a" optional="YES" attributeType="String"/>
+</entity>
+</model>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24902" systemVersion="24H232" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<entity name="Crop" syncable="YES">
+    <attribute name="a" optional="YES" attributeType="String"/>
+</entity>
+<entity name="Gallery" syncable="YES">
+    <attribute name="a" optional="YES" attributeType="String"/>
+</entity>
+</model>

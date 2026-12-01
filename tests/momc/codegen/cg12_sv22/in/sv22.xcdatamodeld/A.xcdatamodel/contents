@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" >
+<entity name="E" representedClassName="E" syncable="YES" codeGenerationType="class"><attribute name="dat" optional="YES" attributeType="Date"/><attribute name="bin" optional="YES" attributeType="Binary"/><attribute name="u" optional="YES" attributeType="UUID"/><attribute name="url" optional="YES" attributeType="URI"/><attribute name="ts" attributeType="Date" usesScalarValueType="YES"/><attribute name="d" optional="YES" attributeType="Decimal"/><attribute name="s" optional="YES" attributeType="String"/></entity>
+</model>

@@ -1,0 +1,7 @@
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24902" systemVersion="24H232" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<entity name="E" representedClassName="E" syncable="YES" codeGenerationType="class">
+    <attribute name="a" optional="YES" attributeType="String"/>
+    <attribute name="loc" optional="YES" attributeType="Composite" composite="Location"/>
+</entity>
+<composite name="Location"/>
+</model>

@@ -1,0 +1,15 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+  "--watchos-deployment-target",
+  "5.0",
+  "--iphoneos-deployment-target",
+  "16.6"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "g118.xcdatamodeld"
+}

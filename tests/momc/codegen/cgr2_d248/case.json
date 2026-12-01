@@ -1,0 +1,13 @@
+{
+ "args": [
+  "--macosx-deployment-target",
+  "13.0",
+  "--module",
+  "My-App"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/Thing+CoreDataProperties.h\nOUT/Thing+CoreDataProperties.m\nOUT/NSManagedObject+CoreDataClass.h\nOUT/NSManagedObject+CoreDataClass.m\nOUT/NSManagedObject+CoreDataProperties.h\nOUT/NSManagedObject+CoreDataProperties.m\nOUT/Order+CoreDataProperties.h\nOUT/Order+CoreDataProperties.m\nOUT/Shop+CoreDataProperties.h\nOUT/Shop+CoreDataProperties.m\nOUT/d248+CoreDataModel.h\nOUT/d248+CoreDataModel.m\n",
+ "stderr": "",
+ "model": "d248.xcdatamodeld"
+}

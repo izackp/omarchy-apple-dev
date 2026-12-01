@@ -1,0 +1,11 @@
+{
+ "args": [
+  "--swift-version",
+  "5"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "none.xcdatamodeld"
+}

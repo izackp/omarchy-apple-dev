@@ -1,0 +1,13 @@
+{
+ "args": [
+  "--appletvos-deployment-target",
+  "16.0",
+  "--module",
+  "App Name"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "g222.xcdatamodeld"
+}

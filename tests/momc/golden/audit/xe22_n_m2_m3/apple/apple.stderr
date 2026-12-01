@@ -1,0 +1,3 @@
+A.xcdatamodel: note: Model A version checksum: CaIpYgsjat3UTV4c3/bwjF+mO28cc6JuAzOI3+YcvMI=
+/Users/isaacpaul/pd-compare/omo-probe/audit/xe22/in/n_m2_m3/n_m2_m3.xcdatamodeld/A.xcdatamodel:E.r: warning: E.r minimum count is greater than maximum count [2]
+/Users/isaacpaul/pd-compare/omo-probe/audit/xe22/in/n_m2_m3/n_m2_m3.xcdatamodeld/A.xcdatamodel:E.r: warning: E.r does not have an inverse; this is an advanced setting (no object can be in multiple destinations for a specific relationship) [7]

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24512" systemVersion="24G624" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="1">
+    <entity codeGenerationType="class" name="Background" representedClassName="PhotoDayShared.Background" syncable="YES">
+        <attribute name="backgroundCollectionId" optional="YES" attributeType="String"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="imageUrl" attributeType="String"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity codeGenerationType="class" name="Crop" representedClassName=".Crop" syncable="YES">
+        <attribute name="aspect" optional="YES" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="bottomRightX" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="bottomRightY" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="hasSet" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="String"/>
+        <attribute name="rotation" optional="YES" attributeType="Integer 32" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="topLeftX" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <attribute name="topLeftY" attributeType="Float" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <relationship name="productNode" maxCount="1" deletionRule="No Action" destinationEntity="ProductNode" inverseName="crop" inverseEntity="ProductNode"/>
+    </entity>
+    <entity codeGenerationType="class" name="GalleryItem" representedClassName=".GalleryItem" syncable="YES">
+        <attribute name="faceCount" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="forbidDownload" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="height" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="String"/>
+        <attribute name="imageUrl" optional="YES" attributeType="String"/>
+        <attribute name="imgName" optional="YES" attributeType="String"/>
+        <attribute name="width" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="orderItemProductX" optional="YES" toMany="YES" deletionRule="No Action" destinationEntity="OrderItemProduct" inverseName="photo" inverseEntity="OrderItemProduct"/>
+    </entity>
+    <entity codeGenerationType="class" name="ItemCategory" representedClassName=".ItemCategory" syncable="YES">
+        <attribute name="displayPriority" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="String"/>
+        <attribute name="key" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="thumbnail" optional="YES" attributeType="String"/>
+        <relationship name="associatedPSIList" optional="YES" toMany="YES" deletionRule="No Action" destinationEntity="PriceSheetItemProduct" inverseName="category" inverseEntity="PriceSheetItemProduct"/>
+    </entity>
+    <entity codeGenerationType="class" name="NotificationSessionInfo" representedClassName=".NotificationSessionInfo" syncable="YES">
+        <attribute name="customerID" optional="YES" attributeType="String"/>
+        <attribute name="deviceID" optional="YES" attributeType="String"/>
+        <attribute name="identifier" optional="YES" attributeType="String"/>
+        <attribute name="originatedHere" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="Order" representedClassName=".Order" parentEntity="OrderLite" syncable="YES">
+        <attribute name="basicRetouchCount" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="basicRetouchTotal" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="discount" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="giftCardDiscount" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="labName" attributeType="String"/>
+        <attribute name="offerDiscount" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="shipping" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="subtotal" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="taxes" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="orderItemList" toMany="YES" deletionRule="Nullify" ordered="YES" destinationEntity="OrderItem" inverseName="order" inverseEntity="OrderItem"/>
+    </entity>
+    <entity codeGenerationType="class" name="OrderBase" representedClassName=".OrderBase" syncable="YES">
+        <attribute name="cachedBackgroundUrl" optional="YES" attributeType="String"/>
+        <attribute name="cachedPhotoUrl" optional="YES" attributeType="String"/>
+        <attribute name="customerName" optional="YES" attributeType="String"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="jobName" attributeType="String"/>
+        <attribute name="num" optional="YES" attributeType="String"/>
+        <attribute name="status" optional="YES" attributeType="String"/>
+        <attribute name="storedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="submittedAt" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity codeGenerationType="class" name="OrderItem" representedClassName=".OrderItem" syncable="YES">
+        <attribute name="addedToCart" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="currency" optional="YES" attributeType="String"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="imageUrl" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="price" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="quantity" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+        <relationship name="order" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Order" inverseName="orderItemList" inverseEntity="Order"/>
+        <relationship name="orderItemProducts" toMany="YES" deletionRule="No Action" ordered="YES" destinationEntity="OrderItemProduct" inverseName="cartItem" inverseEntity="OrderItemProduct"/>
+    </entity>
+    <entity codeGenerationType="class" name="OrderItemProduct" representedClassName=".OrderItemProduct" syncable="YES">
+        <attribute name="contentHash" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="fullName" optional="YES" attributeType="String"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="isAdaptiveCrop" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="layoutId" optional="YES" attributeType="String"/>
+        <attribute name="previewThumbnail" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+        <relationship name="cartItem" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="OrderItem" inverseName="orderItemProducts" inverseEntity="OrderItem"/>
+        <relationship name="nodeList" toMany="YES" deletionRule="Cascade" ordered="YES" destinationEntity="ProductNode" inverseName="orderItemProduct" inverseEntity="ProductNode"/>
+        <relationship name="photo" optional="YES" maxCount="1" deletionRule="No Action" destinationEntity="GalleryItem" inverseName="orderItemProductX" inverseEntity="GalleryItem"/>
+        <relationship name="product" optional="YES" maxCount="1" deletionRule="No Action" destinationEntity="PriceSheetItemProduct" inverseName="orderItemProductList" inverseEntity="PriceSheetItemProduct"/>
+    </entity>
+    <entity codeGenerationType="class" name="OrderLite" representedClassName=".OrderLite" parentEntity="OrderBase" syncable="YES">
+        <attribute name="credit" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="total" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="totalWithCredit" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="OrderReport" representedClassName=".OrderReport" parentEntity="OrderBase" syncable="YES">
+        <attribute name="grossAmount" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="studioTotals" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+    </entity>
+    <entity codeGenerationType="class" name="PriceSheetItem" representedClassName=".PriceSheetItem" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="deletedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="desc" optional="YES" attributeType="String"/>
+        <attribute name="displayPriority" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="featuredAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="fullName" optional="YES" attributeType="String"/>
+        <attribute name="hasDigitalDownloads" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="imageUrl" optional="YES" attributeType="String"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="price" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="type" optional="YES" attributeType="String"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="parent" optional="YES" toMany="YES" deletionRule="No Action" ordered="YES" destinationEntity="PriceSheetItem" inverseName="subProducts" inverseEntity="PriceSheetItem"/>
+        <relationship name="purchasableList" toMany="YES" deletionRule="No Action" ordered="YES" destinationEntity="PriceSheetItemPurchasable" inverseName="psi" inverseEntity="PriceSheetItemPurchasable"/>
+        <relationship name="subProducts" optional="YES" toMany="YES" deletionRule="No Action" ordered="YES" destinationEntity="PriceSheetItem" inverseName="parent" inverseEntity="PriceSheetItem"/>
+    </entity>
+    <entity codeGenerationType="class" name="PriceSheetItemProduct" representedClassName=".PriceSheetItemProduct" syncable="YES">
+        <attribute name="bulkMultiplier" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="createdAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="displayPriority" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="fullName" optional="YES" attributeType="String"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="imageUrl" optional="YES" attributeType="String"/>
+        <attribute name="isDigitalDownload" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="livePreview" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="popularRate" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="price" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="themeable" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="updatedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <relationship name="category" optional="YES" maxCount="1" deletionRule="No Action" destinationEntity="ItemCategory" inverseName="associatedPSIList" inverseEntity="ItemCategory"/>
+        <relationship name="orderItemProductList" toMany="YES" deletionRule="No Action" destinationEntity="OrderItemProduct" inverseName="product" inverseEntity="OrderItemProduct"/>
+        <relationship name="pispList" toMany="YES" deletionRule="No Action" destinationEntity="PriceSheetItemPurchasable" inverseName="product" inverseEntity="PriceSheetItemPurchasable"/>
+    </entity>
+    <entity codeGenerationType="class" name="PriceSheetItemPurchasable" representedClassName=".PriceSheetItemPurchasable" syncable="YES">
+        <attribute name="desc" optional="YES" attributeType="String"/>
+        <attribute name="fullName" optional="YES" attributeType="String"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="livePreview" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="name" optional="YES" attributeType="String"/>
+        <attribute name="quantity" attributeType="Integer 32" defaultValueString="1" usesScalarValueType="YES"/>
+        <relationship name="product" optional="YES" maxCount="1" deletionRule="No Action" destinationEntity="PriceSheetItemProduct" inverseName="pispList" inverseEntity="PriceSheetItemProduct"/>
+        <relationship name="psi" optional="YES" maxCount="1" deletionRule="No Action" destinationEntity="PriceSheetItem" inverseName="purchasableList" inverseEntity="PriceSheetItem"/>
+    </entity>
+    <entity codeGenerationType="class" name="ProductNode" representedClassName=".ProductNode" syncable="YES">
+        <attribute name="aspect" optional="YES" attributeType="Float" defaultValueString="0.0" usesScalarValueType="NO"/>
+        <attribute name="desc" optional="YES" attributeType="String"/>
+        <attribute name="identifier" optional="YES" attributeType="String"/>
+        <attribute name="layoutNodeType" optional="YES" attributeType="String"/>
+        <attribute name="nodeID" optional="YES" attributeType="String"/>
+        <attribute name="nodeKey" optional="YES" attributeType="String"/>
+        <attribute name="overlayUrl" optional="YES" attributeType="String"/>
+        <attribute name="photoID" optional="YES" attributeType="String"/>
+        <attribute name="value" optional="YES" attributeType="String"/>
+        <relationship name="background" optional="YES" maxCount="1" deletionRule="No Action" destinationEntity="Background"/>
+        <relationship name="crop" optional="YES" maxCount="1" deletionRule="Cascade" destinationEntity="Crop" inverseName="productNode" inverseEntity="Crop"/>
+        <relationship name="orderItemProduct" maxCount="1" deletionRule="No Action" destinationEntity="OrderItemProduct" inverseName="nodeList" inverseEntity="OrderItemProduct"/>
+        <relationship name="photo" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="GalleryItem"/>
+    </entity>
+    <entity codeGenerationType="class" name="Studio" representedClassName=".Studio" syncable="YES">
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="logoUrl" optional="YES" attributeType="String"/>
+        <attribute name="name" attributeType="String"/>
+        <attribute name="phone" optional="YES" attributeType="String"/>
+        <relationship name="user" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="User" inverseName="studioList" inverseEntity="User"/>
+    </entity>
+    <entity codeGenerationType="class" name="User" representedClassName="User" syncable="YES">
+        <attribute name="accessToken" optional="YES" attributeType="String"/>
+        <attribute name="created_at" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="email" optional="YES" attributeType="String"/>
+        <attribute name="enabledCredits" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="enabledOrders" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="enabledPD100s" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="firstName" optional="YES" attributeType="String"/>
+        <attribute name="hasLoggedInBefore" optional="YES" attributeType="Boolean" usesScalarValueType="YES"/>
+        <attribute name="identifier" attributeType="String"/>
+        <attribute name="isPhotoDay" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="lastCheckedPolicies" attributeType="Date" defaultDateTimeInterval="694242000" usesScalarValueType="NO"/>
+        <attribute name="lastLogin" attributeType="Date" defaultDateTimeInterval="-595929600" usesScalarValueType="NO"/>
+        <attribute name="lastName" optional="YES" attributeType="String"/>
+        <attribute name="leaderboardsEnabled" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="phone" optional="YES" attributeType="String"/>
+        <attribute name="policiesAgreed" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="policiesAgreedAt" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="shippingEmail" optional="YES" attributeType="String"/>
+        <attribute name="shippingPhone" optional="YES" attributeType="String"/>
+        <attribute name="stripeId" optional="YES" attributeType="String"/>
+        <attribute name="studioId" optional="YES" attributeType="String"/>
+        <attribute name="updated_at" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="intercomJwt" optional="YES" attributeType="String"/>
+        <attribute name="userHash" optional="YES" attributeType="String"/>
+        <attribute name="wantsSMSNotifications" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <relationship name="studioList" toMany="YES" deletionRule="Nullify" destinationEntity="Studio" inverseName="user" inverseEntity="Studio"/>
+    </entity>
+</model>

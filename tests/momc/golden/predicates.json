@@ -1,0 +1,7671 @@
+{
+"entries": [
+[
+"sum(n) > 1",
+{
+"sha": "7674705e8bf51c2f"
+}
+],
+[
+"count(n) > 1",
+{
+"sha": "0dd64b305708dc95"
+}
+],
+[
+"min(n) > 1",
+{
+"sha": "d1061de7e2c3e4ce"
+}
+],
+[
+"max(n) > 1",
+{
+"sha": "e67587da4ab78b0f"
+}
+],
+[
+"average(n) > 1",
+{
+"sha": "17b0575c0e186c5f"
+}
+],
+[
+"median(n) > 1",
+{
+"sha": "a5315e5b3181058d"
+}
+],
+[
+"mode(n) > 1",
+{
+"sha": "6a0d4bdeaf26966b"
+}
+],
+[
+"stddev(n) > 1",
+{
+"sha": "d3f3cf64cabe7fcb"
+}
+],
+[
+"sqrt(n) > 1",
+{
+"sha": "cf98c4209f902914"
+}
+],
+[
+"log(n) > 1",
+{
+"sha": "5fb41f6aa842e0f0"
+}
+],
+[
+"ln(n) > 1",
+{
+"sha": "be641e0dd1a1d1db"
+}
+],
+[
+"exp(n) > 1",
+{
+"sha": "4a5199cdd2a6094b"
+}
+],
+[
+"floor(n) > 1",
+{
+"sha": "47307f111b12229d"
+}
+],
+[
+"ceiling(n) > 1",
+{
+"sha": "a0bbfb4e1360ef10"
+}
+],
+[
+"abs(n) > 1",
+{
+"sha": "826c8feff5e8903e"
+}
+],
+[
+"trunc(n) > 1",
+{
+"sha": "757375a361160e24"
+}
+],
+[
+"random(n) > 1",
+{
+"reason": "Unable to parse function name 'random:' into supported selector (random:) "
+}
+],
+[
+"randomn(n) > 1",
+{
+"sha": "67f211e08f621e6b"
+}
+],
+[
+"onesComplement(n) > 1",
+{
+"sha": "7ebde23c5e6e3812"
+}
+],
+[
+"lowercase(n) > 1",
+{
+"sha": "477bda3a7d8c0bcd"
+}
+],
+[
+"uppercase(n) > 1",
+{
+"sha": "f70fe4a6a47acda4"
+}
+],
+[
+"canonical(n) > 1",
+{
+"sha": "275707cde839b8a4"
+}
+],
+[
+"noindex(n) > 1",
+{
+"sha": "28da1e77fa4a0b71"
+}
+],
+[
+"distinct(n) > 1",
+{
+"sha": "5cb8e075c1693d36"
+}
+],
+[
+"length(n) > 1",
+{
+"sha": "f9e8f61ee7dc1563"
+}
+],
+[
+"trim(n) > 1",
+{
+"reason": "Unable to parse function name 'trim:' into supported selector (trim:) "
+}
+],
+[
+"now(n) > 1",
+{
+"reason": "Unable to parse function name 'now:' into supported selector (now:) "
+}
+],
+[
+"upper(n) > 1",
+{
+"reason": "Unable to parse function name 'upper:' into supported selector (upper:) "
+}
+],
+[
+"lower(n) > 1",
+{
+"reason": "Unable to parse function name 'lower:' into supported selector (lower:) "
+}
+],
+[
+"avg(n) > 1",
+{
+"reason": "Unable to parse function name 'avg:' into supported selector (avg:) "
+}
+],
+[
+"ceil(n) > 1",
+{
+"reason": "Unable to parse function name 'ceil:' into supported selector (ceil:) "
+}
+],
+[
+"round(n) > 1",
+{
+"reason": "Unable to parse function name 'round:' into supported selector (round:) "
+}
+],
+[
+"len(n) > 1",
+{
+"reason": "Unable to parse function name 'len:' into supported selector (len:) "
+}
+],
+[
+"first(n) > 1",
+{
+"reason": "Unable to parse the format string \"first(n) > 1\""
+}
+],
+[
+"last(n) > 1",
+{
+"reason": "Unable to parse the format string \"last(n) > 1\""
+}
+],
+[
+"index(n) > 1",
+{
+"reason": "Unable to parse function name 'index:' into supported selector (index:) "
+}
+],
+[
+"size(n) > 1",
+{
+"reason": "Unable to parse the format string \"size(n) > 1\""
+}
+],
+[
+"stringValue(n) > 1",
+{
+"reason": "Unable to parse function name 'stringValue:' into supported selector (stringValue:) "
+}
+],
+[
+"numberValue(n) > 1",
+{
+"reason": "Unable to parse function name 'numberValue:' into supported selector (numberValue:) "
+}
+],
+[
+"castObject(n) > 1",
+{
+"reason": "Unable to parse function name 'castObject:' into supported selector (castObject:) "
+}
+],
+[
+"add(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'add' into supported selector (add) "
+}
+],
+[
+"subtract(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'subtract' into supported selector (subtract) "
+}
+],
+[
+"multiply(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'multiply' into supported selector (multiply) "
+}
+],
+[
+"divide(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'divide' into supported selector (divide) "
+}
+],
+[
+"modulus(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'modulus' into supported selector (modulus) "
+}
+],
+[
+"raise(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'raise' into supported selector (raise) "
+}
+],
+[
+"bitwiseAnd(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'bitwiseAnd' into supported selector (bitwiseAnd) "
+}
+],
+[
+"bitwiseOr(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'bitwiseOr' into supported selector (bitwiseOr) "
+}
+],
+[
+"bitwiseXor(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'bitwiseXor' into supported selector (bitwiseXor) "
+}
+],
+[
+"leftshift(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'leftshift' into supported selector (leftshift) "
+}
+],
+[
+"rightshift(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'rightshift' into supported selector (rightshift) "
+}
+],
+[
+"castObject(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'castObject' into supported selector (castObject) "
+}
+],
+[
+"from(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'from' into supported selector (from) "
+}
+],
+[
+"average(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'average' into supported selector (average) "
+}
+],
+[
+"sum(n, 2) > 1",
+{
+"reason": "Unable to parse function name 'sum' into supported selector (sum) "
+}
+],
+[
+"random() > 1",
+{
+"sha": "8702e27831d66405"
+}
+],
+[
+"randomn(3) > 1",
+{
+"sha": "9b578944c2633c2a"
+}
+],
+[
+"now() == d",
+{
+"sha": "c363b7137263f83c"
+}
+],
+[
+"sum(kids.n) > 1",
+{
+"sha": "3744fe6db3e61418"
+}
+],
+[
+"count(kids) > 1",
+{
+"sha": "733b2fa131805497"
+}
+],
+[
+"max(kids.n) > 1",
+{
+"sha": "b09c0d22eadbf80f"
+}
+],
+[
+"FUNCTION(kids.n,'sum') > 1",
+{
+"sha": "6b21f47d2b986610"
+}
+],
+[
+"FUNCTION(kids,'count') > 1",
+{
+"sha": "1cdce8b84fd45b7e"
+}
+],
+[
+"FUNCTION(n,'add:to:',1) > 1",
+{
+"sha": "8a0042109f9adc24"
+}
+],
+[
+"FUNCTION(a,'length') > 1",
+{
+"sha": "ce31f244de75c16c"
+}
+],
+[
+"FUNCTION(a,'stringByAppendingString:','x') == 'x'",
+{
+"sha": "210e7cf95553d0d0"
+}
+],
+[
+"FUNCTION(SELF,'valueForKey:','a') == 'x'",
+{
+"sha": "7b91106582cd911d"
+}
+],
+[
+"FUNCTION('x','uppercase') == 'X'",
+{
+"sha": "3d8ee53b4af4a733"
+}
+],
+[
+"FUNCTION(now(),'timeIntervalSince1970') > 1",
+{
+"sha": "d1494802eb600f3f"
+}
+],
+[
+"FUNCTION(a)",
+{
+"reason": "User-defined function expressions must have at least a target and a selector; got ((\n    a\n))"
+}
+],
+[
+"FUNCTION()",
+{
+"reason": "User-defined function expressions must have at least a target and a selector; got ((\n))"
+}
+],
+[
+"FUNCTION(a,b) == 1",
+{
+"reason": "User-defined function expressions must have a predefinedSelector; got (b)"
+}
+],
+[
+"FUNCTION(a,'x:y:',1) == 1",
+{
+"sha": "6adb0e1e99940775"
+}
+],
+[
+"FUNCTION(a,'x:y:',1,2,3) == 1",
+{
+"sha": "d4dc78a8ad02a58e"
+}
+],
+[
+"FUNCTION($VAR,'abs') == 1",
+{
+"sha": "6ddb826dec47ccd5"
+}
+],
+[
+"FUNCTION(a, 'uppercase:') == 'X'",
+{
+"sha": "8b1939c708560420"
+}
+],
+[
+"FUNCTION(n,'castObject:toType:','NSString')=='1'",
+{
+"sha": "dc3a2a994f18b38f"
+}
+],
+[
+"FUNCTION(a, 'foo') == 1",
+{
+"sha": "8088678282902aef"
+}
+],
+[
+"FUNCTION(a, \"foo\") == 1",
+{
+"sha": "8088678282902aef"
+}
+],
+[
+"FUNCTION(a, foo) == 1",
+{
+"reason": "User-defined function expressions must have a predefinedSelector; got (foo)"
+}
+],
+[
+"FUNCTION(a, 1) == 1",
+{
+"reason": "Can't get selector from non-string (1)"
+}
+],
+[
+"zz() > 1",
+{
+"reason": "Unable to parse function name 'zz' into supported selector (zz) "
+}
+],
+[
+"zz(n) > 1",
+{
+"reason": "Unable to parse function name 'zz:' into supported selector (zz:) "
+}
+],
+[
+"zz(n,1) > 1",
+{
+"reason": "Unable to parse function name 'zz' into supported selector (zz) "
+}
+],
+[
+"zz(n,1,2) > 1",
+{
+"reason": "Unable to parse function name 'zz' into supported selector (zz) "
+}
+],
+[
+"sum() > 1",
+{
+"reason": "Unable to parse function name 'sum' into supported selector (sum) "
+}
+],
+[
+"sum(n,1) > 1",
+{
+"reason": "Unable to parse function name 'sum' into supported selector (sum) "
+}
+],
+[
+"sum(n,1,2) > 1",
+{
+"reason": "Unable to parse function name 'sum' into supported selector (sum) "
+}
+],
+[
+"now(1) > 1",
+{
+"reason": "Unable to parse function name 'now:' into supported selector (now:) "
+}
+],
+[
+"random(1) > 1",
+{
+"reason": "Unable to parse function name 'random:' into supported selector (random:) "
+}
+],
+[
+"randomn() > 1",
+{
+"reason": "Unable to parse function name 'randomn' into supported selector (randomn) "
+}
+],
+[
+"randomn(1,2) > 1",
+{
+"reason": "Unable to parse function name 'randomn' into supported selector (randomn) "
+}
+],
+[
+"min(n,1) > 1",
+{
+"reason": "Unable to parse function name 'min' into supported selector (min) "
+}
+],
+[
+"abs() > 1",
+{
+"reason": "Unable to parse function name 'abs' into supported selector (abs) "
+}
+],
+[
+"count(1,2,3) > 1",
+{
+"reason": "Unable to parse function name 'count' into supported selector (count) "
+}
+],
+[
+"sum(kids.n, 1) > 1",
+{
+"reason": "Unable to parse function name 'sum' into supported selector (sum) "
+}
+],
+[
+"n + 1 * 2 > 1",
+{
+"sha": "0a522a7d2274e675"
+}
+],
+[
+"n * 2 + 1 > 1",
+{
+"sha": "f5ee9d77988a79e4"
+}
+],
+[
+"n - 1 - 2 > 1",
+{
+"sha": "dc7290e6db44d944"
+}
+],
+[
+"n - 1 + 2 > 1",
+{
+"sha": "fff4e365faa4db00"
+}
+],
+[
+"n ** 2 ** 3 > 1",
+{
+"sha": "1561ea49c9f5becf"
+}
+],
+[
+"n * 2 ** 3 > 1",
+{
+"sha": "6d84f271bf743e2b"
+}
+],
+[
+"n & 1 | 2 > 1",
+{
+"sha": "1bd48924b718a9b3"
+}
+],
+[
+"n | 1 & 2 > 1",
+{
+"sha": "e63ef4c73f132f6a"
+}
+],
+[
+"n ^ 1 > 1",
+{
+"sha": "e130f53edb81db53"
+}
+],
+[
+"n + 1 << 2 > 1",
+{
+"sha": "3931e25aa7b4e9e2"
+}
+],
+[
+"n << 1 + 2 > 1",
+{
+"sha": "03df940fd44e4f05"
+}
+],
+[
+"-n ** 2 > 1",
+{
+"sha": "efa35293521afe55"
+}
+],
+[
+"n + -1 > 1",
+{
+"sha": "cd1bd42779e4e617"
+}
+],
+[
+"n -1 > 1",
+{
+"sha": "d662796b94a70f50"
+}
+],
+[
+"n-1 > 1",
+{
+"sha": "d662796b94a70f50"
+}
+],
+[
+"n+1 > 1",
+{
+"sha": "01724acd14597565"
+}
+],
+[
+"n--1 > 1",
+{
+"sha": "12684b3de08cb02b"
+}
+],
+[
+"- -n > 1",
+{
+"sha": "a8a37d061c0ea248"
+}
+],
+[
+"-(n + 1) > 1",
+{
+"sha": "5d1e7121db8ee365"
+}
+],
+[
+"-3 + n > 1",
+{
+"sha": "b6279e9572a1ed4f"
+}
+],
+[
+"- 3 > 1",
+{
+"sha": "50427888dac37955"
+}
+],
+[
+"-n * 2 > 1",
+{
+"sha": "e5b5e0ec31588f13"
+}
+],
+[
+"n * -2 > 1",
+{
+"sha": "d0a1798de2c880a6"
+}
+],
+[
+"1 + 2 > 1",
+{
+"sha": "da84d3f257e247d4"
+}
+],
+[
+"1 + 2 == 3",
+{
+"sha": "4ec25c847297cafc"
+}
+],
+[
+"'a' + 'b' == 'ab'",
+{
+"sha": "eaf9c9106ac66b8a"
+}
+],
+[
+"-1.5 < n",
+{
+"sha": "61ab0c8261fa811b"
+}
+],
+[
+"n > -.5",
+{
+"sha": "3c03fe67f62c5e1a"
+}
+],
+[
+"n > .5",
+{
+"sha": "b68d38563fa8dc07"
+}
+],
+[
+"n > 1.",
+{
+"reason": "Unable to parse the format string \"n > 1.\""
+}
+],
+[
+"n > 1e3",
+{
+"sha": "8043e2405ba16faa"
+}
+],
+[
+"n > 1E-2",
+{
+"sha": "35fa4b4403f89799"
+}
+],
+[
+"n > 0X1F",
+{
+"sha": "3a99c52c30357195"
+}
+],
+[
+"n > 99999999999999999999",
+{
+"sha": "066d4423bf497b5e"
+}
+],
+[
+"n > 2147483648",
+{
+"sha": "280448484535305d"
+}
+],
+[
+"n > -2147483649",
+{
+"sha": "c3796ef69967aa88"
+}
+],
+[
+"n > 4294967296",
+{
+"sha": "c8a7b8370181d79b"
+}
+],
+[
+"n > 0777",
+{
+"sha": "99d3bcc01dd16c28"
+}
+],
+[
+"n > 1_000",
+{
+"reason": "Unable to parse the format string \"n > 1_000\""
+}
+],
+[
+"n > 0x",
+{
+"reason": "Unable to parse the format string \"n > 0x\""
+}
+],
+[
+"n > 1e",
+{
+"reason": "Unable to parse the format string \"n > 1e\""
+}
+],
+[
+"n > 1.5.2",
+{
+"reason": "Unable to parse the format string \"n > 1.5.2\""
+}
+],
+[
+"n > 0b11",
+{
+"sha": "4e03b834f25976d2"
+}
+],
+[
+"n == 1.0",
+{
+"sha": "a39563218350f3c2"
+}
+],
+[
+"n == -0",
+{
+"sha": "61e093880d306286"
+}
+],
+[
+"n == -0.0",
+{
+"sha": "c7f7618d13a7df5f"
+}
+],
+[
+"n == 12345678901234567890123",
+{
+"sha": "4a4897dfaa16b83a"
+}
+],
+[
+"a == 'a\\\\b'",
+{
+"sha": "0feb6edf0cccfde2"
+}
+],
+[
+"a == 'a\\nb'",
+{
+"sha": "2181c6c255fcbb92"
+}
+],
+[
+"a == 'a\\tb'",
+{
+"sha": "912a6e8518dc0add"
+}
+],
+[
+"a == 'a\\u0041b'",
+{
+"sha": "195f0523a21571ea"
+}
+],
+[
+"a == 'a\\\"b'",
+{
+"sha": "021f10fe1cf0972b"
+}
+],
+[
+"a == \"a'b\"",
+{
+"sha": "6955c98c18e1a994"
+}
+],
+[
+"a == 'a''b'",
+{
+"reason": "Unable to parse the format string \"a == 'a''b'\""
+}
+],
+[
+"a == 'é'",
+{
+"sha": "9c832d59220fa6c8"
+}
+],
+[
+"a == ''",
+{
+"sha": "3e2da85b9ffaaa79"
+}
+],
+[
+"a == '\\x41'",
+{
+"sha": "9ee84e1b259dfbdb"
+}
+],
+[
+"a == 'a\\\\'",
+{
+"sha": "a5d8c9b60c825918"
+}
+],
+[
+"a == 'a\\'",
+{
+"reason": "Unable to parse the format string \"a == 'a\\'\""
+}
+],
+[
+"a == @'x'",
+{
+"reason": "Unable to parse the format string \"a == @'x'\""
+}
+],
+[
+"a == @\"x\"",
+{
+"reason": "Unable to parse the format string \"a == @\"x\"\""
+}
+],
+[
+"a == B'x'",
+{
+"reason": "Unable to parse the format string \"a == B'x'\""
+}
+],
+[
+"a == b\"x\"",
+{
+"reason": "Unable to parse the format string \"a == b\"x\"\""
+}
+],
+[
+"a == 'x' 'y'",
+{
+"reason": "Unable to parse the format string \"a == 'x' 'y'\""
+}
+],
+[
+"f == TRUE",
+{
+"sha": "7f9d75754dd24aca"
+}
+],
+[
+"f == true",
+{
+"sha": "7f9d75754dd24aca"
+}
+],
+[
+"f == YES",
+{
+"sha": "7f9d75754dd24aca"
+}
+],
+[
+"f == NO",
+{
+"sha": "fe42ee8085774b1d"
+}
+],
+[
+"f == FALSE",
+{
+"sha": "fe42ee8085774b1d"
+}
+],
+[
+"TRUE == f",
+{
+"sha": "135a47d545b4acee"
+}
+],
+[
+"f == True",
+{
+"sha": "7f9d75754dd24aca"
+}
+],
+[
+"f == Yes",
+{
+"sha": "7f9d75754dd24aca"
+}
+],
+[
+"f == 1",
+{
+"sha": "8f6094e44253daf8"
+}
+],
+[
+"f == 0",
+{
+"sha": "6ad2af55143b232f"
+}
+],
+[
+"TRUE",
+{
+"reason": "Unable to parse the format string \"TRUE\""
+}
+],
+[
+"YES",
+{
+"reason": "Unable to parse the format string \"YES\""
+}
+],
+[
+"1",
+{
+"reason": "Unable to parse the format string \"1\""
+}
+],
+[
+"a",
+{
+"reason": "Unable to parse the format string \"a\""
+}
+],
+[
+"n",
+{
+"reason": "Unable to parse the format string \"n\""
+}
+],
+[
+"'x'",
+{
+"reason": "Unable to parse the format string \"'x'\""
+}
+],
+[
+"a == NIL",
+{
+"sha": "f39103cc65aa0d4d"
+}
+],
+[
+"a == NULL",
+{
+"sha": "f39103cc65aa0d4d"
+}
+],
+[
+"a == null",
+{
+"sha": "f39103cc65aa0d4d"
+}
+],
+[
+"a == Nil",
+{
+"sha": "f39103cc65aa0d4d"
+}
+],
+[
+"a == None",
+{
+"reason": "Unable to parse the format string \"a == None\""
+}
+],
+[
+"a == nil AND b != NIL",
+{
+"sha": "2e451051dcca93a2"
+}
+],
+[
+"in == 1",
+{
+"reason": "Unable to parse the format string \"in == 1\""
+}
+],
+[
+"and == 1",
+{
+"reason": "Unable to parse the format string \"and == 1\""
+}
+],
+[
+"or == 1",
+{
+"reason": "Unable to parse the format string \"or == 1\""
+}
+],
+[
+"not == 1",
+{
+"reason": "Unable to parse the format string \"not == 1\""
+}
+],
+[
+"self == 1",
+{
+"sha": "c10bc27708ea9860"
+}
+],
+[
+"SELF.a == 1",
+{
+"sha": "ba156dd0b09d6a2f"
+}
+],
+[
+"self.a == 1",
+{
+"sha": "ba156dd0b09d6a2f"
+}
+],
+[
+"SELF.kids.a == 1",
+{
+"sha": "a76278e136d4d1b7"
+}
+],
+[
+"a.b.c == 1",
+{
+"sha": "a7a1b981e0c221f1"
+}
+],
+[
+"_a == 1",
+{
+"sha": "f08b7385b2e007a6"
+}
+],
+[
+"a1 == 1",
+{
+"sha": "736ce873042ecdd9"
+}
+],
+[
+"a_1 == 1",
+{
+"sha": "7c7e21cfec27d707"
+}
+],
+[
+"$k == 1",
+{
+"sha": "46e8a1d631e93dbc"
+}
+],
+[
+"a.$k == 1",
+{
+"sha": "b4c5761c95e0c5c6"
+}
+],
+[
+"a#b == 1",
+{
+"reason": "Unable to parse the format string \"a#b == 1\""
+}
+],
+[
+"a-b == 1",
+{
+"sha": "3697624342fa5664"
+}
+],
+[
+"a.@count == 1",
+{
+"sha": "3a544778da48d8b4"
+}
+],
+[
+"@count == 1",
+{
+"sha": "a20c0cf4a090eb9f"
+}
+],
+[
+"@sum.n == 1",
+{
+"sha": "1bc61fbfcabfabdf"
+}
+],
+[
+"kids.@count.x == 1",
+{
+"sha": "2a0ecb56e3c790a7"
+}
+],
+[
+"a.b.@max.c.d == 1",
+{
+"sha": "25139c2ab9b04a5c"
+}
+],
+[
+"k.@distinctUnionOfObjects.a == 1",
+{
+"sha": "69d0eff79125a449"
+}
+],
+[
+"kids.@unionOfArrays.a == 1",
+{
+"sha": "078d5747c7b2501c"
+}
+],
+[
+"a.@foo == 1",
+{
+"sha": "cf5392910ad29ca0"
+}
+],
+[
+"a.@ == 1",
+{
+"reason": "Unable to parse the format string \"a.@ == 1\""
+}
+],
+[
+"a. == 1",
+{
+"reason": "Unable to parse the format string \"a. == 1\""
+}
+],
+[
+".a == 1",
+{
+"reason": "Unable to parse the format string \".a == 1\""
+}
+],
+[
+"a..b == 1",
+{
+"reason": "Unable to parse the format string \"a..b == 1\""
+}
+],
+[
+"a.b. == 1",
+{
+"reason": "Unable to parse the format string \"a.b. == 1\""
+}
+],
+[
+"a.1 == 1",
+{
+"reason": "Unable to parse the format string \"a.1 == 1\""
+}
+],
+[
+"a.1b == 1",
+{
+"reason": "Unable to parse the format string \"a.1b == 1\""
+}
+],
+[
+"1a == 1",
+{
+"reason": "Unable to parse the format string \"1a == 1\""
+}
+],
+[
+"a.'b' == 1",
+{
+"sha": "238d30601b4a8aa2"
+}
+],
+[
+"a.\"b\" == 1",
+{
+"sha": "238d30601b4a8aa2"
+}
+],
+[
+"a.* == 1",
+{
+"reason": "Unable to parse the format string \"a.* == 1\""
+}
+],
+[
+"ÄÖ == 1",
+{
+"reason": "Unable to parse the format string \"ÄÖ == 1\""
+}
+],
+[
+"a.é == 1",
+{
+"reason": "Unable to parse the format string \"a.é == 1\""
+}
+],
+[
+"é == 1",
+{
+"reason": "Unable to parse the format string \"é == 1\""
+}
+],
+[
+"a$ == 1",
+{
+"reason": "Unable to parse the format string \"a$ == 1\""
+}
+],
+[
+"a? == 1",
+{
+"reason": "Unable to parse the format string \"a? == 1\""
+}
+],
+[
+"a! == 1",
+{
+"reason": "Unable to parse the format string \"a! == 1\""
+}
+],
+[
+"a: == 1",
+{
+"reason": "Unable to parse the format string \"a: == 1\""
+}
+],
+[
+"a/b == 1",
+{
+"sha": "ec2f3fda36924d53"
+}
+],
+[
+"a~b == 1",
+{
+"reason": "Unable to parse the format string \"a~b == 1\""
+}
+],
+[
+"a@b == 1",
+{
+"reason": "Unable to parse the format string \"a@b == 1\""
+}
+],
+[
+"a%b == 1",
+{
+"reason": "Unable to parse the format string \"a%b == 1\""
+}
+],
+[
+"SOME kids.a == 'x'",
+{
+"sha": "9e4f4b0766dbf03a"
+}
+],
+[
+"some kids.a == 'x'",
+{
+"sha": "9e4f4b0766dbf03a"
+}
+],
+[
+"any kids.a == 'x'",
+{
+"sha": "9e4f4b0766dbf03a"
+}
+],
+[
+"all kids.a == 'x'",
+{
+"sha": "6ddb8c150776fbeb"
+}
+],
+[
+"none kids.a == 'x'",
+{
+"sha": "8a8206b66b34ae67"
+}
+],
+[
+"ANY kids.a == 'x' AND ANY kids.n > 1",
+{
+"sha": "577fdc1ee67a3c15"
+}
+],
+[
+"ANY (kids.a == 'x')",
+{
+"reason": "Unable to parse the format string \"ANY (kids.a == 'x')\""
+}
+],
+[
+"ANY kids == nil",
+{
+"sha": "f4cb08bbb0c514d2"
+}
+],
+[
+"ANY kids.a LIKE 'x*'",
+{
+"sha": "d7dcecab7aaf3116"
+}
+],
+[
+"ANY kids.a CONTAINS[c] 'x'",
+{
+"sha": "cc1d59571eb30b65"
+}
+],
+[
+"ALL kids.a IN {'x'}",
+{
+"sha": "56023c7cc0f3f3d7"
+}
+],
+[
+"ANY a == 'x'",
+{
+"sha": "35a08ed2e50d2fbd"
+}
+],
+[
+"ANY kids.a != 'x'",
+{
+"sha": "bef33de2c9c810f3"
+}
+],
+[
+"ANY kids.a BEGINSWITH 'x'",
+{
+"sha": "df3ab4458bcb6504"
+}
+],
+[
+"ANY kids.n BETWEEN {1,2}",
+{
+"sha": "e4cae9f2e4cce550"
+}
+],
+[
+"ANY kids.n <= 1",
+{
+"sha": "ce00df1622ff269f"
+}
+],
+[
+"NOT ANY kids.a == 'x'",
+{
+"sha": "8a8206b66b34ae67"
+}
+],
+[
+"NONE kids.a == 'x' AND a == 'y'",
+{
+"sha": "bc33dba2cbf04040"
+}
+],
+[
+"ANY 'x' == a",
+{
+"sha": "39e6200527c0cbfa"
+}
+],
+[
+"ANY kids.a == ANY kids.b",
+{
+"reason": "Unable to parse the format string \"ANY kids.a == ANY kids.b\""
+}
+],
+[
+"ANY kids.a == b",
+{
+"sha": "35dc2484b98abe6a"
+}
+],
+[
+"ANYKEY == 1",
+{
+"sha": "45c4f7ba401e99be"
+}
+],
+[
+"ANYKEY.a == 1",
+{
+"reason": "Unable to parse the format string \"ANYKEY.a == 1\""
+}
+],
+[
+"ANY ANY kids.a == 'x'",
+{
+"reason": "Unable to parse the format string \"ANY ANY kids.a == 'x'\""
+}
+],
+[
+"ALL ANY kids.a == 'x'",
+{
+"reason": "Unable to parse the format string \"ALL ANY kids.a == 'x'\""
+}
+],
+[
+"NOT a == 'x'",
+{
+"sha": "a21de12eb90e2fb9"
+}
+],
+[
+"NOT NOT a == 'x'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"NOT (a == 'x')",
+{
+"sha": "a21de12eb90e2fb9"
+}
+],
+[
+"!a == 'x'",
+{
+"sha": "a21de12eb90e2fb9"
+}
+],
+[
+"!!(a == 'x')",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"NOT a == 'x' AND b == 'y'",
+{
+"sha": "22d63e2812063cf8"
+}
+],
+[
+"a == 'x' AND NOT b == 'y'",
+{
+"sha": "8edfa08f1b2e0879"
+}
+],
+[
+"NOT (a == 'x' AND b == 'y')",
+{
+"sha": "946792c45fa9ec79"
+}
+],
+[
+"not a == 'x'",
+{
+"sha": "a21de12eb90e2fb9"
+}
+],
+[
+"a == 'x' and b == 'y'",
+{
+"sha": "c32184e4174a589d"
+}
+],
+[
+"a == 'x' or b == 'y'",
+{
+"sha": "7b131419ebc26629"
+}
+],
+[
+"a == 'x' And b == 'y'",
+{
+"sha": "c32184e4174a589d"
+}
+],
+[
+"a == 'x' AND b == 'y' OR n > 1",
+{
+"sha": "a59436233c032d43"
+}
+],
+[
+"a == 'x' OR b == 'y' AND n > 1",
+{
+"sha": "52ea83b33b3158cb"
+}
+],
+[
+"a == 'x' AND b == 'y' AND n > 1",
+{
+"sha": "e53453e7b807b37c"
+}
+],
+[
+"a == 'x' OR b == 'y' OR n > 1",
+{
+"sha": "98fe154375c741ae"
+}
+],
+[
+"a == 'x' AND (b == 'y' AND n > 1)",
+{
+"sha": "e53453e7b807b37c"
+}
+],
+[
+"(a == 'x' AND b == 'y') AND n > 1",
+{
+"sha": "e53453e7b807b37c"
+}
+],
+[
+"(a == 'x' OR b == 'y') OR n > 1",
+{
+"sha": "98fe154375c741ae"
+}
+],
+[
+"((a == 'x'))",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"(a == 'x') AND (b == 'y')",
+{
+"sha": "c32184e4174a589d"
+}
+],
+[
+"(a == 'x' AND b == 'y' AND n > 1) OR f == 1",
+{
+"sha": "9c3c750abb02d5b2"
+}
+],
+[
+"TRUEPREDICATE AND a == 'x'",
+{
+"sha": "174448e5b0d32085"
+}
+],
+[
+"a == 'x' AND TRUEPREDICATE",
+{
+"sha": "ff61d35675319770"
+}
+],
+[
+"NOT TRUEPREDICATE",
+{
+"sha": "759c84b0a1ac8d1a"
+}
+],
+[
+"(TRUEPREDICATE)",
+{
+"sha": "22620dcc33a9a28e"
+}
+],
+[
+"TruePredicate",
+{
+"sha": "22620dcc33a9a28e"
+}
+],
+[
+"truepredicate",
+{
+"sha": "22620dcc33a9a28e"
+}
+],
+[
+"FALSEPREDICATE OR a == 'x'",
+{
+"sha": "c311b64f0e9ef03d"
+}
+],
+[
+"TRUEPREDICATE AND FALSEPREDICATE",
+{
+"sha": "1127878536f4cb0d"
+}
+],
+[
+"a == 'x' AND\n b == 'y'",
+{
+"sha": "c32184e4174a589d"
+}
+],
+[
+"a ==\n'x'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a == 'x'  ",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"  a == 'x'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"\ta == 'x'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a ==[c] 'x'",
+{
+"sha": "89de18aef4a97b25"
+}
+],
+[
+"a ==[d] 'x'",
+{
+"sha": "022da6aed2658d17"
+}
+],
+[
+"a ==[cd] 'x'",
+{
+"sha": "f238cf8098728057"
+}
+],
+[
+"a ==[n] 'x'",
+{
+"sha": "228d6ac216b2af13"
+}
+],
+[
+"a ==[l] 'x'",
+{
+"sha": "3c5c2c2f7cd50790"
+}
+],
+[
+"a ==[cdnl] 'x'",
+{
+"sha": "280b06cdec720124"
+}
+],
+[
+"a ==[x] 'x'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a ==[C] 'x'",
+{
+"sha": "89de18aef4a97b25"
+}
+],
+[
+"a ==[] 'x'",
+{
+"reason": "Unable to parse the format string \"a ==[] 'x'\""
+}
+],
+[
+"a !=[c] 'x'",
+{
+"sha": "619ab8d1567b999f"
+}
+],
+[
+"a <[c] 'x'",
+{
+"sha": "1c45afaa97eb60cd"
+}
+],
+[
+"a >=[cd] 'x'",
+{
+"sha": "67dc8f1277902807"
+}
+],
+[
+"a IN[c] {'x'}",
+{
+"sha": "9ab380bb72743072"
+}
+],
+[
+"a BETWEEN[c] {1,2}",
+{
+"reason": "Unable to parse the format string \"a BETWEEN[c] {1,2}\""
+}
+],
+[
+"a LIKE[c] 'x'",
+{
+"sha": "50e55479257249d8"
+}
+],
+[
+"a LIKE[d] 'x'",
+{
+"sha": "3ae9ac92a5eb9c0c"
+}
+],
+[
+"a LIKE[n] 'x'",
+{
+"sha": "64a31b87d80cfb3f"
+}
+],
+[
+"a LIKE[l] 'x'",
+{
+"sha": "9cc4684cfc83c2b7"
+}
+],
+[
+"a MATCHES[cd] 'x'",
+{
+"sha": "e6e9588224e31e81"
+}
+],
+[
+"a MATCHES[n] 'x'",
+{
+"sha": "d6def13e54e4cc9b"
+}
+],
+[
+"a CONTAINS[cd] 'x'",
+{
+"sha": "51f1f5f95932ef6c"
+}
+],
+[
+"a CONTAINS[n] 'x'",
+{
+"sha": "6faecd789361119a"
+}
+],
+[
+"a ENDSWITH[d] 'x'",
+{
+"sha": "824ab0ef47fe16e2"
+}
+],
+[
+"a BEGINSWITH[cd] 'x'",
+{
+"sha": "ccf326e8474fc3d0"
+}
+],
+[
+"a BEGINSWITH[l] 'x'",
+{
+"sha": "359551c5eea662d5"
+}
+],
+[
+"a == [c] 'x'",
+{
+"sha": "89de18aef4a97b25"
+}
+],
+[
+"a ==[ c] 'x'",
+{
+"sha": "89de18aef4a97b25"
+}
+],
+[
+"a ==[cc] 'x'",
+{
+"sha": "89de18aef4a97b25"
+}
+],
+[
+"a ENDSWITH[c] b",
+{
+"sha": "fc0f31fdd0c1a2a3"
+}
+],
+[
+"a like 'x'",
+{
+"sha": "c18fb52cc576808d"
+}
+],
+[
+"a Matches 'x'",
+{
+"sha": "83d134f82b1b2411"
+}
+],
+[
+"a beginswith 'x'",
+{
+"sha": "db40374b5aefd37a"
+}
+],
+[
+"a Contains 'x'",
+{
+"sha": "c625b53e4aa8300e"
+}
+],
+[
+"a in {1}",
+{
+"sha": "1b77af5f188d99cb"
+}
+],
+[
+"a endswith 'x'",
+{
+"sha": "ed29dfd401311a25"
+}
+],
+[
+"a between {1,2}",
+{
+"sha": "810b0bd9096c3e46"
+}
+],
+[
+"a IN b",
+{
+"sha": "edae148e2c8a3f5d"
+}
+],
+[
+"a IN kids",
+{
+"sha": "d90da81b4321b491"
+}
+],
+[
+"a CONTAINS b",
+{
+"sha": "63124dd53b8e1ffa"
+}
+],
+[
+"a IN SELF",
+{
+"sha": "02a3deb494f3fc2f"
+}
+],
+[
+"a IN {}",
+{
+"sha": "8038389a8b30ffe0"
+}
+],
+[
+"a IN {{1}}",
+{
+"sha": "808564b15fdb9553"
+}
+],
+[
+"a IN {1,}",
+{
+"reason": "Unable to parse the format string \"a IN {1,}\""
+}
+],
+[
+"a IN {,1}",
+{
+"reason": "Unable to parse the format string \"a IN {,1}\""
+}
+],
+[
+"a IN { 1 , 2 }",
+{
+"sha": "ae81bb404616a265"
+}
+],
+[
+"{1,2} == a",
+{
+"sha": "50abc83b75a54f9e"
+}
+],
+[
+"{1,2} CONTAINS n",
+{
+"sha": "edc935f2f1878eec"
+}
+],
+[
+"a IN {a, b}",
+{
+"sha": "0892db2fe103ec3c"
+}
+],
+[
+"a IN {$x}",
+{
+"sha": "b8b41cc38027e0c0"
+}
+],
+[
+"a IN {n+1}",
+{
+"sha": "94992a78dcbaa414"
+}
+],
+[
+"a IN {1,2} AND b IN {3}",
+{
+"sha": "fe2d5e2380dfaf85"
+}
+],
+[
+"a IN {'x'} OR f == 1",
+{
+"sha": "25d67c34cb334888"
+}
+],
+[
+"a IN {nil}",
+{
+"sha": "fd23f984e992f965"
+}
+],
+[
+"a IN {TRUE}",
+{
+"sha": "008ddbc13e405636"
+}
+],
+[
+"a IN {1.5, 2}",
+{
+"sha": "72d6c4af642a9b8c"
+}
+],
+[
+"a IN {kids}",
+{
+"sha": "5f66c69dbd34b664"
+}
+],
+[
+"a IN {{}}",
+{
+"sha": "774612273f097bf8"
+}
+],
+[
+"a IN {1 2}",
+{
+"reason": "Unable to parse the format string \"a IN {1 2}\""
+}
+],
+[
+"a IN {1;2}",
+{
+"reason": "Unable to parse the format string \"a IN {1;2}\""
+}
+],
+[
+"n BETWEEN $r",
+{
+"sha": "e29168501b3934de"
+}
+],
+[
+"n BETWEEN 1",
+{
+"sha": "afa75de587fff09e"
+}
+],
+[
+"n BETWEEN {1}",
+{
+"sha": "40abede1d0c49473"
+}
+],
+[
+"n BETWEEN {1,2,3}",
+{
+"sha": "5836d3f3d8e1b987"
+}
+],
+[
+"n BETWEEN {'a','b'}",
+{
+"sha": "9fb4499a6599f60e"
+}
+],
+[
+"n BETWEEN {a,b}",
+{
+"sha": "7560d514e34ffa92"
+}
+],
+[
+"n BETWEEN {}",
+{
+"sha": "fe5c163138022066"
+}
+],
+[
+"n BETWEEN {1.5,2.5}",
+{
+"sha": "befd0fed7e0b5f72"
+}
+],
+[
+"d BETWEEN {CAST(0,'NSDate'),CAST(1,'NSDate')}",
+{
+"sha": "239f8ff4a1743acc"
+}
+],
+[
+"n BETWEEN {-1,1}",
+{
+"sha": "9a31d869451ea86c"
+}
+],
+[
+"n NOT BETWEEN {1,2}",
+{
+"reason": "Unable to parse the format string \"n NOT BETWEEN {1,2}\""
+}
+],
+[
+"NOT n BETWEEN {1,2}",
+{
+"sha": "31768ca4499b2ff5"
+}
+],
+[
+"a NOT IN {'x'}",
+{
+"reason": "Unable to parse the format string \"a NOT IN {'x'}\""
+}
+],
+[
+"a NOT LIKE 'x'",
+{
+"reason": "Unable to parse the format string \"a NOT LIKE 'x'\""
+}
+],
+[
+"a NOT CONTAINS 'x'",
+{
+"reason": "Unable to parse the format string \"a NOT CONTAINS 'x'\""
+}
+],
+[
+"a != nil AND a != ''",
+{
+"sha": "884a759af2f761c1"
+}
+],
+[
+"NOT a IN {'x'}",
+{
+"sha": "2c59f667f1f39308"
+}
+],
+[
+"NOT (a IN {'x'})",
+{
+"sha": "2c59f667f1f39308"
+}
+],
+[
+"kids[0].a == 1",
+{
+"sha": "b1a19af85114d99e"
+}
+],
+[
+"kids[FIRST].a == 1",
+{
+"sha": "13e21f3c7d30b249"
+}
+],
+[
+"kids[LAST].a == 1",
+{
+"sha": "cfa8fca4ea66d9c2"
+}
+],
+[
+"kids[SIZE].a == 1",
+{
+"sha": "5703d0cc0ae6aea8"
+}
+],
+[
+"kids[1] == 1",
+{
+"sha": "5a1a270ecdced85d"
+}
+],
+[
+"kids[first].a == 1",
+{
+"sha": "13e21f3c7d30b249"
+}
+],
+[
+"kids.a[0] == 1",
+{
+"sha": "673770b354587f52"
+}
+],
+[
+"kids[0] == nil",
+{
+"sha": "afb5876bc2bed1d8"
+}
+],
+[
+"FIRST == 1",
+{
+"sha": "ff734c65437bacb3"
+}
+],
+[
+"kids[ANY].a == 1",
+{
+"reason": "Unable to parse the format string \"kids[ANY].a == 1\""
+}
+],
+[
+"kids[-1].a == 1",
+{
+"sha": "ee029f984827027a"
+}
+],
+[
+"kids[0][1] == 1",
+{
+"sha": "7d8d6b22f58621b7"
+}
+],
+[
+"kids[0 == 1",
+{
+"reason": "Unable to parse the format string \"kids[0 == 1\""
+}
+],
+[
+"%K == 1",
+{
+"reason": null
+}
+],
+[
+"%@ == 1",
+{
+"reason": null
+}
+],
+[
+"a == %@",
+{
+"reason": null
+}
+],
+[
+"a == %d",
+{
+"reason": null
+}
+],
+[
+"a == %%",
+{
+"sha": "5b8cec96adf608dd"
+}
+],
+[
+"%K == %@",
+{
+"reason": null
+}
+],
+[
+"a == %",
+{
+"reason": "Unable to parse the format string \"a == %\""
+}
+],
+[
+"a == 100%",
+{
+"reason": "Unable to parse the format string \"a == 100%\""
+}
+],
+[
+"$k.a == 1",
+{
+"sha": "f16958f2a1a75b33"
+}
+],
+[
+"$k.a.b == 1",
+{
+"sha": "59a3196d44efb8c0"
+}
+],
+[
+"$k.@count == 1",
+{
+"sha": "b17ba386e64ab518"
+}
+],
+[
+"$k[0] == 1",
+{
+"sha": "2660ada0cb009736"
+}
+],
+[
+"$ == 1",
+{
+"reason": "Unable to parse the format string \"$ == 1\""
+}
+],
+[
+"$1 == 1",
+{
+"reason": "Unable to parse the format string \"$1 == 1\""
+}
+],
+[
+"$_a == 1",
+{
+"sha": "b93530289118aa65"
+}
+],
+[
+"$a-b == 1",
+{
+"sha": "06df7ecca98ed168"
+}
+],
+[
+"$a == $b",
+{
+"sha": "35298a060e7a68a9"
+}
+],
+[
+"$a == $a",
+{
+"sha": "8dac319eb71c6f21"
+}
+],
+[
+"$a.$b == 1",
+{
+"sha": "efdb5261172f8b33"
+}
+],
+[
+"$VAR.a CONTAINS 'x'",
+{
+"sha": "9e58d65c14a467ef"
+}
+],
+[
+"$FETCH_SOURCE == SELF",
+{
+"sha": "7a3134d7605f6d13"
+}
+],
+[
+"$FETCH_SOURCE.a == 1",
+{
+"sha": "52ab2cc4a94d1659"
+}
+],
+[
+"$FETCHED_PROPERTY.a == 1",
+{
+"sha": "bcf31e1c69b48655"
+}
+],
+[
+"$FETCH_SOURCE.up.a == 1",
+{
+"sha": "802b11371e479071"
+}
+],
+[
+"a == $FETCH_SOURCE.a",
+{
+"sha": "90a90d0703a74c58"
+}
+],
+[
+"$FETCH_SOURCE IN kids",
+{
+"sha": "5d6b0b885772c436"
+}
+],
+[
+"SELF == $FETCH_SOURCE",
+{
+"sha": "8f140da1529d07ac"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1).@count > 0",
+{
+"sha": "4c41c43170326161"
+}
+],
+[
+"SUBQUERY(kids,$k,TRUEPREDICATE).@count > 0",
+{
+"sha": "5248373d3f3f2e86"
+}
+],
+[
+"SUBQUERY(kids,$k,$k.n>1) == nil",
+{
+"sha": "dbe5b8942490cef1"
+}
+],
+[
+"SUBQUERY(kids,$k,$k.n>1)",
+{
+"reason": "Unable to parse the format string \"SUBQUERY(kids,$k,$k.n>1)\""
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1).@count",
+{
+"reason": "Unable to parse the format string \"SUBQUERY(kids, $k, $k.n > 1).@count\""
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1) != nil",
+{
+"sha": "baa9796c72195f07"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1) IN up.kids",
+{
+"sha": "33a5f208204964ca"
+}
+],
+[
+"SUBQUERY(up.kids, $k, $k.n > 1).@count > 0",
+{
+"sha": "de356e883575e495"
+}
+],
+[
+"SUBQUERY(kids, $k, SUBQUERY($k.kids, $j, $j.n > 1).@count > 0).@count > 0",
+{
+"sha": "2a16335b1e7de049"
+}
+],
+[
+"SUBQUERY(kids, k, k.n > 1).@count > 0",
+{
+"reason": "Unable to parse the format string \"SUBQUERY(kids, k, k.n > 1).@count > 0\""
+}
+],
+[
+"SUBQUERY(kids, $k, n > 1).@count > 0",
+{
+"sha": "db17e6a05d5b3d3c"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1).@sum.n > 0",
+{
+"sha": "f30b89fd59d76c87"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1).n > 0",
+{
+"sha": "871d604c4f26a28a"
+}
+],
+[
+"SUBQUERY(kids, $k, a == $k.a).@count > 0",
+{
+"sha": "a3b5dc21f328cd4a"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1 OR $k.n < 0).@count > 0",
+{
+"sha": "de734b4e53bc29d9"
+}
+],
+[
+"SUBQUERY(kids, $k, NOT $k.n > 1).@count > 0",
+{
+"sha": "0066c82e02780ea4"
+}
+],
+[
+"SUBQUERY(kids, $k, ANY $k.kids.n > 1).@count > 0",
+{
+"sha": "cc5bc7b607603f0a"
+}
+],
+[
+"SUBQUERY({1,2}, $k, $k > 1).@count > 0",
+{
+"sha": "9244b30a38f226fb"
+}
+],
+[
+"SUBQUERY($VAR, $k, $k > 1).@count > 0",
+{
+"sha": "5005cfbf49b64ca5"
+}
+],
+[
+"SUBQUERY(SELF, $k, $k.n > 1).@count > 0",
+{
+"sha": "378b9a61ea62b6c7"
+}
+],
+[
+"SUBQUERY(kids, $k).@count > 0",
+{
+"reason": "Unable to parse the format string \"SUBQUERY(kids, $k).@count > 0\""
+}
+],
+[
+"SUBQUERY(kids, $k, ).@count > 0",
+{
+"reason": "Unable to parse the format string \"SUBQUERY(kids, $k, ).@count > 0\""
+}
+],
+[
+"SUBQUERY(kids $k $k.n > 1).@count > 0",
+{
+"reason": "Unable to parse the format string \"SUBQUERY(kids $k $k.n > 1).@count > 0\""
+}
+],
+[
+"subquery(kids, $k, $k.n > 1).@count > 0",
+{
+"sha": "4c41c43170326161"
+}
+],
+[
+"SUBQUERY(kids, $SELF, $SELF.n > 1).@count > 0",
+{
+"reason": "Unable to parse the format string \"SUBQUERY(kids, $SELF, $SELF.n > 1).@count > 0\""
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1).@count > SUBQUERY(kids, $j, $j.n > 2).@count",
+{
+"sha": "2f25b5c4e9bb70a1"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1).@count + 1 > 2",
+{
+"sha": "5b235e58383bd2e7"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1)[0] == nil",
+{
+"sha": "17978cd88cb51611"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1).@count > 0 AND a == 'x'",
+{
+"sha": "8157e8b10e46fc31"
+}
+],
+[
+"SUBQUERY(kids.up, $k, $k.n > 1).@count > 0",
+{
+"sha": "61f7bd527090f3ec"
+}
+],
+[
+"SUBQUERY(kids, $k, $k.n > 1).a.@count > 0",
+{
+"sha": "683648b7e3306c92"
+}
+],
+[
+"n << 1 & 2 > 1",
+{
+"sha": "70f40a11f1c86608"
+}
+],
+[
+"n & 1 << 2 > 1",
+{
+"sha": "ce0ddf8f25b89367"
+}
+],
+[
+"n & 1 + 2 > 1",
+{
+"sha": "b71e9fceb55869e9"
+}
+],
+[
+"n + 1 & 2 > 1",
+{
+"sha": "24a29bcdd7b320b1"
+}
+],
+[
+"n | 1 + 2 > 1",
+{
+"sha": "631a9c7298ac3387"
+}
+],
+[
+"n * 2 & 3 > 1",
+{
+"sha": "bd82069c2816e632"
+}
+],
+[
+"n ^ 1 ^ 2 > 1",
+{
+"sha": "e0395937f829e09a"
+}
+],
+[
+"n ^ 1 & 2 > 1",
+{
+"sha": "8f6090059dbe2463"
+}
+],
+[
+"n >> 1 << 2 > 1",
+{
+"sha": "f4e892e2a7678ccb"
+}
+],
+[
+"n ** 2 + 1 > 1",
+{
+"sha": "7b52e38f86752615"
+}
+],
+[
+"n + 1 ** 2 > 1",
+{
+"sha": "b3ae2bc33eeb1285"
+}
+],
+[
+"n / 2 * 3 > 1",
+{
+"sha": "0cca03a169f9ad1f"
+}
+],
+[
+"n * 2 / 3 > 1",
+{
+"sha": "656da2fa077aba7f"
+}
+],
+[
+"(n) > 1",
+{
+"sha": "784f7b59988239ed"
+}
+],
+[
+"((n + 1)) > 1",
+{
+"sha": "01724acd14597565"
+}
+],
+[
+"(n + 1) > 1",
+{
+"sha": "01724acd14597565"
+}
+],
+[
+"(n) + (1) > 1",
+{
+"sha": "01724acd14597565"
+}
+],
+[
+"n % 2 > 1",
+{
+"reason": "Unable to parse the format string \"n % 2 > 1\""
+}
+],
+[
+"n%2 > 1",
+{
+"reason": "Unable to parse the format string \"n%2 > 1\""
+}
+],
+[
+"n mod 2 > 1",
+{
+"reason": "Unable to parse the format string \"n mod 2 > 1\""
+}
+],
+[
+"n ~ 2 > 1",
+{
+"reason": "Unable to parse the format string \"n ~ 2 > 1\""
+}
+],
+[
+"n && 1 > 1",
+{
+"reason": "Unable to parse the format string \"n && 1 > 1\""
+}
+],
+[
+"1 and 2 == 3",
+{
+"reason": "Unable to parse the format string \"1 and 2 == 3\""
+}
+],
+[
+"-(3) > 1",
+{
+"sha": "50427888dac37955"
+}
+],
+[
+"- - 3 > 1",
+{
+"sha": "ff951727d0bd5395"
+}
+],
+[
+"-+3 > 1",
+{
+"reason": "Unable to parse the format string \"-+3 > 1\""
+}
+],
+[
+"-'a' == 'b'",
+{
+"sha": "ac6f54d2cb8a0c9d"
+}
+],
+[
+"-n.a > 1",
+{
+"sha": "5feff19a2a98b537"
+}
+],
+[
+"-kids.n > 1",
+{
+"sha": "ccd2e31cc09c2176"
+}
+],
+[
+"-$VAR > 1",
+{
+"sha": "3ccdb48f80ad029b"
+}
+],
+[
+"-1.5 > 1",
+{
+"sha": "3a67c310bb174aad"
+}
+],
+[
+"- 1.5 > 1",
+{
+"sha": "3a67c310bb174aad"
+}
+],
+[
+"-0 == n",
+{
+"sha": "b769db382ceacefd"
+}
+],
+[
+"-1e3 == n",
+{
+"sha": "79583ca7b75323c6"
+}
+],
+[
+"n == -(-3)",
+{
+"sha": "8a56da999c24ed19"
+}
+],
+[
+"CAST(1,'NSString') == a",
+{
+"sha": "e1d52ca87415d2f6"
+}
+],
+[
+"CAST('1','NSNumber') == n",
+{
+"sha": "8f78cc85f2e12e9e"
+}
+],
+[
+"CAST(1.5,'NSString') == a",
+{
+"sha": "9157324197971a58"
+}
+],
+[
+"CAST(a,'NSDate') == d",
+{
+"sha": "6037f132519de743"
+}
+],
+[
+"CAST(1,'NSDate') == d",
+{
+"sha": "05a519ebe9532a02"
+}
+],
+[
+"CAST(1.5,'NSDate') == d",
+{
+"sha": "f11f69873df0bd4d"
+}
+],
+[
+"CAST(-1,'NSDate') == d",
+{
+"sha": "a5763740712ef910"
+}
+],
+[
+"CAST(1,'NSNumber') == n",
+{
+"sha": "5563f655c1cc2a67"
+}
+],
+[
+"CAST(1,'NSDecimalNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST(1,'NSData') == n",
+{
+"reason": "Don't know how to cast (1) into type \"NSData\""
+}
+],
+[
+"CAST(1,'NSArray') == n",
+{
+"reason": "Don't know how to cast (1) into type \"NSArray\""
+}
+],
+[
+"CAST(1,'Foo') == n",
+{
+"reason": "Cannot cast to class \"Foo\" which does not exist"
+}
+],
+[
+"CAST(1,\"NSDate\") == d",
+{
+"sha": "05a519ebe9532a02"
+}
+],
+[
+"CAST(1,NSDate) == d",
+{
+"sha": "fba010dc55bc7fb2"
+}
+],
+[
+"CAST(1,1) == d",
+{
+"reason": "Cannot cast to class \"1\" which does not exist"
+}
+],
+[
+"CAST(1) == d",
+{
+"reason": "CAST() requires two args."
+}
+],
+[
+"CAST() == d",
+{
+"reason": "CAST() requires two args."
+}
+],
+[
+"CAST(1,'NSDate','x') == d",
+{
+"sha": "05a519ebe9532a02"
+}
+],
+[
+"CAST(n,'NSDate') == d",
+{
+"sha": "c682a115451f67b7"
+}
+],
+[
+"cast(1,'NSDate') == d",
+{
+"sha": "05a519ebe9532a02"
+}
+],
+[
+"Cast(1,'NSDate') == d",
+{
+"sha": "05a519ebe9532a02"
+}
+],
+[
+"CAST(now(),'NSNumber') == n",
+{
+"sha": "35c9c61587fbf3ad"
+}
+],
+[
+"CAST(CAST(1,'NSDate'),'NSString') == a",
+{
+"sha": "3e4b968b6e48ecf7"
+}
+],
+[
+"CAST('2001-01-01 10:20:30 +0200','NSDate') == d",
+{
+"sha": "101dde8240894d5a"
+}
+],
+[
+"CAST('2001-01-01 10:20:30','NSDate') == d",
+{
+"sha": "44b14bbc3675111d"
+}
+],
+[
+"CAST('2001-01-01 10:20','NSDate') == d",
+{
+"sha": "a5452596e2812729"
+}
+],
+[
+"CAST('2001-01-01T10:20:30Z','NSDate') == d",
+{
+"sha": "44b14bbc3675111d"
+}
+],
+[
+"CAST('2001-01-01 10:20:30 GMT','NSDate') == d",
+{
+"sha": "44b14bbc3675111d"
+}
+],
+[
+"CAST('2001-01-01 10:20:30 -0800','NSDate') == d",
+{
+"sha": "168c6939bc90a3ec"
+}
+],
+[
+"CAST('2001-02-30','NSDate') == d",
+{
+"sha": "3aee454386ec3819"
+}
+],
+[
+"CAST('2001-01-01','NSDate') > CAST('2002-01-01','NSDate')",
+{
+"sha": "c02f85bddf395f42"
+}
+],
+[
+"CAST(0,'NSDate') == CAST(0,'NSDate')",
+{
+"sha": "ba248800ae22d425"
+}
+],
+[
+"d > CAST(1,'NSDate') + 1",
+{
+"sha": "ac89d728633af884"
+}
+],
+[
+"CAST(1,'NSDate') < d AND d < CAST(2,'NSDate')",
+{
+"sha": "5003e4a81b3a209e"
+}
+],
+[
+"d > CAST(1000000000,'NSDate')",
+{
+"sha": "7908a6d3c7ff940a"
+}
+],
+[
+"d > CAST(1.5e9,'NSDate')",
+{
+"sha": "69207ffa15932a7c"
+}
+],
+[
+"d > CAST(-1,'NSDate')",
+{
+"sha": "e3eac15aac33432a"
+}
+],
+[
+"d > CAST(1e30,'NSDate')",
+{
+"sha": "1f92352553f25a12"
+}
+],
+[
+"n > 9223372036854775807",
+{
+"sha": "dd2e198080d38950"
+}
+],
+[
+"n > 9223372036854775808",
+{
+"sha": "cb2ee592b0aa288f"
+}
+],
+[
+"n > 18446744073709551615",
+{
+"sha": "d0716fe162f52a48"
+}
+],
+[
+"n > 18446744073709551616",
+{
+"sha": "3aa14cbb78694ab4"
+}
+],
+[
+"n > -9223372036854775808",
+{
+"sha": "9551743d16c83e52"
+}
+],
+[
+"n > 1.7976931348623157e308",
+{
+"sha": "750dba0256ca0adf"
+}
+],
+[
+"n > 1e400",
+{
+"sha": "6ff31740234209a7"
+}
+],
+[
+"n > 1e-400",
+{
+"sha": "6686abeab9b5979c"
+}
+],
+[
+"n > 0.1",
+{
+"sha": "533c427f2a73134e"
+}
+],
+[
+"n > 123456789.123456789",
+{
+"sha": "52d1d461af69a548"
+}
+],
+[
+"n > 0x7fffffff",
+{
+"sha": "f530e3bec532b60b"
+}
+],
+[
+"n > 0xFFFFFFFFFFFFFFFF",
+{
+"sha": "d0716fe162f52a48"
+}
+],
+[
+"n > 0x10000000000000000",
+{
+"sha": "4e03b834f25976d2"
+}
+],
+[
+"n > 0xFFFFFFFF",
+{
+"sha": "515b6551a4bd3df0"
+}
+],
+[
+"n > 0x1.8p1",
+{
+"reason": "Unable to parse the format string \"n > 0x1.8p1\""
+}
+],
+[
+"n > 0b0",
+{
+"sha": "4e03b834f25976d2"
+}
+],
+[
+"n > 0b2",
+{
+"reason": "Unable to parse the format string \"n > 0b2\""
+}
+],
+[
+"n > 0o7",
+{
+"sha": "4e03b834f25976d2"
+}
+],
+[
+"n > 0xG",
+{
+"reason": "Unable to parse the format string \"n > 0xG\""
+}
+],
+[
+"n > 1e+3",
+{
+"sha": "8043e2405ba16faa"
+}
+],
+[
+"n > 1.e3",
+{
+"sha": "850827419dd9ab64"
+}
+],
+[
+"n > 1.5E3",
+{
+"sha": "99055afd3d70e815"
+}
+],
+[
+"n > 00",
+{
+"sha": "bc1ccf279a2a7489"
+}
+],
+[
+"n > 007",
+{
+"sha": "7066ae122f195a1e"
+}
+],
+[
+"n > 0.0",
+{
+"sha": "6686abeab9b5979c"
+}
+],
+[
+"n > -0.0",
+{
+"sha": "6686abeab9b5979c"
+}
+],
+[
+"n > 0e0",
+{
+"sha": "6686abeab9b5979c"
+}
+],
+[
+"n > 1d3",
+{
+"reason": "Unable to parse the format string \"n > 1d3\""
+}
+],
+[
+"n > 1f",
+{
+"reason": "Unable to parse the format string \"n > 1f\""
+}
+],
+[
+"n > 1L",
+{
+"reason": "Unable to parse the format string \"n > 1L\""
+}
+],
+[
+"n > INF",
+{
+"sha": "907c8d317dc5998d"
+}
+],
+[
+"n > NaN",
+{
+"sha": "197386effc2c3689"
+}
+],
+[
+"n > inf",
+{
+"sha": "f2dd9d19e2879d1b"
+}
+],
+[
+"n > nan",
+{
+"sha": "2a1825f225102db0"
+}
+],
+[
+"n > 1.0e",
+{
+"reason": "Unable to parse the format string \"n > 1.0e\""
+}
+],
+[
+"n > 3 4",
+{
+"reason": "Unable to parse the format string \"n > 3 4\""
+}
+],
+[
+"a == 'x' // c",
+{
+"reason": "Unable to parse the format string \"a == 'x' // c\""
+}
+],
+[
+"a == 'x' /* c */",
+{
+"reason": "Unable to parse the format string \"a == 'x' /* c */\""
+}
+],
+[
+"a == 'x';",
+{
+"reason": "Unable to parse the format string \"a == 'x';\""
+}
+],
+[
+"a == 'x'.",
+{
+"reason": "Unable to parse the format string \"a == 'x'.\""
+}
+],
+[
+"a == 'x' ,",
+{
+"reason": "Unable to parse the format string \"a == 'x' ,\""
+}
+],
+[
+"(a == 'x'",
+{
+"reason": "Unable to parse the format string \"(a == 'x'\""
+}
+],
+[
+"a == 'x')",
+{
+"reason": "Unable to parse the format string \"a == 'x')\""
+}
+],
+[
+"a == 'x' AND",
+{
+"reason": "Unable to parse the format string \"a == 'x' AND\""
+}
+],
+[
+"AND a == 'x'",
+{
+"reason": "Unable to parse the format string \"AND a == 'x'\""
+}
+],
+[
+"a == 'x' AND AND b == 'y'",
+{
+"reason": "Unable to parse the format string \"a == 'x' AND AND b == 'y'\""
+}
+],
+[
+"a == == 'x'",
+{
+"reason": "Unable to parse the format string \"a == == 'x'\""
+}
+],
+[
+"a === 'x'",
+{
+"reason": "Unable to parse the format string \"a === 'x'\""
+}
+],
+[
+"a !== 'x'",
+{
+"reason": "Unable to parse the format string \"a !== 'x'\""
+}
+],
+[
+"a =! 'x'",
+{
+"reason": "Unable to parse the format string \"a =! 'x'\""
+}
+],
+[
+"a == 'x' == 'y'",
+{
+"reason": "Unable to parse the format string \"a == 'x' == 'y'\""
+}
+],
+[
+"a == b == c",
+{
+"reason": "Unable to parse the format string \"a == b == c\""
+}
+],
+[
+"1 == 1 == 1",
+{
+"reason": "Unable to parse the format string \"1 == 1 == 1\""
+}
+],
+[
+"a < b < c",
+{
+"reason": "Unable to parse the format string \"a < b < c\""
+}
+],
+[
+"a LIKE b LIKE c",
+{
+"reason": "Unable to parse the format string \"a LIKE b LIKE c\""
+}
+],
+[
+"a ==",
+{
+"reason": "Unable to parse the format string \"a ==\""
+}
+],
+[
+"== a",
+{
+"reason": "Unable to parse the format string \"== a\""
+}
+],
+[
+"()",
+{
+"reason": "Unable to parse the format string \"()\""
+}
+],
+[
+"(a == 'x') (b == 'y')",
+{
+"reason": "Unable to parse the format string \"(a == 'x') (b == 'y')\""
+}
+],
+[
+"",
+{
+"reason": "Unable to parse the format string \"\""
+}
+],
+[
+"random() == 1",
+{
+"sha": "248e601f896717c1"
+}
+],
+[
+"now() == now()",
+{
+"sha": "b3891a69cc6f0d05"
+}
+],
+[
+"now() < CAST(1,'NSDate')",
+{
+"sha": "bef4a7a07b830d71"
+}
+],
+[
+"d < now()",
+{
+"sha": "d76aba79f242169f"
+}
+],
+[
+"now() > d",
+{
+"sha": "7ea1c8c01407d106"
+}
+],
+[
+"FUNCTION(now(),'timeIntervalSinceNow') < 0",
+{
+"sha": "9650ff264b1c0c29"
+}
+],
+[
+"d.timeIntervalSince1970 > 1",
+{
+"sha": "181e77fdffd8000d"
+}
+],
+[
+"FUNCTION(d,'timeIntervalSinceNow') < 0",
+{
+"sha": "da6f3c8ec4d4bab4"
+}
+],
+[
+"sin(n) > 1",
+{
+"reason": "Unable to parse function name 'sin:' into supported selector (sin:) "
+}
+],
+[
+"cos(n) > 1",
+{
+"reason": "Unable to parse function name 'cos:' into supported selector (cos:) "
+}
+],
+[
+"tan(n) > 1",
+{
+"reason": "Unable to parse function name 'tan:' into supported selector (tan:) "
+}
+],
+[
+"pow(n) > 1",
+{
+"reason": "Unable to parse function name 'pow:' into supported selector (pow:) "
+}
+],
+[
+"power(n) > 1",
+{
+"reason": "Unable to parse function name 'power:' into supported selector (power:) "
+}
+],
+[
+"negate(n) > 1",
+{
+"reason": "Unable to parse function name 'negate:' into supported selector (negate:) "
+}
+],
+[
+"capitalize(n) > 1",
+{
+"reason": "Unable to parse function name 'capitalize:' into supported selector (capitalize:) "
+}
+],
+[
+"trim(a) > 1",
+{
+"reason": "Unable to parse function name 'trim:' into supported selector (trim:) "
+}
+],
+[
+"sign(n) > 1",
+{
+"reason": "Unable to parse function name 'sign:' into supported selector (sign:) "
+}
+],
+[
+"fabs(n) > 1",
+{
+"reason": "Unable to parse function name 'fabs:' into supported selector (fabs:) "
+}
+],
+[
+"rint(n) > 1",
+{
+"reason": "Unable to parse function name 'rint:' into supported selector (rint:) "
+}
+],
+[
+"string(n) > 1",
+{
+"reason": "Unable to parse function name 'string:' into supported selector (string:) "
+}
+],
+[
+"date(n) > 1",
+{
+"reason": "Unable to parse function name 'date:' into supported selector (date:) "
+}
+],
+[
+"dictionary(n) > 1",
+{
+"reason": "Unable to parse function name 'dictionary:' into supported selector (dictionary:) "
+}
+],
+[
+"array(n) > 1",
+{
+"reason": "Unable to parse function name 'array:' into supported selector (array:) "
+}
+],
+[
+"min(kids.n) > 1",
+{
+"sha": "011565876144641a"
+}
+],
+[
+"max(kids.n, 1) > 1",
+{
+"reason": "Unable to parse function name 'max' into supported selector (max) "
+}
+],
+[
+"average(kids.n) > 1",
+{
+"sha": "3e5d1b9ba5d84739"
+}
+],
+[
+"count(kids.n) > 1",
+{
+"sha": "bbd9b6d07ef00ee4"
+}
+],
+[
+"distinct(kids.n) > 1",
+{
+"sha": "4902c73defc3a93a"
+}
+],
+[
+"median(kids.n) > 1",
+{
+"sha": "e3616cb007b276a4"
+}
+],
+[
+"stddev(kids.n) > 1",
+{
+"sha": "843ff7d128d22936"
+}
+],
+[
+"mode(kids.n) > 1",
+{
+"sha": "bab1f5684d6cf5fb"
+}
+],
+[
+"length(a) > 1",
+{
+"sha": "08c9647db9192263"
+}
+],
+[
+"length(kids) > 1",
+{
+"sha": "56873b6217d6de16"
+}
+],
+[
+"noindex(a) == 'x'",
+{
+"sha": "0ffa3dd7e2eadb46"
+}
+],
+[
+"canonical(a) == 'x'",
+{
+"sha": "666e4933c6c27d68"
+}
+],
+[
+"trunc(n,1) > 1",
+{
+"reason": "Unable to parse function name 'trunc' into supported selector (trunc) "
+}
+],
+[
+"abs(-n) > 1",
+{
+"sha": "01a0252aefe9a812"
+}
+],
+[
+"abs(n + 1) > 1",
+{
+"sha": "7480a3498a029605"
+}
+],
+[
+"abs(abs(n)) > 1",
+{
+"sha": "3a1cf68b7652edda"
+}
+],
+[
+"sum(kids.n) + 1 > 1",
+{
+"sha": "c19a93aba9490061"
+}
+],
+[
+"sum(kids.n) > sum(kids.n)",
+{
+"sha": "98fb5831fc1d6289"
+}
+],
+[
+"sum({1,2}) > 1",
+{
+"sha": "d1dd88bfb8e53692"
+}
+],
+[
+"sum({1,2,3}) == 6",
+{
+"sha": "809cc7daceaf925a"
+}
+],
+[
+"count({}) > 1",
+{
+"sha": "2e115111b3895bbc"
+}
+],
+[
+"sum($VAR) > 1",
+{
+"sha": "f4111f963a81b838"
+}
+],
+[
+"sum(SELF) > 1",
+{
+"sha": "ca7d033d95dd8efc"
+}
+],
+[
+"count(SELF) > 1",
+{
+"sha": "39c5125432536f15"
+}
+],
+[
+"count(kids) > 0 AND count(up) > 0",
+{
+"sha": "cf927a102d43ffc3"
+}
+],
+[
+"length('x') > 1",
+{
+"sha": "96eff4cf50539b84"
+}
+],
+[
+"uppercase('x') == a",
+{
+"sha": "508b2024d53ee9c0"
+}
+],
+[
+"uppercase(a + b) == a",
+{
+"sha": "ab99031d81191390"
+}
+],
+[
+"uppercase(uppercase(a)) == a",
+{
+"sha": "4a31a2486420b640"
+}
+],
+[
+"UPPERCASE(a) == 'x'",
+{
+"reason": "Unable to parse function name 'UPPERCASE:' into supported selector (UPPERCASE:) "
+}
+],
+[
+"Sum(n) > 1",
+{
+"reason": "Unable to parse function name 'Sum:' into supported selector (Sum:) "
+}
+],
+[
+"SUM(n) > 1",
+{
+"reason": "Unable to parse function name 'SUM:' into supported selector (SUM:) "
+}
+],
+[
+"COUNT(kids) > 1",
+{
+"reason": "Unable to parse function name 'COUNT:' into supported selector (COUNT:) "
+}
+],
+[
+"ABS(n) > 1",
+{
+"reason": "Unable to parse function name 'ABS:' into supported selector (ABS:) "
+}
+],
+[
+"Abs(n) > 1",
+{
+"reason": "Unable to parse function name 'Abs:' into supported selector (Abs:) "
+}
+],
+[
+"NOW() > d",
+{
+"reason": "Unable to parse function name 'NOW' into supported selector (NOW) "
+}
+],
+[
+"Now() > d",
+{
+"reason": "Unable to parse function name 'Now' into supported selector (Now) "
+}
+],
+[
+"a == 'x\\0y'",
+{
+"reason": "Unable to parse the format string \"a == 'x\\0y'\""
+}
+],
+[
+"a == 'x\\101y'",
+{
+"sha": "1b860085f07a034a"
+}
+],
+[
+"a == 'x\\qy'",
+{
+"sha": "81bf3476307dac45"
+}
+],
+[
+"a == 'x\\ry'",
+{
+"sha": "0c5eb38978e09e67"
+}
+],
+[
+"a == 'x\\ay'",
+{
+"sha": "b0f63731a2395a7e"
+}
+],
+[
+"a == 'x\\vy'",
+{
+"sha": "4c2c6f8b67bf4a0e"
+}
+],
+[
+"a == 'x\\by'",
+{
+"sha": "0bb0ab6bcd07931a"
+}
+],
+[
+"a == 'x\\fy'",
+{
+"sha": "85530b0bf4091605"
+}
+],
+[
+"a == 'x\\U00000041y'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a == 'x\\u00y'",
+{
+"sha": "4e719e6a5d04b470"
+}
+],
+[
+"a == 'x\\u004y'",
+{
+"sha": "5bd7d98600be8099"
+}
+],
+[
+"a == 'x\\x4y'",
+{
+"sha": "d5702de544c1a116"
+}
+],
+[
+"a == 'x\\xZZy'",
+{
+"sha": "84f0471fba874274"
+}
+],
+[
+"a == 'x\\x414y'",
+{
+"sha": "56fcc997f7de8fa9"
+}
+],
+[
+"a == 'x\\u00e9y'",
+{
+"sha": "5490b5c82501f59c"
+}
+],
+[
+"a == 'x\\ud83d\\ude00y'",
+{
+"sha": "15361e0a919310ae"
+}
+],
+[
+"a == 'x\\Ny'",
+{
+"sha": "3e00e0a7db030ca5"
+}
+],
+[
+"a == 'x\\/y'",
+{
+"sha": "c49181fb616c5a7f"
+}
+],
+[
+"a == 'x\\ y'",
+{
+"sha": "d9255aed0f6e41fe"
+}
+],
+[
+"a == 'x\\1y'",
+{
+"reason": "Unable to parse the format string \"a == 'x\\1y'\""
+}
+],
+[
+"a == 'x\\00y'",
+{
+"reason": "Unable to parse the format string \"a == 'x\\00y'\""
+}
+],
+[
+"a == 'x\\8y'",
+{
+"reason": "Unable to parse the format string \"a == 'x\\8y'\""
+}
+],
+[
+"a == 'x\\ey'",
+{
+"sha": "f1f9fb4a3c414193"
+}
+],
+[
+"a == 'x\\sy'",
+{
+"sha": "24f972555003dc3e"
+}
+],
+[
+"a == 'x\\dy'",
+{
+"sha": "a65dca0d3d5dd26a"
+}
+],
+[
+"a == 'x\\.y'",
+{
+"sha": "9921fe3d417f21b8"
+}
+],
+[
+"a == 'x\\$y'",
+{
+"sha": "a8a9238fb9daa8e3"
+}
+],
+[
+"a == 'x\\%y'",
+{
+"sha": "49aac8c71f669e69"
+}
+],
+[
+"a == \"x\\ny\"",
+{
+"sha": "c54ed0fda9bd2cdb"
+}
+],
+[
+"a == 'x\ny'",
+{
+"sha": "d9255aed0f6e41fe"
+}
+],
+[
+"a == '\\u0000'",
+{
+"sha": "3e2da85b9ffaaa79"
+}
+],
+[
+"a == 'x\\\\'",
+{
+"sha": "c89537df28744b86"
+}
+],
+[
+"a == '\\\\\\\\'",
+{
+"sha": "991f5a877ec8c27c"
+}
+],
+[
+"a == '\\''",
+{
+"sha": "1242643c3ffb989a"
+}
+],
+[
+"a == '\"'",
+{
+"sha": "577af4e4fe36ed2a"
+}
+],
+[
+"a == \"\\\"\"",
+{
+"sha": "577af4e4fe36ed2a"
+}
+],
+[
+"a == \"'\"",
+{
+"sha": "1242643c3ffb989a"
+}
+],
+[
+"a == '😀'",
+{
+"sha": "b0ca059923156c84"
+}
+],
+[
+"a == 'x\ty'",
+{
+"sha": "d9255aed0f6e41fe"
+}
+],
+[
+"FUNCTION('x')",
+{
+"reason": "User-defined function expressions must have at least a target and a selector; got ((\n    \"\\\"x\\\"\"\n))"
+}
+],
+[
+"FUNCTION($v)",
+{
+"reason": "User-defined function expressions must have at least a target and a selector; got ((\n    \"$v\"\n))"
+}
+],
+[
+"FUNCTION(1)",
+{
+"reason": "User-defined function expressions must have at least a target and a selector; got ((\n    1\n))"
+}
+],
+[
+"FUNCTION(a, 'x') + 1 > 1",
+{
+"sha": "2e1d3847871801fb"
+}
+],
+[
+"FUNCTION(FUNCTION(a,'x'),'y') == 1",
+{
+"sha": "cd83826ef73e4b9e"
+}
+],
+[
+"FUNCTION(a, $v) == 1",
+{
+"reason": "User-defined function expressions must have a predefinedSelector; got ($v)"
+}
+],
+[
+"FUNCTION(a, 'x', b) == 1",
+{
+"sha": "c0ecfd0a36f5557b"
+}
+],
+[
+"FUNCTION(a, 'x', FUNCTION(b,'y')) == 1",
+{
+"sha": "0f3b087f3e8737b6"
+}
+],
+[
+"FUNCTION(1, 'x') == 1",
+{
+"sha": "2ea95976bbd44047"
+}
+],
+[
+"FUNCTION('a', 'b') == 1",
+{
+"sha": "3c67c8cdd5cb766e"
+}
+],
+[
+"FUNCTION({1,2}, 'count') == 2",
+{
+"sha": "390f84366fcad231"
+}
+],
+[
+"FUNCTION(a,'x:') == 1",
+{
+"sha": "a414aba6779150c7"
+}
+],
+[
+"FUNCTION(a,'') == 1",
+{
+"sha": "9c0d097e7b975b33"
+}
+],
+[
+"function(a,'x') == 1",
+{
+"sha": "4ffb16ac412bc6ec"
+}
+],
+[
+"FUNCTION(a, 'x',) == 1",
+{
+"reason": "Unable to parse the format string \"FUNCTION(a, 'x',) == 1\""
+}
+],
+[
+"FUNCTION(a,'x' 'y') == 1",
+{
+"reason": "Unable to parse the format string \"FUNCTION(a,'x' 'y') == 1\""
+}
+],
+[
+"FUNCTION(kids.n, 'sum') > 1 AND FUNCTION(kids, 'count') > 1",
+{
+"sha": "59ccfa49ff7f798d"
+}
+],
+[
+"FUNCTION(a, nil) == 1",
+{
+"reason": "Can't get selector from non-string ((null))"
+}
+],
+[
+"FUNCTION(a, TRUE) == 1",
+{
+"reason": "Can't get selector from non-string (1)"
+}
+],
+[
+"FUNCTION(a, SELF) == 1",
+{
+"reason": "User-defined function expressions must have a predefinedSelector; got (SELF)"
+}
+],
+[
+"FUNCTION(a, {1}) == 1",
+{
+"reason": "User-defined function expressions must have a predefinedSelector; got ({1})"
+}
+],
+[
+"CAST('abc','NSString') == a",
+{
+"sha": "af86d9c7abec6b0f"
+}
+],
+[
+"CAST(1,'NSString') + 'x' == a",
+{
+"sha": "0113f7e99aa562b0"
+}
+],
+[
+"CAST(TRUE,'NSString') == a",
+{
+"sha": "e1d52ca87415d2f6"
+}
+],
+[
+"CAST(nil,'NSString') == a",
+{
+"sha": "b9ab3df289b48de0"
+}
+],
+[
+"CAST(1,'NSNumber') + 1 > 1",
+{
+"sha": "db295d3cfc673dcc"
+}
+],
+[
+"CAST('1.5','NSNumber') == n",
+{
+"sha": "be66dfb4f2ba1d07"
+}
+],
+[
+"CAST('abc','NSNumber') == n",
+{
+"reason": "Don't know how to cast (abc) into type \"NSNumber\""
+}
+],
+[
+"CAST('0x10','NSNumber') == n",
+{
+"sha": "7e836b5769f764b4"
+}
+],
+[
+"CAST(' 7 ','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST(1.5,'NSNumber') == n",
+{
+"sha": "be66dfb4f2ba1d07"
+}
+],
+[
+"CAST(1.5,'NSDecimalNumber') == n",
+{
+"sha": "d157e42f5e0db75a"
+}
+],
+[
+"CAST('1','NSDecimalNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST(1,'NSMutableString') == a",
+{
+"sha": "e1d52ca87415d2f6"
+}
+],
+[
+"CAST(1,'NSObject') == a",
+{
+"reason": "Don't know how to cast (1) into type \"NSObject\""
+}
+],
+[
+"CAST(1,'NSDictionary') == a",
+{
+"reason": "Don't know how to cast (1) into type \"NSDictionary\""
+}
+],
+[
+"CAST(1,'NSSet') == a",
+{
+"reason": "Don't know how to cast (1) into type \"NSSet\""
+}
+],
+[
+"CAST('x','NSData') == a",
+{
+"reason": "Don't know how to cast (x) into type \"NSData\""
+}
+],
+[
+"CAST(1,'NSURL') == a",
+{
+"reason": "*** -[NSURL initWithString:relativeToURL:encodingInvalidCharacters:]: object already initialized"
+}
+],
+[
+"CAST(1,'NSDate') + 1 > d",
+{
+"sha": "7fb3c45453132604"
+}
+],
+[
+"CAST(a,'NSString') == b",
+{
+"sha": "bae7324c69502a3a"
+}
+],
+[
+"CAST(a,'Foo') == b",
+{
+"sha": "4d3a93c0c8217e05"
+}
+],
+[
+"CAST(a,1) == b",
+{
+"sha": "1154eb4b1a18bc79"
+}
+],
+[
+"CAST(a,b) == b",
+{
+"sha": "92703e754d69ec43"
+}
+],
+[
+"CAST(a,$v) == b",
+{
+"sha": "fd523d7cc1def7d3"
+}
+],
+[
+"CAST(1,$v) == b",
+{
+"sha": "07d9d65e5c6a77af"
+}
+],
+[
+"CAST(1,a) == b",
+{
+"sha": "856e3c6b8c4cffb5"
+}
+],
+[
+"CAST(1,nil) == b",
+{
+"sha": "9ace49e121f49d0f"
+}
+],
+[
+"CAST(nil,'NSDate') == d",
+{
+"reason": "Don't know how to cast ((null)) into type \"NSDate\""
+}
+],
+[
+"CAST(TRUE,'NSNumber') == n",
+{
+"sha": "891b0d3696deed08"
+}
+],
+[
+"CAST(TRUE,'NSDate') == d",
+{
+"sha": "05a519ebe9532a02"
+}
+],
+[
+"CAST(2,'NSDate') == CAST(1,'NSDate')",
+{
+"sha": "9d7cf26a391f3939"
+}
+],
+[
+"CAST(1,'NSDate') > 0",
+{
+"sha": "d4a535cdf7bd7602"
+}
+],
+[
+"CAST(0.5,'NSString') == a",
+{
+"sha": "73ad48c3b44d1bb9"
+}
+],
+[
+"CAST(100000000,'NSString') == a",
+{
+"sha": "a7241c833eb349a0"
+}
+],
+[
+"CAST(1e20,'NSString') == a",
+{
+"sha": "6a132449fa63fa58"
+}
+],
+[
+"CAST(-1,'NSString') == a",
+{
+"sha": "599387305a185ed8"
+}
+],
+[
+"CAST(1,'NSString','NSString') == a",
+{
+"sha": "e1d52ca87415d2f6"
+}
+],
+[
+"CAST(CAST(1,'NSString'),'NSNumber') == n",
+{
+"sha": "8f78cc85f2e12e9e"
+}
+],
+[
+"CAST(CAST(1,'NSNumber'),'NSString') == a",
+{
+"sha": "e1d52ca87415d2f6"
+}
+],
+[
+"CAST(1.0,'NSString') == a",
+{
+"sha": "e1d52ca87415d2f6"
+}
+],
+[
+"CAST(1.0,'NSNumber') == n",
+{
+"sha": "25dadb236e253316"
+}
+],
+[
+"CAST(123456789012345678,'NSString') == a",
+{
+"sha": "9a64b3cc9387e80e"
+}
+],
+[
+"CAST(1,'NSDate').timeIntervalSince1970 > 1",
+{
+"sha": "9b139ed87f39c17f"
+}
+],
+[
+"FUNCTION(CAST(1,'NSDate'),'timeIntervalSince1970') > 1",
+{
+"sha": "28660edbdf4bcbc8"
+}
+],
+[
+"d > CAST(1,'NSDate') AND d < CAST(CAST(1,'NSDate'),'NSDate')",
+{
+"sha": "d0c83806c19c94c4"
+}
+],
+[
+"CAST(1,'NSDate') == CAST(1.0,'NSDate')",
+{
+"sha": "cc2b842c24e44030"
+}
+],
+[
+"CAST(0,'NSDate') == CAST(-0,'NSDate')",
+{
+"sha": "ba248800ae22d425"
+}
+],
+[
+"CAST(1.0e9,'NSDate') == d",
+{
+"sha": "a7461d6a0ff14f3b"
+}
+],
+[
+"NOT NONE kids.a == 'x'",
+{
+"sha": "9e4f4b0766dbf03a"
+}
+],
+[
+"NONE kids.a == 'x' OR a == 'y'",
+{
+"sha": "756f7be40abad744"
+}
+],
+[
+"NOT (NONE kids.a == 'x')",
+{
+"sha": "9e4f4b0766dbf03a"
+}
+],
+[
+"kids.in == 1",
+{
+"reason": "Unable to parse the format string \"kids.in == 1\""
+}
+],
+[
+"kids.and == 1",
+{
+"reason": "Unable to parse the format string \"kids.and == 1\""
+}
+],
+[
+"kids.self == 1",
+{
+"sha": "278e85e84dd240ef"
+}
+],
+[
+"a.SELF == 1",
+{
+"sha": "2c5ab9f5ea8d024d"
+}
+],
+[
+"a.ANY == 1",
+{
+"reason": "Unable to parse the format string \"a.ANY == 1\""
+}
+],
+[
+"kids[n].a == 1",
+{
+"sha": "6bf152207fc01a9a"
+}
+],
+[
+"kids[a.b] == 1",
+{
+"sha": "6e32269b74c42f94"
+}
+],
+[
+"kids[n + 1] == 1",
+{
+"sha": "1fc46244135e3b11"
+}
+],
+[
+"kids[FIRST] == 1",
+{
+"sha": "9808261fb20583eb"
+}
+],
+[
+"kids[FIRST].a.b == 1",
+{
+"sha": "aba126e18bea7fee"
+}
+],
+[
+"kids [0] == 1",
+{
+"sha": "244df4267870361a"
+}
+],
+[
+"kids[ 0 ] == 1",
+{
+"sha": "244df4267870361a"
+}
+],
+[
+"kids[0].@count == 1",
+{
+"sha": "fe6526af518f08a7"
+}
+],
+[
+"kids[0].@sum.n == 1",
+{
+"sha": "d212183eef11de2a"
+}
+],
+[
+"(kids)[0] == 1",
+{
+"sha": "244df4267870361a"
+}
+],
+[
+"(kids[0]) == 1",
+{
+"sha": "244df4267870361a"
+}
+],
+[
+"{1,2}[0] == 1",
+{
+"sha": "e1211db037488fca"
+}
+],
+[
+"'abc'[0] == 'a'",
+{
+"sha": "220ae12408d1213a"
+}
+],
+[
+"$v[0] == 1",
+{
+"sha": "46ce1a96699458ce"
+}
+],
+[
+"d > $NOW",
+{
+"sha": "397bc3474e0d5551"
+}
+],
+[
+"d > $NOW.a",
+{
+"sha": "1f0f8a62e1998fa3"
+}
+],
+[
+"$FETCH_SOURCE.up.a == 'x' AND a == 'y'",
+{
+"sha": "9b0d8aefea839119"
+}
+],
+[
+"a IN {'x','y'} AND NOT (b IN {'z'})",
+{
+"sha": "c62bbab0fe17b9ce"
+}
+],
+[
+"a IN {a}",
+{
+"sha": "a42e8a1ca4866198"
+}
+],
+[
+"a IN {a.b}",
+{
+"sha": "ab03740558b30b69"
+}
+],
+[
+"a IN {a + b}",
+{
+"sha": "5ee4ce941c7d820f"
+}
+],
+[
+"a IN {-1}",
+{
+"sha": "7a8b73e68f6a4886"
+}
+],
+[
+"a IN {-n}",
+{
+"sha": "a22fe889bd991c0b"
+}
+],
+[
+"a IN {FUNCTION(a,'x')}",
+{
+"sha": "781de73ac2579e26"
+}
+],
+[
+"a IN {CAST(1,'NSDate')}",
+{
+"sha": "ef73ff67c43a4a5b"
+}
+],
+[
+"a IN {SUBQUERY(kids,$k,TRUEPREDICATE)}",
+{
+"sha": "02054a2cc1748dd4"
+}
+],
+[
+"a IN {1,{2,3}}",
+{
+"sha": "b1817bd42e77078b"
+}
+],
+[
+"{} == a",
+{
+"sha": "f3a152a381b1e6d0"
+}
+],
+[
+"{a} == {b}",
+{
+"sha": "aa2ab891c78fa3ee"
+}
+],
+[
+"{1,2} IN {1}",
+{
+"sha": "061363dccb78639a"
+}
+],
+[
+"{1,2}.@count == 2",
+{
+"sha": "2ea624fe6b052409"
+}
+],
+[
+"{1,2}.@sum == 3",
+{
+"sha": "9588c02b108bc890"
+}
+],
+[
+"SUBQUERY({1,2},$k,$k>1).@count == 1",
+{
+"sha": "f6dedb04196a72f2"
+}
+],
+[
+"SUBQUERY(kids,$k,$k.n>1).@count > SUBQUERY(kids,$j,$j.n>1).@count",
+{
+"sha": "0441e7bb966eafbb"
+}
+],
+[
+"ALL kids.n > 1 AND ANY kids.n < 5",
+{
+"sha": "1467d6524604587c"
+}
+],
+[
+"ANY kids.n > 1 OR ALL kids.n < 5",
+{
+"sha": "e68d538f2ae54c44"
+}
+],
+[
+"ANY kids.up.a == 'x'",
+{
+"sha": "fd36ebd13e56bfc7"
+}
+],
+[
+"ANY kids.@count == 1",
+{
+"sha": "081d0b35c5fa7a1b"
+}
+],
+[
+"ANY kids == $v",
+{
+"sha": "770015066bcbfe83"
+}
+],
+[
+"ALL {1,2} > 0",
+{
+"sha": "0f23dab6116474f7"
+}
+],
+[
+"ANY {1,2} > 0",
+{
+"sha": "36cde8ba975a6e89"
+}
+],
+[
+"ANY a IN {'x'}",
+{
+"sha": "523c291b0c6be420"
+}
+],
+[
+"ANY a CONTAINS 'x'",
+{
+"sha": "a7966cefafb13fa2"
+}
+],
+[
+"ANY n BETWEEN {1,2}",
+{
+"sha": "94a073bf36cdeb2f"
+}
+],
+[
+"ANY SELF == $v",
+{
+"sha": "2d4933c988ccd00e"
+}
+],
+[
+"ANY $v.a == 1",
+{
+"sha": "b94b0a58424c234f"
+}
+],
+[
+"ANY FUNCTION(a,'x') == 1",
+{
+"sha": "132ebac5eab9404b"
+}
+],
+[
+"ANY sum(kids.n) == 1",
+{
+"sha": "fcd2906123bca747"
+}
+],
+[
+"ANY CAST(a,'NSString') == 'x'",
+{
+"sha": "29d919bda0b4b1cf"
+}
+],
+[
+"ANY kids[0].a == 1",
+{
+"sha": "a8622ea7225cd6fb"
+}
+],
+[
+"SOME kids.a == 'x' AND SOME kids.n > 1",
+{
+"sha": "577fdc1ee67a3c15"
+}
+],
+[
+"a == 'x' OR TRUEPREDICATE",
+{
+"sha": "15d7e6c310d63b7c"
+}
+],
+[
+"NOT FALSEPREDICATE",
+{
+"sha": "6d8a5aa072855bba"
+}
+],
+[
+"NOT (TRUEPREDICATE AND FALSEPREDICATE)",
+{
+"sha": "c46e1459bcd7371a"
+}
+],
+[
+"(a == 'x') OR (TRUEPREDICATE)",
+{
+"sha": "15d7e6c310d63b7c"
+}
+],
+[
+"TRUEPREDICATE OR TRUEPREDICATE OR TRUEPREDICATE",
+{
+"sha": "e791ae1f34db4d7a"
+}
+],
+[
+"NOT NOT NOT a == 'x'",
+{
+"sha": "a21de12eb90e2fb9"
+}
+],
+[
+"NOT (NOT (NOT a == 'x'))",
+{
+"sha": "a21de12eb90e2fb9"
+}
+],
+[
+"! ! a == 'x'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"!(!(a == 'x'))",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"NOT (a == 'x' AND NOT (b == 'y'))",
+{
+"sha": "9b3d94fdfaeb3b91"
+}
+],
+[
+"a == 'x' AND b == 'y' OR n > 1 AND f == 1",
+{
+"sha": "3aa661ccd0a6daa4"
+}
+],
+[
+"(a == 'x' OR b == 'y') AND (n > 1 OR f == 1)",
+{
+"sha": "41e2c815fd406b6a"
+}
+],
+[
+"a == 'x' OR (b == 'y' AND (n > 1 OR f == 1))",
+{
+"sha": "0820b54c25619df7"
+}
+],
+[
+"a == 'x' AND (b == 'y' AND (n > 1 AND f == 1))",
+{
+"sha": "2260ef6fb8933951"
+}
+],
+[
+"(((a == 'x' AND b == 'y') AND n > 1) AND f == 1)",
+{
+"sha": "2260ef6fb8933951"
+}
+],
+[
+"a == 'x' AND (b == 'y' OR (n > 1 AND f == 1))",
+{
+"sha": "a5411f9e8b55c07c"
+}
+],
+[
+"n == 1 + 2 * 3",
+{
+"sha": "a7940b476c815938"
+}
+],
+[
+"(1 + 2) * 3 == n",
+{
+"sha": "7345c309b82c63d0"
+}
+],
+[
+"n == 2 ** 3",
+{
+"sha": "0f5cfcf3912e79c7"
+}
+],
+[
+"n == -2 ** 2",
+{
+"sha": "d0c34e71efa36311"
+}
+],
+[
+"n == - 2 ** 2",
+{
+"sha": "d0c34e71efa36311"
+}
+],
+[
+"n == 1 - -1",
+{
+"sha": "5612c3eb5fd92197"
+}
+],
+[
+"n == 1 + -1",
+{
+"sha": "8434076b3845437d"
+}
+],
+[
+"n == 1+-1",
+{
+"sha": "8434076b3845437d"
+}
+],
+[
+"n == (-1)",
+{
+"sha": "348b04ce3dcc5e7e"
+}
+],
+[
+"n == -(-(-1))",
+{
+"sha": "348b04ce3dcc5e7e"
+}
+],
+[
+"n == - (1)",
+{
+"sha": "348b04ce3dcc5e7e"
+}
+],
+[
+"n == -1 - 1",
+{
+"sha": "3aa2b1facc0a0d7e"
+}
+],
+[
+"n == -1 * -1",
+{
+"sha": "b804518ffb66f3ff"
+}
+],
+[
+"n == 1e2 + 1",
+{
+"sha": "c67e68f43bdf9816"
+}
+],
+[
+"n == .5 + .5",
+{
+"sha": "054e6f4d8f69b3ee"
+}
+],
+[
+"n == 0x10 + 1",
+{
+"sha": "d63d667aa2fb0150"
+}
+],
+[
+"n == 10 / 4",
+{
+"sha": "67c6da646bc3196d"
+}
+],
+[
+"n == 10 / 4.0",
+{
+"sha": "5f1fa61034c635da"
+}
+],
+[
+"n == 1 << 33",
+{
+"sha": "61673e9c9b82d395"
+}
+],
+[
+"n == 1 >> 1",
+{
+"sha": "65097386fb14443e"
+}
+],
+[
+"n == 5 & 3",
+{
+"sha": "1877d8d132ca9b5c"
+}
+],
+[
+"n == 5 | 3",
+{
+"sha": "f08a8abdf9283ae6"
+}
+],
+[
+"n == 5 ^ 3",
+{
+"sha": "291fe791c928f129"
+}
+],
+[
+"n == 'a' + 'b'",
+{
+"sha": "3b691884890fc4d1"
+}
+],
+[
+"a == 'x'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a == 'x\\\\u0041'",
+{
+"sha": "47bf721f918a3242"
+}
+],
+[
+"a == 'caf\\u00e9'",
+{
+"sha": "271ba7030062e18f"
+}
+],
+[
+"a == 'tab\\tx'",
+{
+"sha": "46ea359b4bb74850"
+}
+],
+[
+"a == '\\n'",
+{
+"sha": "be5645c5ad6e8359"
+}
+],
+[
+"a == '\\\\n'",
+{
+"sha": "dd73b2461e0244bb"
+}
+],
+[
+"a == 'a\\\\\\\\b'",
+{
+"sha": "1e0bdbf3661f49b5"
+}
+],
+[
+"a == 'x\\\"y'",
+{
+"sha": "e82cb2de7d87df70"
+}
+],
+[
+"a == \"x\\'y\"",
+{
+"sha": "e1e7fba49dca120a"
+}
+],
+[
+"a == 'x\\000y'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a == 'x\\377y'",
+{
+"sha": "f39103cc65aa0d4d"
+}
+],
+[
+"a == 'x\\400y'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a == 'x\\18y'",
+{
+"reason": "Unable to parse the format string \"a == 'x\\18y'\""
+}
+],
+[
+"d == CAST(0,'NSDate')",
+{
+"sha": "dbefca86416e078d"
+}
+],
+[
+"d > CAST(978307200,'NSDate')",
+{
+"sha": "77c5bbef5dbe7464"
+}
+],
+[
+"d > CAST(631152000,'NSDate') AND d < CAST(1000000000,'NSDate')",
+{
+"sha": "f8bb43a4ee89bd41"
+}
+],
+[
+"d >= now()",
+{
+"sha": "5ef67fddf2168da4"
+}
+],
+[
+"d == FUNCTION(now(),'dateByAddingTimeInterval:',60)",
+{
+"sha": "795d9baceb6908c7"
+}
+],
+[
+"d > FUNCTION(now(),'dateByAddingTimeInterval:',-60*60)",
+{
+"sha": "6774a25578997b42"
+}
+],
+[
+"FUNCTION(d,'timeIntervalSinceNow') > 0",
+{
+"sha": "71cd9ada6fd828a8"
+}
+],
+[
+"d.timeIntervalSinceNow > 0",
+{
+"sha": "f29542e6c3165d05"
+}
+],
+[
+"a == $x AND b == $x",
+{
+"sha": "65d13953f448d724"
+}
+],
+[
+"$x == $y AND $y == $z",
+{
+"sha": "2f08d989680224cd"
+}
+],
+[
+"a == $x.y.z",
+{
+"sha": "151156bdf65772d4"
+}
+],
+[
+"$x.y == $z.w",
+{
+"sha": "e310fe1b29516e45"
+}
+],
+[
+"a == $_",
+{
+"sha": "385d9a3280401665"
+}
+],
+[
+"a == $a1",
+{
+"sha": "4631abbe84b83b40"
+}
+],
+[
+"a == $A_b",
+{
+"sha": "e4fe257de7262e9e"
+}
+],
+[
+"a == $123",
+{
+"reason": "Unable to parse the format string \"a == $123\""
+}
+],
+[
+"a == $-x",
+{
+"reason": "Unable to parse the format string \"a == $-x\""
+}
+],
+[
+"a == $x-y",
+{
+"sha": "77f3071bb2f60bcd"
+}
+],
+[
+"a == $x y",
+{
+"reason": "Unable to parse the format string \"a == $x y\""
+}
+],
+[
+"a == 'x' AND (",
+{
+"reason": "Unable to parse the format string \"a == 'x' AND (\""
+}
+],
+[
+"a == 'x' AND )",
+{
+"reason": "Unable to parse the format string \"a == 'x' AND )\""
+}
+],
+[
+"(a == 'x'))",
+{
+"reason": "Unable to parse the format string \"(a == 'x'))\""
+}
+],
+[
+"((a == 'x')",
+{
+"reason": "Unable to parse the format string \"((a == 'x')\""
+}
+],
+[
+"a == ('x')",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a == (('x'))",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"(a) == ('x')",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"(a == 'x') == TRUEPREDICATE",
+{
+"reason": "Unable to parse the format string \"(a == 'x') == TRUEPREDICATE\""
+}
+],
+[
+"TRUEPREDICATE == TRUEPREDICATE",
+{
+"reason": "Unable to parse the format string \"TRUEPREDICATE == TRUEPREDICATE\""
+}
+],
+[
+"a == TRUEPREDICATE",
+{
+"reason": "Unable to parse the format string \"a == TRUEPREDICATE\""
+}
+],
+[
+"a IN (1,2)",
+{
+"reason": "Unable to parse the format string \"a IN (1,2)\""
+}
+],
+[
+"a IN [1,2]",
+{
+"reason": "Unable to parse the format string \"a IN [1,2]\""
+}
+],
+[
+"a IN <1,2>",
+{
+"reason": "Unable to parse the format string \"a IN <1,2>\""
+}
+],
+[
+"a == [1,2]",
+{
+"reason": "Unable to parse the format string \"a == [1,2]\""
+}
+],
+[
+"a == [c]",
+{
+"reason": "Unable to parse the format string \"a == [c]\""
+}
+],
+[
+"a == b[c]",
+{
+"sha": "cdfb4ef0ec600ad3"
+}
+],
+[
+"a[c] == b",
+{
+"sha": "6aa51a3057fee14b"
+}
+],
+[
+"a == #x",
+{
+"sha": "3b13b938bbd8b728"
+}
+],
+[
+"a == `x`",
+{
+"reason": "Unable to parse the format string \"a == `x`\""
+}
+],
+[
+"a == @x",
+{
+"sha": "00177e0b64b1c327"
+}
+],
+[
+"a ~= 'x'",
+{
+"reason": "Unable to parse the format string \"a ~= 'x'\""
+}
+],
+[
+"a =~ 'x'",
+{
+"sha": "a53186c3d8797328"
+}
+],
+[
+"a LIKE 'x' ESCAPE 'y'",
+{
+"reason": "Unable to parse the format string \"a LIKE 'x' ESCAPE 'y'\""
+}
+],
+[
+"a CONTAINS[c] b CONTAINS[d] c",
+{
+"reason": "Unable to parse the format string \"a CONTAINS[c] b CONTAINS[d] c\""
+}
+],
+[
+"n == 0.5 + 0.5",
+{
+"sha": "054e6f4d8f69b3ee"
+}
+],
+[
+"n == 1.5 + 1.5",
+{
+"sha": "fad3faa7a699c3ad"
+}
+],
+[
+"n == 2.5 + 2.5",
+{
+"sha": "b358fb7f8c61ba4c"
+}
+],
+[
+"n == 0.1 + 0.1",
+{
+"sha": "f93ef7db321d7168"
+}
+],
+[
+"n == 100.0 + 100.0",
+{
+"sha": "f948b7e7f3425d82"
+}
+],
+[
+"n == 1e10 + 1e10",
+{
+"sha": "53cf1bd137eca29e"
+}
+],
+[
+"n == 3.14 + 3.14",
+{
+"sha": "144a677fee17c701"
+}
+],
+[
+"n == 0.0 + 0.0",
+{
+"sha": "ee2a9b2fe4b3d16b"
+}
+],
+[
+"n == 1.0 + 1.0",
+{
+"sha": "b87a0732bbf00ff3"
+}
+],
+[
+"n == -1.5 + -1.5",
+{
+"sha": "87156a7bf5b5511c"
+}
+],
+[
+"n == 1e300 + 1e300",
+{
+"sha": "118c9016e9d5f859"
+}
+],
+[
+"n == 1e-300 + 1e-300",
+{
+"sha": "5c888d62173fa49f"
+}
+],
+[
+"n == 123456.789 + 123456.789",
+{
+"sha": "7c99df16854478fb"
+}
+],
+[
+"n == 0.25 + 0.25",
+{
+"sha": "1c563b0f4b8cc2aa"
+}
+],
+[
+"n == 1234567.0 + 1234567.0",
+{
+"sha": "50c007591d4eb904"
+}
+],
+[
+"n == 1 + 1",
+{
+"sha": "3bfe970c5f42911d"
+}
+],
+[
+"n == 255 + 255",
+{
+"sha": "eea3abb71dff0c13"
+}
+],
+[
+"n == 65536 + 65536",
+{
+"sha": "ed1fad29fbc7a525"
+}
+],
+[
+"n == 1000000 + 1000000",
+{
+"sha": "ae36de5388f85976"
+}
+],
+[
+"n == 4294967296 + 4294967296",
+{
+"sha": "b84a9dc9e7c6bea6"
+}
+],
+[
+"n == 1099511627776 + 1099511627776",
+{
+"sha": "7f0174496e61f070"
+}
+],
+[
+"n == 72057594037927936 + 72057594037927936",
+{
+"sha": "d417acdc8b7d5e67"
+}
+],
+[
+"n == 1152921504606846976 + 1152921504606846976",
+{
+"sha": "d4d4a968fa13805b"
+}
+],
+[
+"n == 4611686018427387904 + 4611686018427387904",
+{
+"sha": "df1fff7e6ab42f98"
+}
+],
+[
+"n == 9223372036854775807 + 9223372036854775807",
+{
+"sha": "ed13a63578f7017e"
+}
+],
+[
+"n == 9223372036854775808 + 9223372036854775808",
+{
+"sha": "014c5ad85634ffcf"
+}
+],
+[
+"n == 18446744073709551615 + 18446744073709551615",
+{
+"sha": "0e818aa32090bd7b"
+}
+],
+[
+"n == -1 + -1",
+{
+"sha": "827bd5ed55a881b6"
+}
+],
+[
+"n == -255 + -255",
+{
+"sha": "80c54eb4e515c149"
+}
+],
+[
+"n == -1000000 + -1000000",
+{
+"sha": "96c03e8f55e0b717"
+}
+],
+[
+"n == -4294967296 + -4294967296",
+{
+"sha": "484afa112014576f"
+}
+],
+[
+"n == -9223372036854775808 + -9223372036854775808",
+{
+"sha": "7bf5623e35d4a41c"
+}
+],
+[
+"n == 'ab' + 'ab'",
+{
+"sha": "44c90dfa0fb8d264"
+}
+],
+[
+"n == 'abcdefgh' + 'abcdefgh'",
+{
+"sha": "1ea93fba0e702c97"
+}
+],
+[
+"n == 'abcdefghijkl' + 'abcdefghijkl'",
+{
+"sha": "b0d526e9a427eeab"
+}
+],
+[
+"n == 'abcdefghijklmnopqrstuvwxyz' + 'abcdefghijklmnopqrstuvwxyz'",
+{
+"sha": "fcc004df7b180064"
+}
+],
+[
+"n == 'é' + 'é'",
+{
+"sha": "8face7ad0ea5bcd0"
+}
+],
+[
+"n == '日本語' + '日本語'",
+{
+"sha": "a10892625b65c485"
+}
+],
+[
+"n == 'a b c' + 'a b c'",
+{
+"sha": "337dd9578a1c14ff"
+}
+],
+[
+"n == TRUE + TRUE",
+{
+"sha": "9765ce0b5a14d116"
+}
+],
+[
+"n == nil + nil",
+{
+"sha": "35d768b3c0f2e9c9"
+}
+],
+[
+"n == $x + $x",
+{
+"sha": "e4c955815fe8379d"
+}
+],
+[
+"n == a + a",
+{
+"sha": "5bd392168e254f51"
+}
+],
+[
+"n == a.b + a.b",
+{
+"sha": "c3ed249d5c19173c"
+}
+],
+[
+"n == SELF + SELF",
+{
+"sha": "9aaefacaccb9087c"
+}
+],
+[
+"n == {1,2} + {1,2}",
+{
+"sha": "84164b08ab3dcfdc"
+}
+],
+[
+"n == CAST(1,'NSDate') + CAST(1,'NSDate')",
+{
+"sha": "c1db5b692b7e33d9"
+}
+],
+[
+"n == NO + NO",
+{
+"sha": "eac288762ba7c20e"
+}
+],
+[
+"a == ~n",
+{
+"sha": "483c69bcc33d3d91"
+}
+],
+[
+"a == ~1",
+{
+"sha": "bc08824cbd6ea528"
+}
+],
+[
+"a == ~ ~n",
+{
+"sha": "a10979ca2847b5c4"
+}
+],
+[
+"a == -~n",
+{
+"sha": "80fb0c76a12b0486"
+}
+],
+[
+"a == ~-n",
+{
+"sha": "08d616c96997c8f3"
+}
+],
+[
+"a == ~n.a",
+{
+"sha": "beb1c290817b1861"
+}
+],
+[
+"a == ~kids.n",
+{
+"sha": "0909cd648aa099ee"
+}
+],
+[
+"a == ~(n + 1)",
+{
+"sha": "3b73cff760a0070b"
+}
+],
+[
+"a == ~'x'",
+{
+"sha": "a53186c3d8797328"
+}
+],
+[
+"a == ~$x",
+{
+"sha": "f93f032f4b39a861"
+}
+],
+[
+"a == 1 + ~2",
+{
+"sha": "1e4856f6c6c19871"
+}
+],
+[
+"n == ~n + 1",
+{
+"sha": "ad21c6bd37a146d4"
+}
+],
+[
+"~ == n",
+{
+"reason": "Unable to parse the format string \"~ == n\""
+}
+],
+[
+"n ~ 2",
+{
+"reason": "Unable to parse the format string \"n ~ 2\""
+}
+],
+[
+"a == #x.y",
+{
+"sha": "794f96cc8fc271e0"
+}
+],
+[
+"a == #1",
+{
+"reason": "Unable to parse the format string \"a == #1\""
+}
+],
+[
+"a == # x",
+{
+"reason": "Unable to parse the format string \"a == # x\""
+}
+],
+[
+"a == #",
+{
+"reason": "Unable to parse the format string \"a == #\""
+}
+],
+[
+"a == ##x",
+{
+"reason": "Unable to parse the format string \"a == ##x\""
+}
+],
+[
+"#a == 1",
+{
+"sha": "ba156dd0b09d6a2f"
+}
+],
+[
+"a.#b == 1",
+{
+"sha": "a9b4840553ff1706"
+}
+],
+[
+"a == #x + #y",
+{
+"sha": "4dcd2f15720e2a98"
+}
+],
+[
+"a.SELF.b == 1",
+{
+"sha": "7e6e5e08116c7498"
+}
+],
+[
+"kids.SELF.a == 1",
+{
+"sha": "31828a1df8b6abce"
+}
+],
+[
+"SELF.SELF == 1",
+{
+"sha": "2b7d55f593d2931f"
+}
+],
+[
+"SELF.a.SELF == 1",
+{
+"sha": "2c5ab9f5ea8d024d"
+}
+],
+[
+"a == b.SELF",
+{
+"sha": "31bf5a8e8d8d19eb"
+}
+],
+[
+"a.self == 1",
+{
+"sha": "2c5ab9f5ea8d024d"
+}
+],
+[
+"a == 'x\\303\\251y'",
+{
+"sha": "5490b5c82501f59c"
+}
+],
+[
+"a == 'x\\200y'",
+{
+"sha": "f39103cc65aa0d4d"
+}
+],
+[
+"a == 'x\\x00y'",
+{
+"sha": "9fb1a27536ae521d"
+}
+],
+[
+"a == 'x\\xe9y'",
+{
+"sha": "f39103cc65aa0d4d"
+}
+],
+[
+"a == 'x\\xC3\\xA9y'",
+{
+"sha": "5490b5c82501f59c"
+}
+],
+[
+"a == 'x\\U00e9y'",
+{
+"sha": "5490b5c82501f59c"
+}
+],
+[
+"a == '\\u0041\\u0000\\u0042'",
+{
+"sha": "9ee84e1b259dfbdb"
+}
+],
+[
+"a == 'x\\777y'",
+{
+"sha": "f39103cc65aa0d4d"
+}
+],
+[
+"a == 'x\\1011y'",
+{
+"reason": "Unable to parse the format string \"a == 'x\\1011y'\""
+}
+],
+[
+"a == 'x\\7y'",
+{
+"reason": "Unable to parse the format string \"a == 'x\\7y'\""
+}
+],
+[
+"a == 'x\\78y'",
+{
+"reason": "Unable to parse the format string \"a == 'x\\78y'\""
+}
+],
+[
+"a == 'x\\\\x41y'",
+{
+"sha": "1e8a8187606efbfa"
+}
+],
+[
+"a == 'x\\xy'",
+{
+"sha": "b095f7b4838392d8"
+}
+],
+[
+"a == 'x\\x'",
+{
+"sha": "0b47daef7e62528a"
+}
+],
+[
+"a == 'x\\u'",
+{
+"sha": "8052733cb7f416ea"
+}
+],
+[
+"a == 'x\\uZZZZy'",
+{
+"sha": "f6dfbbc02f5aa557"
+}
+],
+[
+"a == 'x\\ud800y'",
+{
+"sha": "15361e0a919310ae"
+}
+],
+[
+"a == 'x\\ue000y'",
+{
+"sha": "a4b65e6c13f9a8d6"
+}
+],
+[
+"a == 'x\\uffffy'",
+{
+"sha": "386935b324f6edf2"
+}
+],
+[
+"a == 'x\\ufffey'",
+{
+"sha": "e4c962ea3cc98ae0"
+}
+],
+[
+"a == 'x\\U1F600y'",
+{
+"sha": "778d490d566cb555"
+}
+],
+[
+"FALSEPREDICATE AND FALSEPREDICATE",
+{
+"sha": "61bcda9bf307ba1b"
+}
+],
+[
+"TRUEPREDICATE AND TRUEPREDICATE AND FALSEPREDICATE AND FALSEPREDICATE",
+{
+"sha": "b6750183142b7340"
+}
+],
+[
+"NOT TRUEPREDICATE AND NOT TRUEPREDICATE",
+{
+"sha": "677812f18d2f5fcc"
+}
+],
+[
+"a == 1 AND a == 1",
+{
+"sha": "9419e160dfd5c367"
+}
+],
+[
+"a == 'x' OR a == 'x'",
+{
+"sha": "f177f8eea277fadf"
+}
+],
+[
+"(a == 'x') AND (a == 'x')",
+{
+"sha": "45f813a7f9b2838c"
+}
+],
+[
+"kids.a == 1 AND kids.a == 2",
+{
+"sha": "15f90d0979ee6944"
+}
+],
+[
+"kids.a == 1 AND up.a == 2",
+{
+"sha": "69df154c81ff56bd"
+}
+],
+[
+"a == 'x' AND b == 'x'",
+{
+"sha": "92288e7ccff9d5c7"
+}
+],
+[
+"a == b AND b == a",
+{
+"sha": "7abcde28ba8d09ae"
+}
+],
+[
+"SELF == SELF AND SELF == SELF",
+{
+"sha": "6eb875f78b4ae4ab"
+}
+],
+[
+"$k == 1 AND $k == 2",
+{
+"sha": "a4e32c9c0dc38541"
+}
+],
+[
+"kids.n > 1 AND kids.n < 5 AND kids.n != 3",
+{
+"sha": "cc31a7dac984ef6b"
+}
+],
+[
+"n == 36028797018963967 + 36028797018963967",
+{
+"sha": "64dbf9102d93ee22"
+}
+],
+[
+"n == 36028797018963968 + 36028797018963968",
+{
+"sha": "d9f924d21cfea17c"
+}
+],
+[
+"n == 72057594037927935 + 72057594037927935",
+{
+"sha": "a9f271fe1ca63c9d"
+}
+],
+[
+"n == 144115188075855871 + 144115188075855871",
+{
+"sha": "b15be06056e85a9d"
+}
+],
+[
+"n == 288230376151711743 + 288230376151711743",
+{
+"sha": "a54c22c8e911aece"
+}
+],
+[
+"n == 576460752303423487 + 576460752303423487",
+{
+"sha": "5048b46a938c2d65"
+}
+],
+[
+"n == 576460752303423488 + 576460752303423488",
+{
+"sha": "d0e4f83fb42a8370"
+}
+],
+[
+"n == -36028797018963968 + -36028797018963968",
+{
+"sha": "a04e8465b05a9c02"
+}
+],
+[
+"n == -36028797018963969 + -36028797018963969",
+{
+"sha": "fa4944ce9d741d69"
+}
+],
+[
+"n == -72057594037927936 + -72057594037927936",
+{
+"sha": "65498bbbaeb98423"
+}
+],
+[
+"n == -72057594037927937 + -72057594037927937",
+{
+"sha": "313d42b1801c4f0e"
+}
+],
+[
+"n == -576460752303423488 + -576460752303423488",
+{
+"sha": "4631cb59eef27248"
+}
+],
+[
+"n == -576460752303423489 + -576460752303423489",
+{
+"sha": "aa5032c162481eaf"
+}
+],
+[
+"n == 2147483647 + 2147483647",
+{
+"sha": "6514770b39c8e4ad"
+}
+],
+[
+"n == 2147483648 + 2147483648",
+{
+"sha": "a4e21733b531f516"
+}
+],
+[
+"n == -2147483648 + -2147483648",
+{
+"sha": "c0aa1479a4a9234c"
+}
+],
+[
+"n == -2147483649 + -2147483649",
+{
+"sha": "1ccea9430ac37be1"
+}
+],
+[
+"n == 36028797018963968.0 + 36028797018963968.0",
+{
+"sha": "d9269e786fe25d5f"
+}
+],
+[
+"n == 72057594037927936.0 + 72057594037927936.0",
+{
+"sha": "e74cdff7fbad23d8"
+}
+],
+[
+"n == 1e15 + 1e15",
+{
+"sha": "0e82e6f17e81c27e"
+}
+],
+[
+"n == 1e16 + 1e16",
+{
+"sha": "8a0aa581583caaa7"
+}
+],
+[
+"n == 1e17 + 1e17",
+{
+"sha": "00c7b43b04f71253"
+}
+],
+[
+"n == 1e18 + 1e18",
+{
+"sha": "32f38e294c0532f1"
+}
+],
+[
+"n == 1e19 + 1e19",
+{
+"sha": "ca5dd3e6987762f5"
+}
+],
+[
+"n == 2e15 + 2e15",
+{
+"sha": "0c36baf7fad62921"
+}
+],
+[
+"n == 123456789012.0 + 123456789012.0",
+{
+"sha": "86ad29b8606123ec"
+}
+],
+[
+"n == 4503599627370496.0 + 4503599627370496.0",
+{
+"sha": "c2e228bd56c2a19d"
+}
+],
+[
+"n == 9007199254740992.0 + 9007199254740992.0",
+{
+"sha": "e509c4a7ca762de7"
+}
+],
+[
+"n == -1.0 + -1.0",
+{
+"sha": "f69596fcc969a7db"
+}
+],
+[
+"n == -100.0 + -100.0",
+{
+"sha": "e7e041da6ebf4d64"
+}
+],
+[
+"n == -0.0 + -0.0",
+{
+"sha": "ee2a9b2fe4b3d16b"
+}
+],
+[
+"n == 0.0e0 + 0.0e0",
+{
+"sha": "ee2a9b2fe4b3d16b"
+}
+],
+[
+"n == 1e2 + 1e2",
+{
+"sha": "f948b7e7f3425d82"
+}
+],
+[
+"n == 1.5e0 + 1.5e0",
+{
+"sha": "fad3faa7a699c3ad"
+}
+],
+[
+"n == 1e0 + 1e0",
+{
+"sha": "b87a0732bbf00ff3"
+}
+],
+[
+"n == 1e-1 + 1e-1",
+{
+"sha": "f93ef7db321d7168"
+}
+],
+[
+"n == 5e-324 + 5e-324",
+{
+"sha": "65691e4e8bf306b3"
+}
+],
+[
+"n == 1.7976931348623157e308 + 1.7976931348623157e308",
+{
+"sha": "99a0ebf4436412b1"
+}
+],
+[
+"n == 1e308 + 1e308",
+{
+"sha": "a81935aebda213d9"
+}
+],
+[
+"n == 65536.0 + 65536.0",
+{
+"sha": "7a9c285a22f70114"
+}
+],
+[
+"n == 16777216.0 + 16777216.0",
+{
+"sha": "0829f64c8a052d1b"
+}
+],
+[
+"n == 4294967296.0 + 4294967296.0",
+{
+"sha": "e96da25ab78ea292"
+}
+],
+[
+"n == 1e-5 + 1e-5",
+{
+"sha": "20fbe2740dc735cf"
+}
+],
+[
+"n == 0.000001 + 0.000001",
+{
+"sha": "c96f17cf8fe5fcd6"
+}
+],
+[
+"n == 1e22 + 1e22",
+{
+"sha": "886a581425cc9458"
+}
+],
+[
+"n == 1e23 + 1e23",
+{
+"sha": "b867fc8d82fb62af"
+}
+],
+[
+"n == 1 + 1.0",
+{
+"sha": "24aef27607543dce"
+}
+],
+[
+"n == 1.0 + 1",
+{
+"sha": "019c29483046cdda"
+}
+],
+[
+"n == 0 + 0.0",
+{
+"sha": "0184d42ab6c19bf9"
+}
+],
+[
+"n == 1.5 + 1",
+{
+"sha": "d7d8887cb4a76fb6"
+}
+],
+[
+"n == 2 + 2.0 + 2",
+{
+"sha": "c582c9929a74ee68"
+}
+],
+[
+"n == 1.5 + 1.5 + 1.5",
+{
+"sha": "596dbe90a37f064f"
+}
+],
+[
+"n == 0.5 + 0.5 + 1 + 1",
+{
+"sha": "d6bc0d2ce6a05dcc"
+}
+],
+[
+"n == 1.5 + 2.5",
+{
+"sha": "ffbf5f9897be028e"
+}
+],
+[
+"n == 1.5 + 2.5 + 1.5",
+{
+"sha": "02120e57159755fb"
+}
+],
+[
+"n == 7 + 7 + 7",
+{
+"sha": "34b478eca6e6a114"
+}
+],
+[
+"a == 'x' AND b == 'x' AND n == 1 AND f == 1",
+{
+"sha": "3a8584e639c977b5"
+}
+],
+[
+"a == 'ab' AND b == 'ab'",
+{
+"sha": "27e25c2d69514b1f"
+}
+],
+[
+"a == 'abcdefgh' AND b == 'abcdefgh'",
+{
+"sha": "ff06ff2cb992c916"
+}
+],
+[
+"a == 'abcdefgh1' AND b == 'abcdefgh1'",
+{
+"sha": "6ee4f90240de193a"
+}
+],
+[
+"a == 'abcdefghi' AND b == 'abcdefghi'",
+{
+"sha": "d7a050802c2b4b0f"
+}
+],
+[
+"a == 'abcdefghijk' AND b == 'abcdefghijk'",
+{
+"sha": "794c0583707c619b"
+}
+],
+[
+"a == 'ABCDEFGH' AND b == 'ABCDEFGH'",
+{
+"sha": "dc4d6d9cdb37ad23"
+}
+],
+[
+"a == 'abcdefg' AND b == 'abcdefg'",
+{
+"sha": "3c99e912e8154e86"
+}
+],
+[
+"a == '0123456789a' AND b == '0123456789a'",
+{
+"sha": "927de3c7638d622e"
+}
+],
+[
+"a == 'a.b' AND b == 'a.b'",
+{
+"sha": "0d7c6af78e47269d"
+}
+],
+[
+"a == 'a_b' AND b == 'a_b'",
+{
+"sha": "d60f5fdb68f2370c"
+}
+],
+[
+"a == 'a b' AND b == 'a b'",
+{
+"sha": "253539031cc68c59"
+}
+],
+[
+"a == '.......' AND b == '.......'",
+{
+"sha": "c40886f0045a73c1"
+}
+],
+[
+"a == '.........' AND b == '.........'",
+{
+"sha": "56a20f8139fc85a1"
+}
+],
+[
+"a == 'é' AND b == 'é'",
+{
+"sha": "2a189000bc82e5f0"
+}
+],
+[
+"a == '' AND b == ''",
+{
+"sha": "c17ebea28178c3df"
+}
+],
+[
+"a == 'x' AND b == 'y' AND n IN {'x','y'}",
+{
+"sha": "b53b960fd4376a3e"
+}
+],
+[
+"kids.n == 1 AND kids.n == 2",
+{
+"sha": "13384f1b8d62c9e8"
+}
+],
+[
+"kids.abcdefgh == 1 AND kids.abcdefgh == 2",
+{
+"sha": "1a6fefaf53995bc3"
+}
+],
+[
+"abcdefgh == 1 AND abcdefgh == 2",
+{
+"sha": "095315e63aaf19b7"
+}
+],
+[
+"abcdefghij == 1 AND abcdefghij == 2",
+{
+"sha": "fc43a74a069d26be"
+}
+],
+[
+"a == $abcdefghij AND b == $abcdefghij",
+{
+"sha": "eb2bc8ce9a192eb2"
+}
+],
+[
+"a == $abcdefg AND b == $abcdefg",
+{
+"sha": "2ad00db88d6d1d56"
+}
+],
+[
+"a == $abcdefgh AND b == $abcdefgh",
+{
+"sha": "0998fa26e030abaf"
+}
+],
+[
+"FUNCTION(a,'abcdefghij') == 1 AND FUNCTION(b,'abcdefghij') == 1",
+{
+"sha": "8c7eca263af085f9"
+}
+],
+[
+"FUNCTION(a,'ab') == 1 AND FUNCTION(b,'ab') == 1",
+{
+"sha": "effd67cf2c618e91"
+}
+],
+[
+"abcdefghij(a) == 1",
+{
+"reason": "Unable to parse function name 'abcdefghij:' into supported selector (abcdefghij:) "
+}
+],
+[
+"a.abcdefgh.abcdefgh == 1 AND b.abcdefgh.abcdefgh == 2",
+{
+"sha": "d18b14afd17dc676"
+}
+],
+[
+"a.b.c == 1 AND a.b.c == 2",
+{
+"sha": "1b284525bfcd33dd"
+}
+],
+[
+"a.b.c == 1 AND b.b.c == 2",
+{
+"sha": "f8c55aa2132df0a7"
+}
+],
+[
+"a.b.c[0] == 1",
+{
+"sha": "6e9ea602e8ea62cd"
+}
+],
+[
+"a.b[0].c == 1",
+{
+"sha": "72ebf1416a814a0b"
+}
+],
+[
+"kids.a[0][1] == 1",
+{
+"sha": "185b45a063897d96"
+}
+],
+[
+"kids.a[0].b == 1",
+{
+"sha": "c759a13f2f364d5a"
+}
+],
+[
+"kids.a[FIRST] == 1",
+{
+"sha": "02ca2e67aa693e13"
+}
+],
+[
+"kids.a[n] == 1",
+{
+"sha": "2b1e5589864d9102"
+}
+],
+[
+"kids.a[0] == nil",
+{
+"sha": "8350a7568f314d95"
+}
+],
+[
+"a.b[0].c[1] == 1",
+{
+"sha": "bb9f49b7b7428d40"
+}
+],
+[
+"a.b.c[0].d == 1",
+{
+"sha": "354d4e402e97d874"
+}
+],
+[
+"kids.up.a[0] == 1",
+{
+"sha": "ab8082e35338fafc"
+}
+],
+[
+"$k.a[0] == 1",
+{
+"sha": "33807ea075d53d19"
+}
+],
+[
+"SELF.kids.a[0] == 1",
+{
+"sha": "673770b354587f52"
+}
+],
+[
+"SELF.a[0] == 1",
+{
+"sha": "013fcea794ec823e"
+}
+],
+[
+"kids.@count[0] == 1",
+{
+"sha": "b1863af37b0dc178"
+}
+],
+[
+"kids.a[0].@count == 1",
+{
+"sha": "8505d63e475eab1a"
+}
+],
+[
+"kids.a [0] == 1",
+{
+"sha": "673770b354587f52"
+}
+],
+[
+"a.b[0] == 1",
+{
+"sha": "60a67d52e926366d"
+}
+],
+[
+"CAST(' 7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('7 ','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('+7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('7.50','NSNumber') == n",
+{
+"sha": "33bc8f9812d27dde"
+}
+],
+[
+"CAST('1e3','NSNumber') == n",
+{
+"sha": "af57ac308042a0b7"
+}
+],
+[
+"CAST(' 1.5 ','NSNumber') == n",
+{
+"sha": "d157e42f5e0db75a"
+}
+],
+[
+"CAST('-7','NSNumber') == n",
+{
+"sha": "3a56f3bf627f895a"
+}
+],
+[
+"CAST(' -7 ','NSNumber') == n",
+{
+"sha": "5256cf128e3a2b1b"
+}
+],
+[
+"CAST('0x1f','NSNumber') == n",
+{
+"sha": "a53d7eb1287b19ed"
+}
+],
+[
+"CAST('1,5','NSNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST('7abc','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST(' ','NSNumber') == n",
+{
+"reason": "Don't know how to cast ( ) into type \"NSNumber\""
+}
+],
+[
+"CAST('','NSNumber') == n",
+{
+"reason": "Don't know how to cast () into type \"NSNumber\""
+}
+],
+[
+"CAST('\\t7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('007','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('7.','NSNumber') == n",
+{
+"sha": "3548ddf2821d1203"
+}
+],
+[
+"CAST('.5','NSNumber') == n",
+{
+"sha": "2de29ed294864845"
+}
+],
+[
+"CAST('-.5','NSNumber') == n",
+{
+"sha": "88d0ea7618a259f4"
+}
+],
+[
+"CAST(' 7 ','NSDecimalNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('1e3','NSDecimalNumber') == n",
+{
+"sha": "af57ac308042a0b7"
+}
+],
+[
+"CAST('7 x','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('1.5e2','NSNumber') == n",
+{
+"sha": "6ef01a532cb361eb"
+}
+],
+[
+"CAST('NaN','NSNumber') == n",
+{
+"reason": "Don't know how to cast (NaN) into type \"NSNumber\""
+}
+],
+[
+"CAST('inf','NSNumber') == n",
+{
+"reason": "Don't know how to cast (inf) into type \"NSNumber\""
+}
+],
+[
+"CAST('0b11','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('1_0','NSNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST(' 0x10 ','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST(' 7 ','NSString') == a",
+{
+"sha": "ac5ca5c16e7f36ad"
+}
+],
+[
+"CAST('12 ','NSNumber') == n",
+{
+"sha": "7c88f251373985c9"
+}
+],
+[
+"CAST(' 12','NSNumber') == n",
+{
+"sha": "def481510bfff01f"
+}
+],
+[
+"CAST('1 2','NSNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST('7\\n','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('1.50 ','NSNumber') == n",
+{
+"sha": "d157e42f5e0db75a"
+}
+],
+[
+"CAST('100 ','NSNumber') == n",
+{
+"sha": "401de0255355720d"
+}
+],
+[
+"CAST('0.001 ','NSNumber') == n",
+{
+"sha": "74861a32a0ef31d9"
+}
+],
+[
+"CAST('1e3 ','NSNumber') == n",
+{
+"sha": "af57ac308042a0b7"
+}
+],
+[
+"CAST('007 ','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('1e-3','NSNumber') == n",
+{
+"sha": "74861a32a0ef31d9"
+}
+],
+[
+"CAST('1E3','NSNumber') == n",
+{
+"sha": "af57ac308042a0b7"
+}
+],
+[
+"CAST('-1e3','NSNumber') == n",
+{
+"sha": "24bf6c2dfcab5ddb"
+}
+],
+[
+"CAST('1e+3','NSNumber') == n",
+{
+"sha": "af57ac308042a0b7"
+}
+],
+[
+"CAST('+1e3','NSNumber') == n",
+{
+"sha": "af57ac308042a0b7"
+}
+],
+[
+"CAST('1.5e','NSNumber') == n",
+{
+"sha": "d157e42f5e0db75a"
+}
+],
+[
+"CAST('1e','NSNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST('0 ','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('-0 ','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('0.0 ','NSNumber') == n",
+{
+"sha": "74083e7198b38aa9"
+}
+],
+[
+"CAST('-0.0 ','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('00 ','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('12345678901234567890 ','NSNumber') == n",
+{
+"sha": "8f87a9f1f57aeb07"
+}
+],
+[
+"CAST('123456789012345678901234567890123456789 ','NSNumber') == n",
+{
+"sha": "f1d43a894b6e7739"
+}
+],
+[
+"CAST('1234567890123456789012345678901234567890 ','NSNumber') == n",
+{
+"sha": "ced1b5194c28a475"
+}
+],
+[
+"CAST('0.1 ','NSNumber') == n",
+{
+"sha": "678ccad9b5b077d0"
+}
+],
+[
+"CAST('1.0 ','NSNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST('10.0 ','NSNumber') == n",
+{
+"sha": "aa5a63fb37756bdb"
+}
+],
+[
+"CAST('7 .','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST(' 7e0','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('7e0 ','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('-7 ','NSNumber') == n",
+{
+"sha": "5256cf128e3a2b1b"
+}
+],
+[
+"CAST('+7 ','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('- 7','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('--7','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('7-','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('1e400 ','NSNumber') == n",
+{
+"reason": "Don't know how to cast (1e400 ) into type \"NSNumber\""
+}
+],
+[
+"CAST('1e-400 ','NSNumber') == n",
+{
+"reason": "Don't know how to cast (1e-400 ) into type \"NSNumber\""
+}
+],
+[
+"CAST('1.7976931348623157e308 ','NSNumber') == n",
+{
+"reason": "Don't know how to cast (1.7976931348623157e308 ) into type \"NSNumber\""
+}
+],
+[
+"CAST('123456789.123456789012345678901234567890 ','NSNumber') == n",
+{
+"sha": "79fbc611159bbf37"
+}
+],
+[
+"CAST('1e100','NSNumber') == n",
+{
+"sha": "b362f7e0339b81cb"
+}
+],
+[
+"CAST('1e1','NSNumber') == n",
+{
+"sha": "aa5a63fb37756bdb"
+}
+],
+[
+"CAST('1e0','NSNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST('1E+2','NSNumber') == n",
+{
+"sha": "401de0255355720d"
+}
+],
+[
+"CAST('\\t7 ','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('7\\t','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('  7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('1.','NSNumber') == n",
+{
+"sha": "25dadb236e253316"
+}
+],
+[
+"CAST('1.e3','NSNumber') == n",
+{
+"sha": "5a61379013d5e398"
+}
+],
+[
+"CAST('1.e3 ','NSNumber') == n",
+{
+"sha": "af57ac308042a0b7"
+}
+],
+[
+"CAST('.5 ','NSNumber') == n",
+{
+"sha": "93d624c5e8a122cc"
+}
+],
+[
+"CAST('-.5 ','NSNumber') == n",
+{
+"sha": "eb431d7a5618635f"
+}
+],
+[
+"CAST('+.5','NSNumber') == n",
+{
+"sha": "2de29ed294864845"
+}
+],
+[
+"CAST('+ 5','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('0x1F ','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('0X1f','NSNumber') == n",
+{
+"sha": "a53d7eb1287b19ed"
+}
+],
+[
+"CAST('0x','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('0xg','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('1e3.5','NSNumber') == n",
+{
+"sha": "af57ac308042a0b7"
+}
+],
+[
+"CAST('1.5.5','NSNumber') == n",
+{
+"sha": "d157e42f5e0db75a"
+}
+],
+[
+"CAST('7 8 9','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('7e','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('7e+','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('  ','NSNumber') == n",
+{
+"reason": "Don't know how to cast (  ) into type \"NSNumber\""
+}
+],
+[
+"CAST('\\t','NSNumber') == n",
+{
+"reason": "Don't know how to cast (\t) into type \"NSNumber\""
+}
+],
+[
+"CAST('+','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('-','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('.','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('1e5e5','NSNumber') == n",
+{
+"sha": "7686e4f7eb9cd5f2"
+}
+],
+[
+"CAST('0.5e1 ','NSNumber') == n",
+{
+"sha": "aef3d0f6d4d6afcb"
+}
+],
+[
+"CAST('255 ','NSNumber') == n",
+{
+"sha": "0ce7c5341921b5d6"
+}
+],
+[
+"CAST('-255 ','NSNumber') == n",
+{
+"sha": "7e0a85eaf6d234d3"
+}
+],
+[
+"CAST('1.5e3 ','NSNumber') == n",
+{
+"sha": "46ce9d9db1defcc5"
+}
+],
+[
+"CAST('1.5E3 ','NSNumber') == n",
+{
+"sha": "46ce9d9db1defcc5"
+}
+],
+[
+"CAST('1.5 ','NSDecimalNumber') == n",
+{
+"sha": "d157e42f5e0db75a"
+}
+],
+[
+"CAST('abc','NSDecimalNumber') == n",
+{
+"reason": "Don't know how to cast (abc) into type \"NSDecimalNumber\""
+}
+],
+[
+"CAST('7abc','NSDecimalNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST(' 7','NSDecimalNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('7','NSDecimalNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('007.50','NSDecimalNumber') == n",
+{
+"sha": "4245e97e4f44d182"
+}
+],
+[
+"CAST('-7','NSDecimalNumber') == n",
+{
+"sha": "5256cf128e3a2b1b"
+}
+],
+[
+"CAST('0x10','NSDecimalNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('','NSDecimalNumber') == n",
+{
+"reason": "Don't know how to cast () into type \"NSDecimalNumber\""
+}
+],
+[
+"CAST('.5','NSDecimalNumber') == n",
+{
+"sha": "93d624c5e8a122cc"
+}
+],
+[
+"CAST('1e-3','NSDecimalNumber') == n",
+{
+"sha": "74861a32a0ef31d9"
+}
+],
+[
+"CAST('100','NSDecimalNumber') == n",
+{
+"sha": "401de0255355720d"
+}
+],
+[
+"CAST('1.500','NSDecimalNumber') == n",
+{
+"sha": "d157e42f5e0db75a"
+}
+],
+[
+"CAST('1e127 ','NSNumber') == n",
+{
+"sha": "1bf3ce9ccf583c8a"
+}
+],
+[
+"CAST('1e128 ','NSNumber') == n",
+{
+"reason": "Don't know how to cast (1e128 ) into type \"NSNumber\""
+}
+],
+[
+"CAST('1e-127 ','NSNumber') == n",
+{
+"sha": "f2954ab748978214"
+}
+],
+[
+"CAST('1e-128 ','NSNumber') == n",
+{
+"sha": "3bf071b4e1cbabb4"
+}
+],
+[
+"CAST('1e-129 ','NSNumber') == n",
+{
+"reason": "Don't know how to cast (1e-129 ) into type \"NSNumber\""
+}
+],
+[
+"CAST('1e126 ','NSNumber') == n",
+{
+"sha": "5b1acd884991ee26"
+}
+],
+[
+"CAST('9e127 ','NSNumber') == n",
+{
+"sha": "07929902f22cefe9"
+}
+],
+[
+"CAST('99e127 ','NSNumber') == n",
+{
+"sha": "84a3b35ef71a6ba5"
+}
+],
+[
+"CAST('1e129 ','NSNumber') == n",
+{
+"reason": "Don't know how to cast (1e129 ) into type \"NSNumber\""
+}
+],
+[
+"CAST('-0x1f','NSNumber') == n",
+{
+"sha": "f4763c90238c2300"
+}
+],
+[
+"CAST('+0x1f','NSNumber') == n",
+{
+"sha": "a53d7eb1287b19ed"
+}
+],
+[
+"CAST('0x1F','NSNumber') == n",
+{
+"sha": "a53d7eb1287b19ed"
+}
+],
+[
+"CAST('0x7fffffffffffffff','NSNumber') == n",
+{
+"sha": "3cf587a81758c7e7"
+}
+],
+[
+"CAST('\\n7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('\\n7 ','NSNumber') == n",
+{
+"sha": "6cf1bb93890c849f"
+}
+],
+[
+"CAST('\\r7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('\\f7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('\\v7','NSNumber') == n",
+{
+"sha": "d8a393d62e7f3707"
+}
+],
+[
+"CAST('9223372036854775807','NSNumber') == n",
+{
+"sha": "3cf587a81758c7e7"
+}
+],
+[
+"CAST('-9223372036854775808','NSNumber') == n",
+{
+"sha": "def9519ddfaa4939"
+}
+],
+[
+"CAST('9223372036854775807 ','NSNumber') == n",
+{
+"sha": "4305032b2ff349f6"
+}
+],
+[
+"CAST('1234567890123456789012345678901234567 ','NSNumber') == n",
+{
+"sha": "52c82e2c27242453"
+}
+],
+[
+"CAST('1.5e308','NSNumber') == n",
+{
+"sha": "ca4cffd469774f87"
+}
+],
+[
+"CAST('1.7976931348623157e308','NSNumber') == n",
+{
+"sha": "74e7e223e81d11f8"
+}
+],
+[
+"CAST('1e308','NSNumber') == n",
+{
+"reason": "Don't know how to cast (1e308) into type \"NSNumber\""
+}
+],
+[
+"CAST('1e309','NSNumber') == n",
+{
+"reason": "Don't know how to cast (1e309) into type \"NSNumber\""
+}
+],
+[
+"CAST('-1.5','NSNumber') == n",
+{
+"sha": "656874291a7511b3"
+}
+],
+[
+"CAST('-1.5 ','NSNumber') == n",
+{
+"sha": "5ae21247b78842c0"
+}
+],
+[
+"CAST('+1.5','NSNumber') == n",
+{
+"sha": "be66dfb4f2ba1d07"
+}
+],
+[
+"CAST('1.5e+2','NSNumber') == n",
+{
+"sha": "6ef01a532cb361eb"
+}
+],
+[
+"CAST('1.5e-2','NSNumber') == n",
+{
+"sha": "2bfc1c862b1d1703"
+}
+],
+[
+"CAST('007.50','NSNumber') == n",
+{
+"sha": "33bc8f9812d27dde"
+}
+],
+[
+"CAST('7.0','NSNumber') == n",
+{
+"sha": "3548ddf2821d1203"
+}
+],
+[
+"CAST('0.0','NSNumber') == n",
+{
+"sha": "ef1d3f24687b803d"
+}
+],
+[
+"CAST('0.','NSNumber') == n",
+{
+"sha": "ef1d3f24687b803d"
+}
+],
+[
+"CAST('0e0','NSNumber') == n",
+{
+"sha": "50a65858ab19d1b1"
+}
+],
+[
+"CAST('0e5 ','NSNumber') == n",
+{
+"sha": "8962d3c7d82b6ca8"
+}
+],
+[
+"CAST('0.0e3 ','NSNumber') == n",
+{
+"sha": "727102c2a29b1d6b"
+}
+],
+[
+"CAST('  0.5','NSNumber') == n",
+{
+"sha": "2de29ed294864845"
+}
+],
+[
+"CAST('0.5 ','NSNumber') == n",
+{
+"sha": "93d624c5e8a122cc"
+}
+],
+[
+"CAST('0.50 ','NSNumber') == n",
+{
+"sha": "93d624c5e8a122cc"
+}
+],
+[
+"CAST('00.5 ','NSNumber') == n",
+{
+"sha": "93d624c5e8a122cc"
+}
+],
+[
+"CAST('5.0000000 ','NSNumber') == n",
+{
+"sha": "aef3d0f6d4d6afcb"
+}
+],
+[
+"CAST('100.5 ','NSNumber') == n",
+{
+"sha": "733fd34c6c8bb9a1"
+}
+],
+[
+"CAST('1000000 ','NSNumber') == n",
+{
+"sha": "770ea31215934758"
+}
+],
+[
+"CAST('1e2 ','NSNumber') == n",
+{
+"sha": "401de0255355720d"
+}
+],
+[
+"CAST('1e-2 ','NSNumber') == n",
+{
+"sha": "f8f8a643072792b4"
+}
+],
+[
+"CAST('0.000 ','NSNumber') == n",
+{
+"sha": "62753bc12deefda4"
+}
+],
+[
+"CAST('0.00 ','NSNumber') == n",
+{
+"sha": "ade3ba65ae107130"
+}
+],
+[
+"CAST('0.1e1 ','NSNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST('10e-1 ','NSNumber') == n",
+{
+"sha": "af14574df1deb29b"
+}
+],
+[
+"CAST('10e-2 ','NSNumber') == n",
+{
+"sha": "678ccad9b5b077d0"
+}
+],
+[
+"CAST('1.25e1 ','NSNumber') == n",
+{
+"sha": "78472af103fa0395"
+}
+]
+],
+"unsupported": [
+"CAST('2001/01/01','NSDate') == d",
+"CAST('garbage','NSDate') == d",
+"CAST('','NSDate') == d",
+"CAST('Jan 1 2001','NSDate') == d",
+"CAST('1','NSDate') == d",
+"CAST('1.5','NSDate') == d",
+"CAST('20010101','NSDate') == d",
+"n > -9223372036854775809",
+"n > -9223372036854775810",
+"n > -18446744073709551615",
+"n > -18446744073709551616",
+"n > -99999999999999999999",
+"n > -123456789012345678901234567890",
+"n > -(9223372036854775809)",
+"n == -9223372036854775809 + 1",
+"n > - 9223372036854775809",
+"n > -0x8000000000000001",
+"n > -0xFFFFFFFFFFFFFFFF",
+"n > -0x10000000000000000",
+"CAST('12345678901234567890','NSNumber') == n",
+"CAST('99999999999999999999','NSNumber') == n",
+"CAST('9223372036854775808','NSNumber') == n",
+"CAST('-9223372036854775809','NSNumber') == n",
+"CAST('e5','NSNumber') == n",
+"CAST('0xffffffffffffffff','NSNumber') == n",
+"CAST('0x10000000000000000','NSNumber') == n",
+"CAST('-0.0','NSNumber') == n"
+]
+}

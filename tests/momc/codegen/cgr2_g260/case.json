@@ -1,0 +1,15 @@
+{
+ "args": [
+  "--macosx-deployment-target",
+  "10.15",
+  "--module",
+  "Mm",
+  "--swift-version",
+  "4"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "g260.xcdatamodeld"
+}

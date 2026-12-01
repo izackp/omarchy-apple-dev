@@ -1,0 +1,1 @@
+@SRC@/probe-dz.xcdatamodeld/dz.xcdatamodel:E.n: error: E.n key path “kids.@sum.k” uses an operator as an intermediate component [2]

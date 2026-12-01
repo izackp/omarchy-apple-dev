@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Xcode 4.3" sourceLanguage="Swift">
+<entity name="Pet" representedClassName="Mm.Pet" syncable="YES" codeGenerationType="class"><attribute name="delta" attributeType="Double" /><attribute name="owner2" attributeType="Integer 64" optional="YES" usesScalarValueType="NO"/><attribute name="alpha" attributeType="Double" usesScalarValueType="NO"/><attribute name="a8" attributeType="String" /><attribute name="tags1" attributeType="Double" /><attribute name="gamma" attributeType="UUID" /><relationship name="items" optional="YES" deletionRule="Nullify" destinationEntity="Pet" maxCount="1"/></entity>
+</model>

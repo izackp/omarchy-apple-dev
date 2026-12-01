@@ -1,0 +1,17 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk",
+  "--iphoneos-deployment-target",
+  "16.6",
+  "--module",
+  "M",
+  "--swift-version",
+  "5"
+ ],
+ "mode": "generate",
+ "rc": 134,
+ "stdout": "",
+ "stderr": "*** Terminating app due to uncaught exception 'NSInvalidArgumentException', reason: '*** -[__NSPlaceholderArray initWithObjects:count:]: attempt to insert nil object from objects[0]'\n*** First throw call stack:\n(\n\t0   CoreFoundation                      0x00000001869503b0 __exceptionPreprocess + 176\n\t1   libobjc.A.dylib                     0x0000000186412b90 objc_exception_throw + 88\n\t2   CoreFoundation                      0x0000000186866a40 -[__NSPlaceholderArray initWithObjects:count:] + 620\n\t3   CoreFoundation                      0x00000001868ba0f4 +[NSArray arrayWithObjects:count:] + 40\n\t4   IDEModelFoundation                  0x0000000104b51890 -[CDMConfiguration addEntity:] + 80\n\t5   IDEModelFoundation                  0x0000000104b525ec -[CDMConfiguration initWithXMLElement:owner:error:] + 572\n\t6   IDEModelFoundation                  0x0000000104b7bf88 -[CDMModel initWithXMLElement:owner:error:] + 1856\n\t7   IDEModelFoundation                  0x0000000104b39800 +[CDMModelManager modelForURL:error:] + 744\n\t8   IDEModelFoundation                  0x0000000104b3a944 -[IDEDataModelCodeGenerator _loadModelFromInputFilePath:error:] + 100\n\t9   IDEModelFoundation                  0x0000000104b3afbc -[IDEDataModelCodeGenerator generateCodeForInputFile:outputFilePath:completionQueue:completionHandler:] + 528\n\t10  IDEModelFoundation                  0x0000000104b531a4 -[XDPersistenceGenerator generateCodeFor:to:swiftVersion:errorWarningCallback:] + 500\n\t11  IDEModelFoundation                  0x0000000104b58cb4 -[XDPersistenceTool execute:] + 2040\n\t12  IDEFoundation                       0x000000010708f028 -[IDECodeGenerator executeCommandLineEquivalent:returningStandardOutput:standardError:] + 100\n\t13  IDEFoundation                       0x000000010708f0f0 -[IDECodeGenerator commandLineMain] + 92\n\t14  IDEFoundation                       0x000000010708f1cc +[IDECodeGenerator executeCommandLineMainWithIdentifier:] + 60\n\t15  momc                                0x0000000104a10dac main + 572\n\t16  dyld                                0x0000000186452b98 start + 6076\n)\nlibc++abi: terminating due to uncaught exception of type NSException\n",
+ "model": "cfg_bad_s.xcdatamodeld"
+}

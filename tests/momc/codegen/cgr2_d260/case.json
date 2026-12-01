@@ -1,0 +1,15 @@
+{
+ "args": [
+  "--macosx-deployment-target",
+  "10.15",
+  "--module",
+  "Mm",
+  "--swift-version",
+  "4"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/NSManagedObject+CoreDataProperties.h\nOUT/NSManagedObject+CoreDataProperties.m\nOUT/Zed+CoreDataClass.h\nOUT/Zed+CoreDataClass.m\nOUT/Zed+CoreDataProperties.h\nOUT/Zed+CoreDataProperties.m\nOUT/d260+CoreDataModel.h\nOUT/d260+CoreDataModel.m\n",
+ "stderr": "",
+ "model": "d260.xcdatamodeld"
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23H124" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<entity name="Éa" representedClassName="Éa" parentEntity="Ép" syncable="YES" codeGenerationType="class">
+<userInfo><entry key="kéy" value="välue"/></userInfo>
+<attribute name="àt1" optional="YES" attributeType="String" elementID="àt1" defaultValueString="dé"><userInfo><entry key="kéy" value="välue"/></userInfo></attribute>
+<attribute name="àt2" optional="YES" attributeType="String" indexed="YES"/>
+<attribute name="àt3" optional="YES" attributeType="Transformable" valueTransformerName="Tré" customClassName="Cé2"/>
+<relationship name="rè1" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Éb" inverseName="rè2" inverseEntity="Éb"/>
+<fetchIndex name="fiÉ"><fetchIndexElement property="àt3" type="Binary" order="ascending"/></fetchIndex>
+<uniquenessConstraints><uniquenessConstraint><constraint value="àt3"/></uniquenessConstraint></uniquenessConstraints>
+</entity>
+<entity name="Éb" representedClassName="Éb" syncable="YES" codeGenerationType="class">
+<relationship name="rè2" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Éa" inverseName="rè1" inverseEntity="Éa"/>
+</entity>
+<entity name="Ép" representedClassName="Ép" syncable="YES" codeGenerationType="class"/>
+<fetchRequest name="fè1" entity="Éa" predicateString="TRUEPREDICATE"/>
+<configuration name="Cé"><memberEntity name="Éa"/><memberEntity name="Éb"/></configuration>
+<elements><element name="Éa" positionX="0" positionY="0" width="128" height="100"/><element name="Éb" positionX="0" positionY="0" width="128" height="100"/><element name="Ép" positionX="0" positionY="0" width="128" height="100"/></elements></model>

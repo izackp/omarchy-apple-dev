@@ -1769,3 +1769,352 @@ reproduced; without it the `.mom` loads to the same entities and the same runtim
 attributes are not compiled and now warn; the entity renaming identifier of an Xcode 27 SDK stays
 the entity name, as before, while 26.x uses `elementID`; an entity without `representedClassName`
 (or with `NSManagedObject`) is stored as nil, not as its own name.
+
+
+**71. The `.omo` ("momv2") is a table of pools and records indexed by one another; the pools are
+reproduced, the records are not.** Apple's momc 24902 writes `<current version>.omo` next to the
+current version's `.mom` of a versioned model. Read on 35 files: Apple's output for the Capture,
+CapturePro, Capture QR, StudioApp, RKSearch and the F/Q/P2/M/V test models, and 25 one-purpose
+probes (`p0`..`r6`: one entity with 0 to 8 attributes, up to four entities, one relationship
+pair, a default, each type) compiled on the Mac. Capture QR's `CapV3.omo` (37,424 bytes) is not
+reproduced. `tools/omo_decode.py` reads the file, and rebuilds the header magic and three pools
+byte for byte on all 35 (`OmoPools` in `tests/test_momc.py`); `tools/momc` still writes no `.omo`.
+
+Layout, all integers big-endian except the fill:
+  * 0x00..0x3f: the constant `momv2$srsraori55717101jhus-[6910aathnnhi86786714[-;uadmiraenv143`
+    (the same in every file). 0x40..0xab: 27 words. w1/w2 entity-record offset and count,
+    w3/w4 property-record offset and attributes+relationships, w5 attributes, w7 relationships,
+    w10/w11 S4 offset and count (1 + 3 per entity, more with indexes/constraints), w12/w13 blob
+    pool, w14/w15 UTF-16 pool, w16/w17 ASCII pool, w18 TAIL offset, w0 = w18 + 12, w19..w22
+    counts that are zero unless the model has fetch requests, configurations or indexes
+    (F: 2,2,2,3; P2: 0,0,1,2; not decoded), w23..w26 `ef be ad de` x4. Section order in the file:
+    U16 (0xac), ASC, BLOB, S4, PROP, ENT, TAIL.
+  * Every pool ends with 8 bytes `ef be ad de ef be ad de` straight after its last byte, so the
+    next section's offset is not aligned; a pool's u32 count sits at the next 4-aligned address.
+  * UTF-16 pool: count (the empty item included), then per item len, 0, the UTF-16LE bytes padded
+    to 4 (not the last). Item 0 is ''. Holds entity names, string defaults, transformer names.
+  * ASCII pool: count, zero padding to 8, 12 more zero bytes, then per item len, 0, 0, the bytes
+    and NUL up to a multiple of 8, 12 zero bytes (the last: bytes and one NUL, no trailer). The
+    string starts 8-aligned. Items are deduplicated, in first-use order of a walk that is not
+    simply alphabetical: `PF_DEFAULT_CONFIGURATION_NAME`, entity name, then per entity its
+    class name (`NSManagedObject`, or `Module.Class`), property names and value classes
+    (`NSString`..), and the three SQL columns `_pk` `_ent` `_opt` (their order changes when the
+    entity has properties: `_ent _pk _opt`, with none, else `_pk _ent _opt`); `_ZR` appears
+    with a relationship.
+  * Blob pool: count, zero padding to 8, then 40 zero bytes, then per blob len, 0, bytes padded
+    to 8, 16 zero bytes (the last: bytes only). Blob 1 is the NSKeyedArchiver bplist of the
+    model's version identifier (`''`, `'ver1'`, `'v3'`); fetch-request predicates and userInfo
+    dictionaries follow as further bplists. The rest are the 32-byte version hashes: the entity's
+    `entityVersionHash` and then, for each attribute in name order, `_attr_digest`, deduplicated
+    by value across entities. **The index of a hash in this pool is the "slot" every record
+    below uses** (an entity at slot 2, its attributes 3.., the next entity after them; a
+    property identical to one already seen reuses its slot).
+  * PROP: `[attributes][0][relationships][0][0]`, then one record per property, entities in name
+    order and attributes before relationships, each name-ordered: byte size, kind (2 attribute,
+    4 relationship), flags (4 for optional), 0, slot, entity ordinal, ASC index of the name, 0,
+    0 or 1 and a second 1 when the renaming identifier differs from the name (the record is 24
+    or 28 bytes longer), 0, the property's position, 0, NSAttributeType (700 string, 800 bool,
+    900 date, 1000 binary), ASC index of the value class, and for a scalar or a default one more
+    word (Date defaults are stored as the reference-date interval). Relationship records carry
+    destination and inverse slots, counts and the delete rule; not decoded.
+  * ENT: count, then per entity `[0xdaedfeeb][size][...][0xdaedfeeb]` (size/4 + 1 words,
+    size = 0x1e4 + 16 x properties), 8 bytes of fill after the last. In the first entity the
+    words are: 2 = its slot, 4 and 5 = ASC index of its name, 9 = 1, a run 1..n-1 at word
+    11+2n+2k, the value n at 13+4n + {0,4,6,12,14,18,22,..,54,60,62,66}, 12 at 82+4n, then 1 at
+    101+4n, 109+4n, 115+4n and (slot, slot+1) at the end. Later entities change these: word 3
+    slot, 7 ordinal, 9 = 1 + 3 x ordinal (the S4 row), and the run takes other values that were
+    not worked out (two entities with one shared attribute give 1, then 2 in the third).
+    None of it depends on a property's name, type or optionality, only on counts and slots.
+  * TAIL (after 12 bytes): 7, the entity count, then per entity a list of ASC indexes of its
+    property names followed by the three SQL columns, two words per item. S4: 14-word rows.
+
+Not understood: S4, TAIL beyond the lists above, ENT after the first entity, relationship and
+default/renaming PROP fields, the bplists beyond the version identifier, the hash-table
+enumeration order that swapped two bytes in one Mac run, and w19..w22. Nothing was generated, so
+no generated `.omo` was loaded on the Mac; Core Data falls back to the `.mom` when there is none.
+
+Second pass on 71 (still no `.omo` written; the records are the blocker):
+  * Core Data has a private `-[NSManagedObjectModel _optimizedEncoding:]` that returns the `.omo`
+    bytes of a loaded model in-process (via `objc_msgSend` from a small Objective-C program), so
+    any model can be encoded on the Mac without momc. For a model loaded from a compiled `.mom` it
+    is 24 bytes longer than what momc wrote (p1: 1960 against 1936), so it is a quick probe, not
+    the oracle. `+_debugOptimizedModelLayout` returns nil and the default
+    `com.apple.CoreData.OptimizedModelLayoutDebug` (argument domain or environment) printed
+    nothing. The binary names the S4 rows "branch rows" ("Corrupted branch row in optimized
+    model detected"). Disassembling `_optimizedEncoding:` (CoreData's __TEXT can be dumped
+    from a running process and read with llvm-objdump) was judged too large to follow by hand.
+  * S4 is a character trie over each entity's property names ("branch rows", 14-word rows of
+    16-bit fields, built with 4-byte cells holding a 16-bit pair), stored twice per entity. For
+    sorted keys the root row holds (longest key + 1, 0xffff) and (longest key - 1, 0xffff), then
+    `N009` where N is twice the common-prefix length of the keys, then (lowest first differing
+    character + 1, 0) and (highest - 1, count - 1) as 16-bit pairs, then a table of 16-bit child
+    cells for the characters strictly between them, padded to 8 bytes (4 cells), then the ASCII
+    indexes of the names, one per 8 bytes, skipping the value class. Names that split at a deeper
+    character, or three or more names, give several rows chained with negative child references
+    (0xfffe, 0xfffd, ...); the rule for those is only guessed from `t_abc` and `t_abd`.
+  * TAIL's per-entity name lists are in the enumeration order of a hash table holding the names
+    and `_pk`, `_ent`, `_opt`; `ns_mutable_order` is the likely reproduction, untested here.
+  * Blocked on: the S4 trie for deeper prefixes and many names, the ENT run of small integers for
+    entities after the first (values depend on entity ordinal and on which properties repeat an
+    earlier entity's), relationship records and the ASC order they change, defaults and
+    renaming-identifier fields, indexes, constraints and fetch requests. Each needs its own probe
+    series; Capture QR (7 entities, 118 attributes, 12 relationships) needs all of them at once.
+
+Third pass on 71 (probe series on the Mac, 130 probe models; still no `.omo` written):
+  * ENT records are now fully described for models without relationships, inheritance or
+    userInfo. For entity i (0-based, name order) with n properties, P properties in the entities
+    before it, slot s (blob index of its hash), name index a (ASCII pool), the record has
+    122 + 4n words: [0] and [121+4n] 0xdaedfeeb; [1] 0x1e4 + 16n; [3] s; [4], [5] a; [7] i (when
+    i > 0); [9] 1 + 3i; the values P .. P+n-1 at words 11+2n, 13+2n, .. 9+4n; the value n at
+    13+4n + {0,4,6,12,14,18,22,26,30,34,38,42,46,50,54,60,62,66}; 12 at 82+4n; [101+4n] i+1;
+    [109+4n] and [115+4n] 1; [117+4n] and [118+4n] i (when i > 0); [119+4n] 3i+2; [120+4n] 3i+3.
+    Everything else is 0. (Checked by eye on 14 probes; not yet by a generator.)
+  * TAIL (words after the first 12 bytes), E entities: [0] 7, [1] E, [3] and [4] 1, [10] E,
+    j+1 at 14+2j (j < E-1), 1 at 16+2E and 18+2E, then per entity a block of 2(k+3) words,
+    k = n + 3, starting at 24+4E: [k] and, 2 words apart, the ASCII indexes of the n names and
+    `_pk` `_ent` `_opt` in an order that depends on the names. S4 is 1 + 3E rows of the trie
+    kind described above.
+  * The order of that list (and of `_pk`/`_ent`/`_opt`/`_ZR` in the ASCII pool: `_ent _pk _opt`
+    with no properties, `_pk _ent _opt` with, `_opt _ent _pk _ZR2 _ZR` for two self-relationships)
+    is a hash-table enumeration order, but not any of what was tried: `ns_mutable_order` and
+    `ns_immutable_order` over all insertion orders (5 keys), CFStringHash with linear probing at
+    every table size to 70 and a feasibility search over probe distances (7 keys: none),
+    sorting by CFStringHash, by 32 other string hashes and by md5/sha digests, and arithmetic
+    progressions of the one-character hashes. This blocks TAIL, the ASCII pool order and, because
+    the S4 trie is keyed the same way, probably S4 too.
+  * Relationship PROP records are 16 words (no inverse) or 17: size 64/68, kind 4, flags (4
+    optional, 0 required, 0x104 ordered), 0, slot, entity ordinal, name index, then [11] 1 for
+    the first of an inverse pair and 0 for the second, [12] 1, [13] 1 when it has an inverse
+    (first of the pair), [14] maxCount (1 for to-one, 0 for unbounded), [15] minCount, [16] delete
+    rule (0 no action, 1 nullify, 2 cascade, 3 deny); the ASCII pool gains `_Z<NAME>` for each
+    to-one relationship and `_Z_FOK_<NAME>` for an ordered one. Not checked beyond 12 probes.
+
+Fourth pass on 71: `tools/omo_write.py` writes the `.omo`, and `tools/momc` calls it. The disassembly of
+CoreData's writer (DISASM-NOTES.md in the disasm worktree: S4 is a list of NSKnownKeysMappingStrategy1
+branch tables, the TAIL name list is the bucket order of Core Data's own pre-Snow-Leopard CFDictionary,
+the ENT and PROP records are written field by field with 8-byte alignment of the absolute file offset)
+settled what black-box probing could not. With those rules, plus what the probes added, the writer
+reproduces Apple's file byte for byte for RKSearch, M (Zeta.omo), Capture QR (CapV3.omo, 37,424
+bytes), Capture and CapturePro (CapV3.omo, 37,152) and 154 probe models (tests/momc, OmoWriter, and
+the probes in the scratch corpus). Findings of this pass:
+  * Every record is written with alignment of the absolute offset: a BE64 field is 8-aligned, so a
+    record changes by 4 bytes when it starts on the other parity (a Date or Int64 default, a renaming
+    identifier, a default on an earlier property). ENT and TAIL do the same; the old fixed templates only
+    held because every earlier probe had the same parity.
+  * The ASCII pool walk, per entity: its name, its class name (`NSManagedObject` is added to the pool
+    but stored as 0 in ENT when the entity has no represented class; `.X` becomes `Module.X`), then each
+    property's name and, for an attribute, its value class on first use, then every key of an
+    NSMutableDictionary-order table of `_ent _pk _opt` followed by, per property in order, `_Z<NAME>`
+    for a to-one relationship and the property name (plus `_Z_FOK_<INVERSE>` for an ordered to-many
+    whose inverse is to-one); keys already in the pool are skipped. U16 holds each entity's renaming
+    identifier (its elementID or name), then each property's when it differs from the name, and string
+    defaults. BLOB: the version identifier archive, then per entity its hash and per property its
+    digest, deduplicated by value.
+  * PROP: a property whose elementID differs from its name carries the renaming identifier (U16 index)
+    in its extra-ivars block, followed by an 8-aligned pair of zero BE64 (min/max). Relationship flags
+    carry 0x100 when `ordered` is set, even for a to-one relationship.
+  * The generated `CapV3.omo` loads on the Mac: with the `.mom` replaced by another version's, so that
+    only the `.omo` can supply the model, `NSManagedObjectModel(contentsOf:)` still returns 7 entities,
+    130 properties, identifier `v3` and the entity version hashes of the original `.mom`.
+Still unsupported (no .omo written): inheritance, abstract entities, fetch indexes, uniqueness
+constraints, userInfo, version hash modifiers, transient and indexed properties, Decimal/UUID/URI/
+Transformable attributes, fetch requests, configurations.
+Inheritance, tried and left unsupported: with the walk over each entity's own properties only (BLOB,
+PROP and U16 follow declaration; the ASCII dictionary still lists inherited names), presence flags written
+as raw little-endian words (`01 00 00 00`), and a 10-word proxy block per inherited property in ENT (BE32 1,
+pad8, BE32 PROP ordinal, BE32 table position, 28 zero bytes), the writer reproduces every section of
+StudioApp's `.omo` except the "flattened subentities" arrays of ENT, whose order is that of an object set
+(studio: OrderLite [Lite, Order], OrderBase [Order, Base, Lite, Report]; Q: AbsP [AbsC, AbsP], Par [Par,
+Chi, Chi2, GChi]) and was not found: not CFStringHash or Leopard order over the names, not entity
+index order, not depth. `tools/omo_write.py` therefore raises Unsupported for a model with a subentity.
+
+Fifth pass on 71: inheritance and abstract entities are written. The disassembly agent showed that the
+"flattened subentities" arrays (ENT) and the default configuration's entity array (TAIL) come from CFSets
+with NULL callbacks, so they hash by entity address and Apple's momc writes them in a different order on
+different runs (StudioApp: 5 different files in 8 runs). `tools/omo_write.py` takes the order as an
+argument (`--omo-order FILE.json` or $MOMC_OMO_ORDER in `tools/momc`; test-only, documented in the momc
+docstring), `omo_decode.read_orders()` reads it from an Apple file, and without it both arrays are sorted by
+entity name. With each oracle's own order StudioApp and nine subentity/abstract/unidirectional-to-many probes
+match byte for byte. The TAIL columns now follow `sqlsim.py` (relationship columns in bucket order,
+`_Z<id>_<R>` for a destination with subentities, foreign-key columns of unidirectional to-many
+relationships). A default-order StudioApp file differs from Apple's only in those arrays, and loads on the
+Mac: with the `.mom` replaced by another model's, `NSManagedObjectModel(contentsOf:)` returned the same 17
+entities, 193 properties and entity version hashes as Apple's momd. F, Q and P2 stay unsupported: fetch
+requests, configurations, uniqueness constraints, modifiers, userInfo, Decimal/UUID/URI/Transformable.
+
+Sixth pass on 71: F, Q and P2 match Apple's `.omo` byte for byte (given Apple's order for the address-hashed arrays),
+and so do 200 probes, one series per feature (probes `a_*`, `e_*`, `r_*`, `x*`, `u*`, `f*`, `c*`, `m*`, `dt*`).
+What each feature turned out to be:
+  * Decimal default: the ASCII pool gets the decimal's string value ("3.25", trailing zeros dropped) and the
+    attribute record holds its index. UUID, URI and external binary data need nothing beyond flags (external:
+    property flag 0x800, attribute flag 4, entity flag 0x100, also for a subentity of the declaring entity).
+  * Transformable: the value class is `customClassName` or none (index 0, nothing added to the pool); the
+    transformer name is a U16 string whose index sits where the record had 0 before the type.
+  * Property flags: 0x8000 cloud encryption (attribute flag 0x40), 0x1000 preserve after deletion (attribute flag
+    0x10), 0x20 spotlight (entity flag 0x20), 0x2 transient, 0x100 ordered. Entity flags: 0x1800 when the
+    entity or an ancestor has a uniqueness constraint, and TAIL's model flags become 15.
+  * Version modifier: a U16 string (before the renaming identifier, then the transformer, then a string
+    default), its index in the property's or entity's word 3/2. A property's version hash has bit 1 of the
+    first flag byte set when it is transient (momc leaves transient properties out of the entity hash, so its
+    digest never needed it).
+  * userInfo: an archive of the NSDictionary (keys in NSDictionary order, one shared `NSDictionary` string
+    object) in the blob pool after the hash of its entity or property; the record holds the blob index (ENT: the
+    word before the flattened-entity count; PROP: the word before the reference id).
+  * Fetch indexes: ASCII pool gets the index name, then its property names, before the entity's properties;
+    ENT writes count, then per index name, predicate 0, element count and (property, 0, ascending, 0) as BE64.
+    w21 and w22 are the totals. An `indexed="YES"` attribute is an index named `by<Name>Index` that this tool
+    does not create, so that stays unsupported.
+  * Uniqueness constraints: BE64 count, then one PFEncodedArray of ASCII indexes per constraint, in declared order.
+  * Fetch requests: TAIL starts with the count and one record per template, in NSMutableDictionary order of the
+    sorted names (not XML order): 0xbeefcafe, 76, six zero words, 1, entity index, blob index of the predicate
+    archive (`archive_model(parse_predicate())`, after the property hashes in the blob pool), seven zero words,
+    326, 0xbeefcafe; then the fill; w0 is the offset of the model-flags word after them. The names go to the
+    ASCII pool first, then the configuration names (sorted names then `PF_DEFAULT_CONFIGURATION_NAME`, in
+    NSMutableDictionary order), and S4 gets a table of the fetch request names after the entity table.
+  * A date default is floored to the minute by Xcode (12345 is stored as 12300; found by probing, and fixed in
+    the .mom as well).
+  * The ASCII dictionary of an entity inserts `_ent _pk _opt`, then its persistent attribute names (inherited
+    first), then its own non-transient relationships by name as `_Z<NAME>` (to-one), `_Z<id>_<NAME>` (destination
+    with subentities) and the name, then foreign-key columns other entities add.
+Not written (no .omo): indexed attributes, derived and composite attributes, fetched properties, min/max/regex,
+custom class on a non-transformable attribute. The disassembly notes give the derived (two extra blob words) and
+fetched (48-byte, fetch-request index) records, but this tool does not compile those kinds into the .mom either,
+so an .omo for them would not agree with it.
+
+Seventh pass on 71/70: the gaps in the .mom and the .omo, one probe series each (`i*`, `v*`, `w*`, `cc*`, `y*`, `m1`).
+  * indexed="YES": Xcode adds a fetch index `by<Name>Index` (first letter upper-cased) on that attribute, after the
+    declared indexes in attribute-name order. The .mom matches (the property is already flagged indexed) and so does
+    the .omo (the property flags do not carry the indexed bit, the version hash does not change).
+  * Validation (.mom): NSValidationPredicates and NSValidationWarnings are arrays of comparison predicates and
+    NSNumber error codes: minimum then maximum, left side SELF for numbers (>= 1620, <= 1610), `valueForKey:length`
+    for strings (1670, 1660), `valueForKey:timeIntervalSinceReferenceDate` for dates (1640, 1630; the date floored to
+    the minute), then SELF MATCHES regex (1680). The bound is a double for Double/Float, its integer part for Decimal,
+    an NSInteger otherwise; Boolean ignores both. The attribute's `_P` loses 0x30; the key sits after the renaming
+    identifier in archiving order (which also puts the renaming identifier before a version modifier: the old order
+    was wrong for an attribute with both). A string that Foundation does not tag and that is built anew (the date
+    key path) is two objects: `Fresh`.
+  * Validation (.omo): min and max are not predicates but BE64 words of extraIvars (integers for integer types and
+    string length, doubles for Double/Float/Decimal/Date), with property flags 0x400 (min) and 0x200 (max) and
+    attribute flags 2 and 1. Only the regular expression is a predicate: validation word 1, a PFEncodedArray of the
+    blob index of its archive, then the warning codes as a PFEncodedArray of (BE64 1, BE64 blob index of an archive
+    of the number). With a bound present an extra BE64 0 precedes the minimum. userInfo's blob comes before them.
+  * A custom class name sets the attribute's value class for every type, not only Transformable.
+  * Predicates: the parser now reads BEGINSWITH, ENDSWITH, CONTAINS, LIKE, MATCHES, IN, BETWEEN with [cdnl] options
+    (NSOptions for ==, != and ordering, NSFlags otherwise), `{...}` lists (NSAggregateExpression), nil, SELF,
+    TRUEPREDICATE/FALSEPREDICATE, &&, ||, double quotes, exponent numbers and a key path on the right. A predicate
+    cdtool cannot parse ("a", "a == ", a function call) stops the compile with cdtool's three lines on stderr and
+    exit 1, leaving an empty .momd; the failure reason is `Unable to parse the format string "<text>"` or, for a
+    call, `Unable to parse function name 'f:' into supported selector (f:) `.
+
+Eighth pass on 71/70: derived attributes, fetched properties, composite attributes (probes `e*`, `d*`, `f*`, `g*`, `co*`).
+  * Derived attribute (.mom): an NSDerivedAttributeDescription with IsReadOnly, FilteringPredicate nil, the value
+    class, and NSDerivationExpression: `path.@count` and `path.k.@sum` are NSFunctionExpression `count:` / `sum:` on
+    `_NSPredicateUtilities` with an NSArray holding the key path; `path.k.@min|@max|@avg` is a plain key path
+    expression; `f:(x)` is a function with an NSMutableArray; `f()` has an empty one; a bare path is `valueForKey:`
+    (`valueForKeyPath:` with a dot). `_P` is 241 + 4 + 2 if optional. The class-name string of the function's
+    operand is a new object each time. The renaming identifier is the name; setting `elementID` is an error
+    (cdtool: "Can't set renaming identifiers for derived attributes"), and so is an operator in the middle of a key
+    path (`kids.@sum.k`: error line, nothing written, exit 1). The version hash of a derived attribute is the SHA-256
+    of the expression's description (`count:(kids)`, `a`, `kids.k.@min`), nothing else; optionality is not in it.
+  * Derived attribute (.omo): an ordinary attribute record of type 6 plus the blob index of the expression's archive
+    and 0 for the filter; PROP word 1 and w6 count derived attributes, w4 = attributes + derived + relationships +
+    fetched. They need no special case in the pools or in the SQL columns. The derivation filter's XML attribute name
+    was not found, so it is always nil.
+  * Fetched property (.mom): NSFetchedPropertyDescription (`_P` 255, optional, transient, read-only) holding an
+    NSFetchRequest like a template's; its entity is a conditional reference visited first, the predicate may read
+    `$FETCH_SOURCE.key` (a key path of type 4 on the variable; the variable name is a new string object each time). It
+    does not enter the entity hash. In the entity's property dictionary it follows the relationships.
+  * Fetched property (.omo): a 48-byte type 3 record (flags 4, reference id, index into the fetch-request array,
+    after the templates); its version hash is SHA-256(name, 0x07 0x00, modifier); its predicate's archive goes at
+    the end of the blob pool, after the templates'. TAIL gets a fetch-request record (flags 0x46, not 0x146) and w19
+    counts it, w9 and PROP word 4 count the properties. ENT: range 14 is (a+Rp+Rt, number fetched) and range 17 is
+    (n + number fetched, 0).
+  * Composite attribute: NSCompositeAttributeDescription, type 2100, value class NSDictionary (the same string object
+    as in the NSDictionary class names), elements nil (Apple ignored the nested `<elements>` of the probe), hashing as
+    the empty string. Core Data cannot optimize it: stderr gets "Model cannot be optimized: A Core Data error
+    occurred." with no newline before the checksum note, and no .omo is written.
+
+Ninth pass on 71/70: composite elements, the derived filter, the predicate grammar, loading the .omo (probes `k*`, `dfp*`, `q`..`y`).
+  * Composite attribute with elements. XML: a model-level `<composite name="Location"><attribute name="lat"
+    attributeType="Double" usesScalarValueType="YES"/></composite>` and `composite="Location"` on an attribute of
+    type Composite; the deployment target must be 17.0 or later (below that: one `Name: error: Composite Attributes
+    feature requires iOS deployment target 17.0 or later [4]` line per composite, nothing written, exit 1). The .mom
+    holds NSCompositeElements, a mutable array of the element attributes archived with no entity (a conditional
+    reference to nothing), and the composite's key order is its hash order, not a fixed table. Its version hash is
+    the SHA-256 of the elements' digests concatenated in name order (no elements: the empty string's). A composite
+    with no elements warns `A composite type must have one or more elements. [9]`. Apple still writes no .omo.
+  * Derived filter: IDEModelFoundation knows `derived` and `derivationExpression` and nothing else; 17 candidate XML
+    attribute names (derivationFilter, filterPredicate, predicateString, ...) leave NSFilteringPredicate nil. momc
+    ignores them. A model editor cannot set it.
+  * Predicate grammar (1100+ probe strings, Predicates test). The precedence from loosest: OR, AND, NOT; a comparison
+    is `[ANY|ALL|SOME|NONE] expr op [opts] expr`; the expression levels are `& | ^ << >>` (one level, left to right),
+    `+ -`, `* /`, `**`, unary `- ~`, then postfix `[index]` and `.keypath`. Same-kind AND/OR are flattened, NOT NOT
+    cancels, NONE is NOT of an ANY comparison, SOME is ANY, ALL has NSModifier 1. A key path with a dot is
+    `valueForKeyPath:`, otherwise `valueForKey:`; after anything but SELF the path is type 4. Operators are
+    _NSPredicateUtilities functions (add:to:, from:subtract:, multiply:by:, divide:by:, raise:toPower:,
+    bitwiseAnd:with:, ..., leftshift:by:, rightshift:by:, onesComplement:, objectFrom:withIndex:, castObject:toType:)
+    whose NSArguments is an immutable array; a named call `f(x)` has a mutable one and resolves to `f:` (one argument:
+    sum count min max average median mode stddev sqrt log ln exp floor ceiling abs trunc randomn onesComplement
+    lowercase uppercase canonical noindex distinct length) or `f` (none: random now); any other name is the error
+    "Unable to parse function name 'f:' into supported selector (f:) ". FUNCTION(target, 'sel', args) keeps the
+    selector as written. CAST folds constants at parse time (CAST(1,'NSString') is '1', CAST(1,'NSDate') an NSDate;
+    a date string becomes an NSCalendarDate with a GMT NSTimeZone and the format `%Y-%m-%d %H:%M:%S %z`, noon when
+    no time is given; unknown classes and un-castable values are cdtool errors). Unary minus on a number folds
+    (0 - x); `-n.a` is `(-n).a`. Strings: C-string escapes (\n \t \ooo \xhh \uhhhh, a NUL ends it, invalid UTF-8
+    makes the constant nil), newlines in the attribute become spaces. Numbers: decimal, hex, floats, past UInt64 an
+    NSDecimalNumber, 16-byte plist integers from 2^63. Object sharing: tagged strings and whole numbers under 2^55
+    are shared, everything else is a new object per use (so are selector names, key path strings and variable names;
+    the empty string literal is one object distinct from the model's `''`); TRUEPREDICATE and FALSEPREDICATE are
+    singletons, `[NSArray array]` is one empty array. SUBQUERY(coll, $v, pred), ANYKEY, FIRST/LAST/SIZE are
+    NSSubqueryExpression, NSAnyKeyExpression, NSSymbolicExpression. `%K`/`%@` with no argument prints only the
+    unarchiving error line.
+    Refused, not matched: a date string Foundation reads in the host time zone or cannot parse (it yields nil or an
+    NSCalendarDate in America/New_York on the probe Mac), an index in the middle of a key path (`kids.a[0]`), a
+    negative literal below Int64, `CAST(' 7 ', 'NSNumber')`.
+  * Loading: for 20 probes (indexed, fetch index, validation, regex, derived, fetched, custom class, transformer,
+    external, spotlight, uniqueness, SUBQUERY and function predicates, a CAST date) NSManagedObjectModel loads Apple's
+    momd, ours, and ours with the .mom replaced by Capture's to the same entities, property hashes, validation
+    predicates, derivation expressions and templates; composite probes load to the same hashes from the .mom.
+    The only arrays needing --omo-order are the flattened subentities and the default configuration's entities.
+
+Tenth pass on 71/70: the version order, the last predicate gaps, deliberate differences (probes `mv`, `mt`, `sh`, `sj`, `wg`, `z`, `a`, `b`, `dd`).
+  * Version order, solved. `-[XDPersistenceCompiler _compileVersionedDataModelAtPath:destinationBundlePath:]` lists
+    the .xcdatamodeld with contentsOfDirectoryAtPath:, stores each version's .xcdatamodel path (absolute, as given)
+    in an NSMutableDictionary (setObject:forKeyedSubscript:), then walks allKeys, compiling each version, and puts
+    versionHash:/versionChecksum: into two more NSMutableDictionarys keyed by a fresh `lastPathComponent` without
+    extension. So the order of the notes on stderr and of VersionInfo.plist's keys is
+    ns_mutable_order([abs path + "/" + name + ".xcdatamodel" for each version in APFS listing order]), then
+    ns_mutable_order of the names in that order. The path matters: the same versions in another directory can be
+    ordered differently (the earlier "directory order" and "depends on the content" guesses were this: the probe
+    directories had different names). 62 two- and three-version probes fit with 62 of 62 on the paths the Mac used.
+    APFS lists a directory by the low 22 bits of CRC-32C(UTF-32LE(casefold(NFD(name)))) then the name length
+    (62 of 62 listings). Notes first, warnings afterwards, for all versions.
+  * Which copies of a version name are one object (checks key and hashes key; the current version name is always a
+    third): ASCII names 8-9 characters in the 6-bit tagged alphabet, 10-11 in the 5-bit one, 6-7 outside the 5-bit
+    one, 4-5 outside the 6-bit one are shared (tagged pointers); the rest are not. Fitted to 150 names and then
+    predicted 14 of 14 new ones in untried regimes. A version named like an entity of seven characters or fewer
+    shares its string with it.
+  * Fixed on the way: fetch request and configuration names enter their dictionaries sorted, property names sorted
+    case-insensitively (Zed, alpha, Beta is alpha, Zed, Beta), a lone descending fetch index element does not mark the
+    attribute indexed, a Decimal default of zero has no mantissa words and is not compact, and Decimal defaults
+    keep no trailing zeros ("100" is 1e2).
+  * Key path with an index in the middle (`kids.a[0]`): the components before the indexed one become the operand
+    (a key path on SELF, or the expression to the left), the indexed one a key path on SELF inside
+    objectFrom:withIndex:, and both go into an outer valueForKeyPath: of type 4; `a[0]` alone has no outer one.
+    Matched, including `.b` after the index and several indexes.
+  * CAST of a string to a number: a string that is wholly an integer (leading white space, sign, 0x hex allowed) or
+    a fraction with a point becomes an NSNumber (int, or double for `7.50`, `7.`, `1.e3`); anything else is read like
+    NSDecimalNumber(string:): white space, sign, digits, a fraction, an exponent, the rest ignored, trailing zeros
+    moved into the exponent, zero with no mantissa; no digit at the start, or an exponent beyond -128..127, is the
+    cdtool error "Don't know how to cast (...) into type". So `CAST(' 7 ', 'NSNumber')` is the NSDecimalNumber 7 and
+    is matched.
+  * Deliberate: Apple writes X, momc refuses because Y (each with the predicate, the reason and the fix in the message):
+      - X: an NSCalendarDate in the build machine's zone, or nil, for a date string that is not ISO ('2001/01/01',
+        'Jan 1 2001', '1', 'garbage', ''); Y: the model would differ from machine to machine. Fix: an ISO string with an
+        explicit offset, or a time interval.
+      - X: a negative literal below Int64 wrapped to a positive number (-9223372036854775809 is 9223372036854775807) or
+        rounded to a double; Y: lossy. Fix: a number that fits Int64.
+      - X: CAST('12345678901234567890', 'NSNumber') clamped to 9223372036854775807 (same for hex); Y: lossy.
+      - X: '-0.0' cast to a number (a negative zero), 'e5' (zero with an exponent), more than 38 significant digits;
+        Y: lossy or not representable in the archive here.
+

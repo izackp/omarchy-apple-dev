@@ -1,0 +1,13 @@
+{
+ "args": [
+  "--xros-deployment-target",
+  "1.0",
+  "--swift-version",
+  "5"
+ ],
+ "mode": "generate",
+ "rc": 0,
+ "stdout": "",
+ "stderr": "",
+ "model": "xros_only.xcdatamodeld"
+}

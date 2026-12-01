@@ -1,0 +1,13 @@
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24902" systemVersion="24H232" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<entity name="E" representedClassName="E" syncable="YES" codeGenerationType="class">
+    <attribute name="a" optional="YES" attributeType="String"/>
+    <attribute name="b" optional="YES" attributeType="String"/>
+    <attribute name="c" optional="YES" attributeType="String"/>
+    <fetchIndex name="byAIndex">
+        <fetchIndexElement property="a" type="Binary" order="ascending"/>
+    </fetchIndex>
+    <fetchIndex name="byBIndex">
+        <fetchIndexElement property="b" type="Binary" order="ascending"/>
+    </fetchIndex>
+</entity>
+</model>

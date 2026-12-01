@@ -1,0 +1,3 @@
+SRC/t5/T5.xcdatamodel:A.b: warning: A.b relationship is to-one, but has a maximum count greater than one [2]
+SRC/t5/T5.xcdatamodel:B.a: warning: B.a relationship is to-one, but has a maximum count greater than one [2]
+SRC/t5/T5.xcdatamodel:B.as: warning: Setting the No Action Delete Rule on B.as may result in relationships to deleted objects [7]

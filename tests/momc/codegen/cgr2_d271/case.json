@@ -1,0 +1,17 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk",
+  "--appletvos-deployment-target",
+  "16.0",
+  "--module",
+  "App Name",
+  "--swift-version",
+  "5"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/Album+CoreDataProperties.h\nOUT/Album+CoreDataProperties.m\nOUT/d271+CoreDataModel.h\nOUT/d271+CoreDataModel.m\n",
+ "stderr": "",
+ "model": "d271.xcdatamodeld"
+}

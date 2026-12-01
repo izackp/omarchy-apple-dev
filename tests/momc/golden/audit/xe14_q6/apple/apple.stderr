@@ -1,0 +1,4 @@
+A.xcdatamodel: note: Model A version checksum: /LYGDR8G3Ol4Wx5bPt0LmJAcdetz2BIJNBiO8oZNqaw=
+/Users/isaacpaul/pd-compare/omo-probe/audit/xe14/in/q6/q6.xcdatamodeld/A.xcdatamodel:A.fam: warning: A.fam should have an inverse [2]
+/Users/isaacpaul/pd-compare/omo-probe/audit/xe14/in/q6/q6.xcdatamodeld/A.xcdatamodel:B.fam: warning: B.fam should have an inverse [2]
+/Users/isaacpaul/pd-compare/omo-probe/audit/xe14/in/q6/q6.xcdatamodeld/A.xcdatamodel:C.fam: warning: C.fam should have an inverse [2]

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" >
+<entity name="_x" representedClassName="_x" syncable="YES" ><attribute name="a" optional="YES" attributeType="String" /></entity><entity name="Y" representedClassName="Y" syncable="YES" ><attribute name="a" optional="YES" attributeType="String" /></entity><entity name="z" representedClassName="z" syncable="YES" ><attribute name="a" optional="YES" attributeType="String" /></entity><entity name="A1" representedClassName="A1" syncable="YES" ><attribute name="a" optional="YES" attributeType="String" /></entity><entity name="a2" representedClassName="a2" syncable="YES" ><attribute name="a" optional="YES" attributeType="String" /></entity>
+</model>

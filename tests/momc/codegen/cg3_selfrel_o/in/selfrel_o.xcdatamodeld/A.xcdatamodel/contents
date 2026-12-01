@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Objective-C" >
+<entity name="N" representedClassName="N" syncable="YES" codeGenerationType="class"><relationship name="next" deletionRule="Nullify" destinationEntity="N" optional="YES" maxCount="1"/><relationship name="kids" deletionRule="Nullify" destinationEntity="N" optional="YES" toMany="YES" ordered="YES"/></entity>
+</model>

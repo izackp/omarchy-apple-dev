@@ -1,0 +1,8 @@
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="24902" systemVersion="24H232" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+<entity name="E" representedClassName="E" syncable="YES" codeGenerationType="class">
+    <attribute name="a" optional="YES" attributeType="String"/>
+    <attribute name="b" optional="YES" attributeType="String"/>
+    <attribute name="n" optional="YES" attributeType="Integer 32"/>
+</entity>
+<fetchRequest name="q" entity="E" predicateString="a == &quot;x&quot;"/>
+</model>

@@ -1,0 +1,6 @@
+CoreData: error: Cannot use uniqueness constraints { (
+        (
+        u
+    )
+) } on entity 'X' due to relationship 'f' having a mandatory to-one inverse relationship 'b' and not using a cascade delete rule on 'f'
+A.xcdatamodel: note: Model A version checksum: lV+aMSt+cxKvP13LeRxtMR3K3TvQpyLlN1jvWCS3m4c=

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="11117" systemVersion="23A344" minimumToolsVersion="Xcode 3.2" sourceLanguage="Swift" >
+<entity name="E" representedClassName="E" syncable="YES" ><attribute name="x" optional="YES" attributeType="String" /><uniquenessConstraints><uniquenessConstraint><constraint value="x"/></uniquenessConstraint></uniquenessConstraints></entity>
+</model>

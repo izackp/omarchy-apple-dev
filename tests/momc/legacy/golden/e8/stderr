@@ -1,0 +1,1 @@
+SRC/e8/B.xcdatamodel:: error: Failed to read data model Error Domain=com.apple.dt.ModelingTools Code=1 "Error, failed to read Core Data data model from SRC/e8/B.xcdatamodel: unknown model format" UserInfo={NSFilePath=SRC/e8/B.xcdatamodel, NSLocalizedDescription=Error, failed to read Core Data data model from SRC/e8/B.xcdatamodel: unknown model format} [0]

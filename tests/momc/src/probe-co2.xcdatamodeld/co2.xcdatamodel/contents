@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="E" representedClassName="E" syncable="YES" codeGenerationType="class">
+        <attribute name="a" optional="YES" attributeType="String"/>
+        <attribute name="c" optional="YES" attributeType="Composite">
+            <elements>
+                <element name="x" attributeType="String"/>
+                <element name="y" attributeType="Integer 32"/>
+            </elements>
+        </attribute>
+    </entity>
+</model>

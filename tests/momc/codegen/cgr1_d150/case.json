@@ -1,0 +1,17 @@
+{
+ "args": [
+  "--sdkroot",
+  "/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.5.sdk",
+  "--watchos-deployment-target",
+  "10.0",
+  "--module",
+  "App Name",
+  "--swift-version",
+  "6"
+ ],
+ "mode": "dry",
+ "rc": 0,
+ "stdout": "OUT/Album+CoreDataClass.swift\nOUT/Album+CoreDataProperties.swift\nOUT/Thing+CoreDataClass.swift\nOUT/Thing+CoreDataProperties.swift\nOUT/Node+CoreDataProperties.swift\nOUT/Photo+CoreDataClass.swift\nOUT/Photo+CoreDataProperties.swift\nOUT/X1+CoreDataProperties.swift\nOUT/d150+CoreDataModel.swift\n",
+ "stderr": "",
+ "model": "d150.xcdatamodeld"
+}

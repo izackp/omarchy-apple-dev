@@ -1,0 +1,2 @@
+SRC/x3/X3.xcdatamodel:A.r: warning: A.r relationship is to-one, but has a maximum count greater than one [2]
+SRC/x3/X3.xcdatamodel:A.r: warning: A.r should have an inverse [2]

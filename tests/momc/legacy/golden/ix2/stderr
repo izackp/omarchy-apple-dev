@@ -1,0 +1,1 @@
+SRC/ix2/IX2.xcdatamodel:A.b: warning: A.b relationship is to-one, but has a maximum count greater than one [2]

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="22522" systemVersion="23A344" minimumToolsVersion="Automatic" sourceLanguage="Objective-C" >
+<entity name="O" representedClassName="O" syncable="YES" codeGenerationType="class"><attribute name="z" attributeType="String" optional="YES"/><attribute name="comp" optional="YES" attributeType="Composite" composite="CC"/></entity><composite name="CC"><attribute name="x" attributeType="String"/><attribute name="y" attributeType="Integer 32" usesScalarValueType="YES"/></composite>
+</model>

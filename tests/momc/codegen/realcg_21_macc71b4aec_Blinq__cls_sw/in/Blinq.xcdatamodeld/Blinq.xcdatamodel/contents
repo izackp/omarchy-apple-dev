@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="6252" systemVersion="14A389" minimumToolsVersion="Automatic" macOSVersion="Automatic" iOSVersion="Automatic">
+    <entity codeGenerationType="class" name="AccessToken" representedClassName="AccessToken" syncable="YES">
+        <attribute name="refreshToken" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="token" optional="YES" attributeType="String" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="Article" representedClassName="Article" syncable="YES">
+        <attribute name="content" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="imageUrl" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="title" optional="YES" attributeType="String" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="InventoryEntry" representedClassName="InventoryEntry" syncable="YES">
+        <attribute name="cost" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="currentQuantity" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="desc" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="filterType" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="imageUrl" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="maxPurchasable" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="name" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="reserved" optional="YES" attributeType="Boolean" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="LineItem" representedClassName="LineItem" syncable="YES">
+        <attribute name="cost" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="name" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="type" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="orders" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Order" inverseName="lineItems" inverseEntity="Order" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="Order" representedClassName="Order" syncable="YES">
+        <attribute name="braintreeToken" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="checkoutBy" optional="YES" attributeType="Date" syncable="YES"/>
+        <attribute name="currentPickupTime" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="kioskLocation" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="paymentNonce" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="pickupLocation" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="pointsCost" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="pointsPurchasable" optional="YES" attributeType="Boolean" syncable="YES"/>
+        <attribute name="purchasedDate" optional="YES" attributeType="Date" syncable="YES"/>
+        <attribute name="quantity" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="stationId" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="totalPrice" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="lineItems" optional="YES" toMany="YES" deletionRule="Nullify" ordered="YES" destinationEntity="LineItem" inverseName="orders" inverseEntity="LineItem" syncable="YES"/>
+        <relationship name="stations" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Station" inverseName="order" inverseEntity="Station" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="RewardedPoints" representedClassName="RewardedPoints" syncable="YES">
+        <attribute name="awardDate" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="points" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="reason" optional="YES" attributeType="String" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="RewardInventoryEntry" representedClassName="RewardInventoryEntry" parentEntity="InventoryEntry" syncable="YES"/>
+    <entity codeGenerationType="class" name="Station" representedClassName="Station" syncable="YES">
+        <attribute name="abbr" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="city" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="identifier" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="name" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="order" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Order" inverseName="stations" inverseEntity="Order" syncable="YES"/>
+        <relationship name="weather" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Weather" inverseName="station" inverseEntity="Weather" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="User" representedClassName="User" syncable="YES">
+        <attribute name="blinqPoints" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="email" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="firstName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="hasShownSplashScreen" optional="YES" attributeType="Boolean" syncable="YES"/>
+        <attribute name="identifier" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="lastName" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="passwordSet" optional="YES" attributeType="Boolean" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="Vendor" representedClassName="Vendor" syncable="YES">
+        <attribute name="identifier" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="name" optional="YES" attributeType="String" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="Weather" representedClassName="Weather" syncable="YES">
+        <attribute name="high" optional="YES" attributeType="Integer 16" defaultValueString="0" syncable="YES"/>
+        <attribute name="icon" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="low" optional="YES" attributeType="Integer 16" defaultValueString="0" syncable="YES"/>
+        <relationship name="station" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Station" inverseName="weather" inverseEntity="Station" syncable="YES"/>
+    </entity>
+    <elements>
+        <element name="AccessToken" positionX="0" positionY="135" width="128" height="73"/>
+        <element name="Article" positionX="-54" positionY="63" width="128" height="103"/>
+        <element name="InventoryEntry" positionX="9" positionY="117" width="128" height="180"/>
+        <element name="LineItem" positionX="-18" positionY="126" width="128" height="120"/>
+        <element name="Order" positionX="-36" positionY="72" width="128" height="270"/>
+        <element name="RewardedPoints" positionX="-18" positionY="135" width="128" height="103"/>
+        <element name="RewardInventoryEntry" positionX="-18" positionY="135" width="128" height="43"/>
+        <element name="Station" positionX="0" positionY="108" width="128" height="135"/>
+        <element name="User" positionX="-63" positionY="-18" width="128" height="150"/>
+        <element name="Vendor" positionX="18" positionY="135" width="128" height="75"/>
+        <element name="Weather" positionX="-18" positionY="117" width="128" height="105"/>
+    </elements>
+</model>

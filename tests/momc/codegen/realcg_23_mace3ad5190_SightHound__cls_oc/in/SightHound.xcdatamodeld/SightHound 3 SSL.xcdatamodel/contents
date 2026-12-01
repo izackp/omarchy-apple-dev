@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model userDefinedModelVersionIdentifier="" type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="5064" systemVersion="13E28" minimumToolsVersion="Xcode 4.3" macOSVersion="Automatic" iOSVersion="Automatic">
+    <entity codeGenerationType="class" name="AlertNotification" representedClassName="AlertNotification" syncable="YES">
+        <attribute name="createdAt" optional="YES" attributeType="Date" syncable="YES"/>
+        <attribute name="hasSeen" attributeType="Boolean" defaultValueString="NO" syncable="YES"/>
+        <attribute name="message" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="uid" attributeType="Integer 32" indexed="YES" syncable="YES"/>
+        <attribute name="userInfo_s" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="cameraClip" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="CameraClipManaged" inverseName="alert" inverseEntity="CameraClipManaged" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="CameraClipManaged" representedClassName="CameraClipManaged" syncable="YES">
+        <attribute name="name" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="objectIds" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="recordBeginA" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="recordBeginB" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="recordEndA" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="recordEndB" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="thumbTimeA" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="thumbTimeB" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="thumbUrl" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="time" optional="YES" attributeType="String" syncable="YES"/>
+        <relationship name="alert" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="AlertNotification" inverseName="cameraClip" inverseEntity="AlertNotification" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="ServerInfo" representedClassName="ServerInfo" syncable="YES">
+        <attribute name="detectionBoxesDisabled" optional="YES" attributeType="Boolean" syncable="YES"/>
+        <attribute name="didRegisterForPushState" optional="YES" attributeType="Integer 32" syncable="YES"/>
+        <attribute name="hasRetrievedAnAlertUID" optional="YES" attributeType="Boolean" syncable="YES"/>
+        <attribute name="ipAddress" attributeType="String" syncable="YES"/>
+        <attribute name="lastAlertUID" optional="YES" attributeType="Integer 32" defaultValueString="0" syncable="YES"/>
+        <attribute name="lastLogin" optional="YES" attributeType="Date" syncable="YES"/>
+    </entity>
+    <entity codeGenerationType="class" name="VerifiedCertificate" representedClassName="VerifiedCertificates" syncable="YES">
+        <attribute name="data" attributeType="Binary" allowsExternalBinaryDataStorage="YES" syncable="YES"/>
+    </entity>
+    <elements>
+        <element name="AlertNotification" positionX="0" positionY="0" width="128" height="135"/>
+        <element name="CameraClipManaged" positionX="0" positionY="0" width="128" height="210"/>
+        <element name="ServerInfo" positionX="0" positionY="0" width="128" height="135"/>
+        <element name="VerifiedCertificate" positionX="18" positionY="99" width="128" height="60"/>
+    </elements>
+</model>
