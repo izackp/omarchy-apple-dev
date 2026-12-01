@@ -1938,10 +1938,15 @@ class Generator:
             for k, v in l.items():
                 if v or k not in flat:
                     flat[k] = v
+        # PRODUCT_NAME keeps the target's own setting, as in Xcode: CFBundleName is
+        # $(PRODUCT_NAME), and an app may look up resources by it. Forcing it to the
+        # target name made Capture QR's CFBundleName "Capture QR" where Xcode writes
+        # "CaptureQR", and the app crashed at launch looking for "Capture QR-API.plist".
+        # The executable is SwiftPM's product, which is named after the target.
         flat.update({
             "TARGET_NAME": target_name,
-            "PRODUCT_NAME": "$(TARGET_NAME)",
-            "EXECUTABLE_NAME": "$(PRODUCT_NAME)",
+            "PRODUCT_NAME": flat.get("PRODUCT_NAME") or "$(TARGET_NAME)",
+            "EXECUTABLE_NAME": target_name,
             "PRODUCT_MODULE_NAME": c99_identifier(target_name),
             "DEVELOPMENT_LANGUAGE": dev_region or "en",
             "PRODUCT_BUNDLE_PACKAGE_TYPE": "XPC!" if extension else "APPL",
