@@ -1284,6 +1284,14 @@ def validate(ipa):
 
 # -- upload ------------------------------------------------------------------
 
+def app_for(identifier):
+    """The App Store Connect app with exactly this bundle id, as a list of zero or one.
+    filter[bundleId] also returns apps whose bundle id only starts with it: com.x matches
+    com.x-dev, so the first result can be the dev app."""
+    apps = call("GET", f"/v1/apps?filter[bundleId]={urllib.request.quote(identifier)}")["data"]
+    return [a for a in apps if a["attributes"].get("bundleId") == identifier]
+
+
 def upload(ipa):
     ipa = Path(ipa)
     broken = {name: problems for name, problems in car_check.check_ipa(ipa).items() if problems}
@@ -1295,7 +1303,7 @@ def upload(ipa):
         info_name = next(n for n in z.namelist() if n.count("/") == 2 and n.endswith(".app/Info.plist"))
         info = plistlib.loads(z.read(info_name))
     identifier = info["CFBundleIdentifier"]
-    apps = call("GET", f"/v1/apps?filter[bundleId]={identifier}")["data"]
+    apps = app_for(identifier)
     if not apps:
         die(f"no App Store Connect app for {identifier}. Create it once in the web UI "
             "(Apps > + > New App); the API cannot create apps.")
@@ -1304,9 +1312,13 @@ def upload(ipa):
     version, build = info["CFBundleShortVersionString"], info["CFBundleVersion"]
     existing = call("GET", f"/v1/builds?filter[app]={apps[0]['id']}&filter[version]={urllib.request.quote(build)}"
                            f"&filter[preReleaseVersion.version]={urllib.request.quote(version)}"
-                           "&filter[preReleaseVersion.platform]=IOS&limit=1")["data"]
-    # A filter the API ignored would list some other build: skip only on this build number.
-    existing = [b for b in existing if b["attributes"].get("version") == build]
+                           "&filter[preReleaseVersion.platform]=IOS&include=app,preReleaseVersion&limit=200")["data"]
+    # A filter the API ignored would list some other build (the dev app's has the same number):
+    # skip only on this app's build of this version and build number.
+    def related(b, name):
+        return ((b.get("relationships") or {}).get(name) or {}).get("data") or {}
+    existing = [b for b in existing if b["attributes"].get("version") == build
+                and related(b, "app").get("id") == apps[0]["id"]]
     if existing:
         state = existing[0]["attributes"].get("processingState")
         print(f"{identifier} {version} ({build}) is already on App Store Connect ({state}); nothing was sent")
@@ -1352,10 +1364,28 @@ def upload(ipa):
         sys.exit(1)
 
 
+def builds(identifier, limit="10"):
+    """The app's latest builds: build number, version, processing state, upload date."""
+    apps = app_for(identifier)
+    if not apps:
+        die(f"no App Store Connect app for {identifier}")
+    listed = call("GET", f"/v1/builds?filter[app]={apps[0]['id']}&sort=-uploadedDate&limit={int(limit)}"
+                         "&include=app,preReleaseVersion")
+    versions = {i["id"]: i["attributes"].get("version") for i in listed.get("included") or []
+                if i["type"] == "preReleaseVersions"}
+    for b in listed["data"]:
+        rel = b.get("relationships") or {}
+        app = ((rel.get("app") or {}).get("data") or {}).get("id")
+        version = versions.get(((rel.get("preReleaseVersion") or {}).get("data") or {}).get("id"))
+        a = b["attributes"]
+        print(f"{identifier} {version} ({a.get('version')}) {a.get('processingState')} "
+              f"uploaded {a.get('uploadedDate')} app {app}{'' if app == apps[0]['id'] else ' (OTHER APP)'}")
+
+
 if __name__ == "__main__":
     commands = {"stamp": stamp, "frameworks": frameworks, "identity": identity,
                 "given-identity": given_identity, "test-identity": test_identity,
-                "validate": validate, "upload": upload}
+                "validate": validate, "upload": upload, "builds": builds}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
         die("usage: asc.py stamp APP BUILD | frameworks APP | identity APP OUTDIR | given-identity APP OUTDIR"
             " | test-identity APP OUTDIR | validate IPA | upload IPA")
