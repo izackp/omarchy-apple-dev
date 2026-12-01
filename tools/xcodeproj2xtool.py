@@ -1942,11 +1942,12 @@ class Generator:
         # $(PRODUCT_NAME), and an app may look up resources by it. Forcing it to the
         # target name made Capture QR's CFBundleName "Capture QR" where Xcode writes
         # "CaptureQR", and the app crashed at launch looking for "Capture QR-API.plist".
-        # The executable is SwiftPM's product, which is named after the target.
+        # The packager names the app's executable after PRODUCT_NAME, as Xcode does
+        # (xtool.env APP_EXECUTABLE); an extension's keeps its target's name.
         flat.update({
             "TARGET_NAME": target_name,
             "PRODUCT_NAME": flat.get("PRODUCT_NAME") or "$(TARGET_NAME)",
-            "EXECUTABLE_NAME": target_name,
+            "EXECUTABLE_NAME": target_name if extension else "$(PRODUCT_NAME)",
             "PRODUCT_MODULE_NAME": c99_identifier(target_name),
             "DEVELOPMENT_LANGUAGE": dev_region or "en",
             "PRODUCT_BUNDLE_PACKAGE_TYPE": "XPC!" if extension else "APPL",
@@ -2563,10 +2564,19 @@ class Generator:
         with open(os.path.join(self.out_dir, "xtool.yml"), "w") as f:
             f.write(yml)
 
+    def app_executable(self, layers):
+        """The app's PRODUCT_NAME, expanded: the name Xcode gives its .app and executable."""
+        # Planning frameworks and extensions points TARGET_NAME at them.
+        self.builtin_settings["TARGET_NAME"] = self.target["name"]
+        return self.expand(self.setting(layers, "PRODUCT_NAME") or "$(TARGET_NAME)", layers)
+
     def _write_xtool_env(self, layers, icon):
         with open(os.path.join(self.out_dir, "xtool.env"), "w") as f:
             # Sourced by ship.sh: quote every value (extension product names may contain spaces).
             f.write(f"APP_ICON={shlex.quote(icon)}\n")
+            # Xcode names the .app and its executable after PRODUCT_NAME (CaptureQR.app/CaptureQR);
+            # SwiftPM's product keeps the target's name (Capture QR-Link), which the packager renames.
+            f.write("APP_EXECUTABLE=" + shlex.quote(self.app_executable(layers)) + "\n")
             if self.app_entitlements:
                 f.write(f"APP_ENTITLEMENTS={shlex.quote(self.app_entitlements)}\n")
             if self.alternate_icon_names:
@@ -3401,6 +3411,29 @@ def _self_test(root):
          "bundleID: io.test.rebased\n" in yml3),
         ("--bundle-id rebases extension by suffix",
          "bundleID: io.test.rebased.widget\n" in yml3),
+    ])
+    # A PRODUCT_NAME other than the target's names the executable and CFBundleName,
+    # as in Xcode (Capture QR's is CaptureQR: it opens CaptureQR-API.plist by CFBundleName).
+    env1 = open(os.path.join(out, "xtool.env")).read()
+    pbx = os.path.join(proj, "project.pbxproj")
+    text = open(pbx).read()
+    open(pbx, "w").write(text.replace("ASSETCATALOG_COMPILER_APPICON_NAME = DemoIcon;",
+                                      "ASSETCATALOG_COMPILER_APPICON_NAME = DemoIcon;\n"
+                                      "\t\t\t\tPRODUCT_NAME = DemoProduct;", 1))
+    gen4 = Generator(proj, out_dir=os.path.join(root, "gen4"))
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        gen4.run()
+    open(pbx, "w").write(text)
+    env4 = open(os.path.join(root, "gen4", "xtool.env")).read()
+    # An INFOPLIST_FILE's $(PRODUCT_NAME) and $(EXECUTABLE_NAME), as Capture QR's uses them.
+    flat4 = gen4._infoplan_flat_settings(gen4.target_merged(gen4.target), "DemoApp", "en", False)
+    checks.extend([
+        ("APP_EXECUTABLE defaults to the target name", "APP_EXECUTABLE=DemoApp\n" in env1),
+        ("APP_EXECUTABLE is the target's PRODUCT_NAME", "APP_EXECUTABLE=DemoProduct\n" in env4),
+        ("$(PRODUCT_NAME) in an Info.plist is the target's PRODUCT_NAME",
+         gen4.expand("$(PRODUCT_NAME)", [flat4]) == "DemoProduct"),
+        ("$(EXECUTABLE_NAME) in an Info.plist is the target's PRODUCT_NAME",
+         gen4.expand("$(EXECUTABLE_NAME)", [flat4]) == "DemoProduct"),
     ])
     # tools-version and platform parse as a manifest would
     assert "target(" in pkg
