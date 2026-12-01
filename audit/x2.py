@@ -1,0 +1,9 @@
+from xp import *
+import re
+names=[l.strip() for l in open("/tmp/claude-1000/-home-izackp-WorkProjects-photoday-mobile/f7b98d4d-7a92-4086-bef2-dd4302bf8d73/scratchpad/res/sel.txt") if re.fullmatch(r"[A-Za-z_]\w*", l.strip())]
+extra=["new","alloc","dealloc","release","autorelease","retain","retainCount","description","debugDescription","hash","isEqual","superclass","class","self","zone","copy","mutableCopy","init","isFault","isDeleted","isInserted","isUpdated","hasChanges","managedObjectContext","objectID","entity","faultingState","hasPersistentChangedValues","isMemberOfClass","isKindOfClass","respondsToSelector","valueForKey","willSave","didSave","awakeFromFetch","awakeFromInsert","validateForInsert","validateForUpdate","validateForDelete","observationInfo","changedValues","committedValues","hasFaultForRelationshipNamed","delete","prepareForDeletion","willTurnIntoFault","didTurnIntoFault","isProxy","performSelector","description","className","version","load","initialize","name","type","identifier","isa","data","index","count","length","key","value","values","id","default","var","let","func","in","is","as","protocol","extension","import","struct","enum","self","Type","Protocol","init","deinit","subscript","operator","throw","try","catch","Any","nil","true","false","where","while","for","if","else","switch","case","return","break","continue","do","defer","guard","fileprivate","internal","private","public","open","static","super","associatedtype","typealias","repeat","rethrows","inout","some","each","willChange","didChange","nonisolated","actor","async","await","convenience","dynamic","final","lazy","mutating","optional","override","required","unowned","weak"]
+allnames=list(dict.fromkeys(names+extra))
+P={"res_all": model(ent("".join(at(n) for n in allnames)))}
+for i in range(0,len(allnames),40):
+    P[f"res_{i}"]=model(ent("".join(at(n) for n in allnames[i:i+40])))
+run_probes("xe2", P, verbose=False)
