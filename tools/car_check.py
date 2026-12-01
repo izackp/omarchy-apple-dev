@@ -18,6 +18,9 @@ import struct
 import zipfile
 
 MAX_PER_KIND = 3
+# Device subtypes (KEYFORMAT attribute 16) are numbers past the 32 mask bits; Apple gives each a bit of its own.
+# Capture QR's AppIcon has a subtype-1792 iPad Pro icon: Xcode 26.6 and `assetutil -U` store its mask as 0x10001.
+SUBTYPE_BITS = {1792: 16}
 
 
 class CarError(Exception):
@@ -123,6 +126,8 @@ def _check_bitmap_keys(bom, problems):
         for i, token in enumerate(tokens[:n]):
             if token < 32:
                 row[i] |= 1 << token
+            elif fmt[i] == 16 and token in SUBTYPE_BITS:
+                row[i] |= 1 << SUBTYPE_BITS[token]
         csi = bom.block(value)
         if csi[:4] != b"ISTC" or not csi[40:168].startswith(b"ZZZZPackedAsset"):
             has_other.add(tokens[ident_at])
@@ -179,7 +184,8 @@ def _check_image_blocks(bom, problems):
         height = struct.unpack_from("<I", csi, 16)[0]
         name = csi[40:168].split(b"\0")[0].decode(errors="replace")
         stride, body = _tvl_stride(csi)
-        # MLEC bodies: the word at +4 is the form (0 one record, 1 KCBC chunks), the word at +8 the compression (4 LZFSE,
+        # MLEC bodies: the word at +4 holds flags (bit 0 KCBC chunks follow, else one record; bit 1 opaque: Xcode 26.6
+        # writes 3 for an opaque chunked dmp2 image), the word at +8 the compression (4 LZFSE,
         # 11 Apple's dmp2). Retained cars (9156 renditions, Xcode actool and AssetKit) have chunked LZFSE (9104) and single
         # dmp2 records (52), whose marker is at +32. Xcode also writes chunked dmp2 (Intercom.framework's tall images): each
         # KCBC payload is a 16-byte header (1, 2, the record's size, 0) and a dmp2 record. dmp2 is not decoded here, so
@@ -192,12 +198,23 @@ def _check_image_blocks(bom, problems):
         count = struct.unpack_from("<I", csi, body + 12)[0]
         pos, rows_total = body + 16, 0
         problem = None
-        if layout == 11 and form != 1:
-            problem = f"MLEC dmp2 body in form {form}, neither a single record (marker at +32) nor KCBC chunks (1)"
+        if layout == 11 and not form & 1:
+            problem = f"MLEC dmp2 body with flags {form}, neither a single record (marker at +32) nor KCBC chunks (bit 0)"
         elif layout not in (4, 11):
             problem = f"MLEC compression word {layout} is neither LZFSE (4) nor Apple's dmp2 (11)"
         elif layout == 4 and stride is None:
             problem = "an MLEC body with no TVL 1007 stride"
+        elif not form & 1:
+            # One LZFSE record (Xcode 26.6 leaves an image under 16 KiB unchunked): the word at +12 is its length.
+            payload = csi[pos:pos + count]
+            raw = _lzfse_raw_size(payload) if len(payload) == count else None
+            if len(payload) != count:
+                problem = "the record runs past the rendition's end"
+            elif raw is None:
+                problem = "the LZFSE block kind or length cannot be read"
+            elif raw != height * stride:
+                problem = f"{height} rows decode to {raw} bytes, the TVL stride {stride} wants {height * stride}"
+            rows_total, count = height, 0
         for chunk in range(count if problem is None else 0):
             if csi[pos:pos + 4] != b"KCBC":
                 problem = f"chunk {chunk} has no KCBC magic"

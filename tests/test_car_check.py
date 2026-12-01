@@ -157,11 +157,13 @@ class CarCheckTest(unittest.TestCase):
             pos += 20 + size
         dmp2 = bytes(out)
         self.assertEqual(car_check.check_car(dmp2), [])
+        # Flags 3 (chunked and opaque): Xcode 26.6's opaque photos in Capture QR.
+        self.assertEqual(car_check.check_car(with_bytes(dmp2, at - 12, struct.pack("<I", 3))), [])
         first, size = sizes[0]
         for mutant, expected in ((with_bytes(dmp2, first + 36, b"XXXX"), "not a dmp2 record"),
                                  (with_bytes(dmp2, first + 28, struct.pack("<I", size)), "not a dmp2 record"),
                                  (with_bytes(dmp2, first + 12, struct.pack("<I", struct.unpack_from("<I", dmp2, first + 12)[0] + 1)), "chunks cover"),
-                                 (with_bytes(dmp2, at - 12, struct.pack("<I", 2)), "dmp2 body in form 2")):
+                                 (with_bytes(dmp2, at - 12, struct.pack("<I", 2)), "dmp2 body with flags 2")):
             with self.subTest(expected):
                 problems = car_check.check_car(mutant)
                 self.assertTrue(any(expected in p for p in problems), problems)
