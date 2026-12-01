@@ -1299,6 +1299,18 @@ def upload(ipa):
     if not apps:
         die(f"no App Store Connect app for {identifier}. Create it once in the web UI "
             "(Apps > + > New App); the API cannot create apps.")
+    # App Store Connect refuses a build number a version already has. A rerun after a partial
+    # deploy (one scheme uploaded, the next failed) then counts the uploaded one as done.
+    version, build = info["CFBundleShortVersionString"], info["CFBundleVersion"]
+    existing = call("GET", f"/v1/builds?filter[app]={apps[0]['id']}&filter[version]={urllib.request.quote(build)}"
+                           f"&filter[preReleaseVersion.version]={urllib.request.quote(version)}"
+                           "&filter[preReleaseVersion.platform]=IOS&limit=1")["data"]
+    # A filter the API ignored would list some other build: skip only on this build number.
+    existing = [b for b in existing if b["attributes"].get("version") == build]
+    if existing:
+        state = existing[0]["attributes"].get("processingState")
+        print(f"{identifier} {version} ({build}) is already on App Store Connect ({state}); nothing was sent")
+        return
     upload_id = call("POST", "/v1/buildUploads", {"data": {
         "type": "buildUploads",
         "attributes": {
