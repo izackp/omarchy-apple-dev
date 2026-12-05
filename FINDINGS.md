@@ -2118,3 +2118,32 @@ Tenth pass on 71/70: the version order, the last predicate gaps, deliberate diff
       - X: '-0.0' cast to a number (a negative zero), 'e5' (zero with an exponent), more than 38 significant digits;
         Y: lossy or not representable in the archive here.
 
+**72. `tools/mapc` compiles Core Data mapping models (`.xcmappingmodel` to `.cdm`) byte for byte
+as Xcode 26.6's mapc does.** An `.xcmappingmodel` is `xcmapping.xml`, a Core Data XML store of the
+model editor's own entities (XDDEVMAPPINGMODEL, XDDEVENTITYMAPPING, XDDEVATTRIBUTEMAPPING,
+XDDEVRELATIONSHIPMAPPING). It holds both models whole, as the old model editor's XDPMModel keyed
+archives (entities, attributes and relationships keep their settings as defaults of `XD_P*`
+stereotype properties), but of the mapping itself only names, flags, the editor's source key path
+and mapping name, a migration policy class and the value expressions the user typed (archived
+NSExpressions). mapc derives everything else, and `tools/mapc` does the same:
+  * entity mappings in `mappingnumber` order, named `<Source>To<Destination>` (an Add mapping:
+    the destination's name alone), each with both entities' version hashes (momc's
+    `entity_version_hash` of the XDPM models gives Apple's for all 60 in Capture's five mapping
+    models) and the source FETCH expression;
+  * the type: Custom with a policy class; Copy when every source property is in the destination
+    with the same property hash (the destination may add properties: Capture's User mapping from
+    model 1 to 2 is a Copy although the entity hash changed), else Transform; Add without a source;
+  * property mappings sorted by name: `$source.<name>` when the source entity has the attribute,
+    nil when not, and for relationships `FUNCTION($manager,
+    "destinationInstancesForEntityMappingNamed:sourceInstances:", <mapping>, <key path>)`, made even
+    when the editor's autogenerate flag is off (mapc then also warns that the mapping has a nil value
+    expression).
+The byte layout needed NSKeyedArchiver's object identity: tagged strings are one object, other
+strings one per use, except `valueForKeyPath:`, `TRUEPREDICATE` and "organization" (shared; the
+last presumably interned by Foundation, only read off the output); a FUNCTION's selector name is a
+new string each time; equal hashes are separate NSData; all empty arrays are one; NSExpressionType
+is an NSInteger (another number object than the int NSMappingType); five classes archive their name
+twice. `--module` changes nothing, not even for a policy class starting with ".". Checked on a Mac
+(`tests/test_mapc.py`): Capture's mapping models (CapturePro's are the same files) and probes edited
+from them, with the diagnostics. Not checked: inherited entities in the embedded models, a Remove
+mapping that compiles.

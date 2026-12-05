@@ -1,0 +1,1 @@
+p_noauto.xcmappingmodel: warning: Relationship Mapping "StudentToStudent".galleryAsLocal -- relationship mapping has nil value expression, during migration this will mean setting destination object to nil [2]

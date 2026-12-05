@@ -1,0 +1,6 @@
+p_remove.xcmappingmodel: error: Attribute Mapping "Crop".bottomRightX -- destination entity doesn't have property named bottomRightX [2]
+p_remove.xcmappingmodel: error: Attribute Mapping "Crop".bottomRightY -- destination entity doesn't have property named bottomRightY [2]
+p_remove.xcmappingmodel: error: Attribute Mapping "Crop".hasSet -- destination entity doesn't have property named hasSet [2]
+p_remove.xcmappingmodel: error: Attribute Mapping "Crop".identifier -- destination entity doesn't have property named identifier [2]
+p_remove.xcmappingmodel: error: Attribute Mapping "Crop".topLeftX -- destination entity doesn't have property named topLeftX [2]
+p_remove.xcmappingmodel: error: Attribute Mapping "Crop".topLeftY -- destination entity doesn't have property named topLeftY [2]

@@ -195,9 +195,9 @@ Domains, push, Sign in with Apple), `ROOT_RESOURCES` and Xcode
 
 ## Real projects
 
-The installer puts Linux stand-ins for Apple's `actool`, `xcstringstool` and
-`momc` into the SDK, so packages declaring `.xcassets`, `.xcstrings` or Core
-Data resources build. The Linux `ibtool` compiles NetNewsWire's storyboards
+The installer puts Linux stand-ins for Apple's `actool`, `xcstringstool`,
+`momc` and `mapc` into the SDK, so packages declaring `.xcassets`, `.xcstrings` or Core
+Data resources (models and mapping models) build. The Linux `ibtool` compiles NetNewsWire's storyboards
 and Flutter's two template storyboards byte-identical to Xcode 27.0.
 [compat/icecubes/](compat/icecubes/), [compat/nnw/](compat/nnw/) and
 [compat/mastodon/](compat/mastodon/) build IceCubesApp, NetNewsWire and

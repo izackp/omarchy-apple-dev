@@ -182,6 +182,7 @@ install_darwin_tools() {
   install -m755 "$REPO_DIR/tools/xcstringstool" "$REPO_DIR/tools/ibtool" "$bin/"
   install -m644 "$REPO_DIR/tools/nibarchive.py" "$REPO_DIR/tools/keyorder.py" "$bin/"
   install -m755 "$REPO_DIR/tools/momc" "$bin/momc"
+  install -m755 "$REPO_DIR/tools/mapc" "$bin/mapc"      # loads momc from its own directory
   install -m644 "$REPO_DIR/tools/xcstrings_symbols.py" "$bin/xcstrings_symbols.py"
   # macOS builds (swiftbuild --triple arm64-apple-macosx) look in the MacOSX
   # platform's Developer/usr/bin instead.
@@ -195,6 +196,7 @@ install_darwin_tools() {
   install -m644 "$REPO_DIR/tools/ibmac.py" "$macbin/"
   install -m644 "$REPO_DIR/tools/nibarchive.py" "$REPO_DIR/tools/keyorder.py" "$macbin/"
   install -m755 "$REPO_DIR/tools/momc" "$macbin/momc"
+  install -m755 "$REPO_DIR/tools/mapc" "$macbin/mapc"
   install -m644 "$REPO_DIR/tools/xcstrings_symbols.py" "$macbin/xcstrings_symbols.py"
   python3 - "$DARWIN_SDK_BUNDLE" <<'PY'
 import json, os, plistlib, sys
@@ -285,7 +287,7 @@ for rel, fixes in (
         continue
     open(p, "w").write(new)
 PY
-  echo "Installed actool, xcstringstool, momc and ibtool (version probe; compiles a small xib subset) into $bin"
+  echo "Installed actool, xcstringstool, momc, mapc and ibtool (version probe; compiles a small xib subset) into $bin"
 }
 
 # Build the portable darwin.xtoolsdk from an Xcode.xip or Xcode.app ($1),

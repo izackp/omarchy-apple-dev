@@ -1,0 +1,722 @@
+#!/usr/bin/python3
+"""Linux stand-in for Apple's mapc (Core Data mapping model compiler), for SwiftBuild under xtool.
+
+SwiftBuild contract (Specs/CoreData.xcspec, com.apple.compilers.model.coredatamapping):
+    mapc [--mapc-no-warnings] [--sdkroot P] [--<platform>-deployment-target V] [--module M]
+         [--print-result] InputFile ProductResourcesDir/<base>.cdm
+
+An .xcmappingmodel is a directory holding xcmapping.xml: a Core Data XML store (the model
+editor's own XDDev* entities) that carries the mapping as the editor saved it, plus the source
+and destination models whole (Xcode's XDPMModel archives). mapc turns it into a .cdm, an
+NSKeyedArchiver archive of an NSMappingModel. Most of the .cdm is derived, not copied:
+
+  * one NSEntityMapping per XDDEVENTITYMAPPING, in mappingnumber order, named
+    <source>To<destination>, with the version hashes of both entities (Core Data's entity
+    version hash of the embedded models: momc's entity_version_hash), the source fetch
+    FETCH(FUNCTION($manager, "fetchRequestForSourceEntityNamed:predicateString:", <source>,
+    "TRUEPREDICATE"), $manager.sourceContext, NO), and the mapping type: Custom when a migration
+    policy class is set, Add / Remove when there is no source / destination entity, else Copy
+    when both entities hash the same and Transform when they do not;
+  * one NSPropertyMapping per attribute and relationship mapping, sorted by name. A value
+    expression the editor stored (valueexpressiondata, itself an archived NSExpression) is kept as
+    it is; otherwise an attribute is $source.<name> when the source entity has the attribute and
+    nil when not, and an auto-generated relationship is
+    FUNCTION($manager, "destinationInstancesForEntityMappingNamed:sourceInstances:",
+    <mapping of its destination entity>, <source key path, by default $source.<name>>).
+
+Diagnostics are Apple's: a relationship mapping saved without an expression is warned about
+("relationship mapping has nil value expression", silenced by --mapc-no-warnings) and still gets
+the generated one, as Apple's does; a property mapping whose destination entity has no such property
+is an error, and then no .cdm is written. --module, --sdkroot and the deployment target change
+nothing (a policy class name starting with "." is kept as written, as Apple's keeps it).
+
+The output is byte for byte what Apple's mapc writes (Xcode 26.6) for the PhotoDay Capture app's
+mapping models and for probes edited from them (an Add mapping, a relationship without an
+expression, mapping order, a policy class without a module): tests/test_mapc.py. Reused from
+tools/momc: the CoreFoundation binary plist writer, Foundation's dictionary key order and the
+entity version hash.
+
+Not checked against Apple's: a Remove mapping that compiles (the model editor gives one no
+property mappings), inherited entities in the embedded models (read from the XDPM generalization,
+unverified), and other expression classes in a stored value expression (refused with an error).
+"""
+import base64
+import importlib.machinery
+import importlib.util
+import os
+import plistlib
+import sys
+import types
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.realpath(__file__))
+
+
+def _load_momc():
+    path = os.path.join(HERE, "momc")
+    loader = importlib.machinery.SourceFileLoader("momc_tool", path)
+    spec = importlib.util.spec_from_loader("momc_tool", loader)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["momc_tool"] = mod
+    loader.exec_module(mod)
+    return mod
+
+
+momc = _load_momc()
+PStr, PInt, PBool, PData, PUid, PArr, PDict = (momc.PStr, momc.PInt, momc.PBool, momc.PData,
+                                                momc.PUid, momc.PArr, momc.PDict)
+
+
+class MapcError(Exception):
+    pass
+
+
+# ------------------------------------------------------------------ keyed archives read back
+
+class Unarchived:
+    """A keyed archive as it was written: objects by UID."""
+
+    def __init__(self, data):
+        p = plistlib.loads(data)
+        self.objects = p["$objects"]
+        self.root = p["$top"]["root"]
+
+    def obj(self, u):
+        if isinstance(u, plistlib.UID):
+            return None if u.data == 0 else self.objects[u.data]
+        return u
+
+    def cls(self, o):
+        return self.objects[o["$class"].data]["$classname"]
+
+    def val(self, u):
+        o = self.obj(u)
+        if isinstance(o, dict) and "$class" in o:
+            c = self.cls(o)
+            if c in ("NSMutableArray", "NSArray", "NSMutableSet", "NSSet"):
+                return [self.val(x) for x in o["NS.objects"]]
+            if c in ("NSMutableDictionary", "NSDictionary"):
+                return {self.val(k): self.val(x) for k, x in zip(o["NS.keys"], o["NS.objects"])}
+            if c in ("NSMutableString", "NSString"):
+                return o["NS.string"]
+            if c in ("NSData", "NSMutableData"):
+                return o["NS.data"]
+        return o
+
+    def dict_refs(self, u):
+        o = self.obj(u)
+        return {self.val(k): x for k, x in zip(o["NS.keys"], o["NS.objects"])}
+
+
+# ----------------------------------------------------------- the model editor's XDPMModel
+
+def _stereotype_values(ua, o):
+    """An XDPM element keeps its Core Data settings as the defaults of its stereotypes' properties."""
+    out = {}
+    for su in ua.dict_refs(o["XDBucketForStereotypesstorage"]).values():
+        for name, pu in ua.dict_refs(ua.obj(su)["XDBucketForOwnedAttributesstorage"]).items():
+            out[name] = ua.val(ua.obj(pu)["_default"])
+    return out
+
+
+def read_xdpm_model(data):
+    """The entities of an embedded XDPMModel, shaped like momc's (what entity_version_hash reads)."""
+    ua = Unarchived(data)
+    root = ua.obj(ua.root)
+    if ua.cls(root) != "XDPMModel":
+        raise MapcError(f"embedded model is a {ua.cls(root)}, not an XDPMModel")
+    pkg = ua.obj(root["_xd_rootPackage"])
+    entities, by_uid = [], {}
+    for eu in ua.dict_refs(pkg["XDBucketForClassesstorage"]).values():
+        eo = ua.obj(eu)
+        st = _stereotype_values(ua, eo)
+        e = types.SimpleNamespace(
+            name=ua.val(eo["_name"]), abstract=bool(st.get("XD_PSK_isAbstract")),
+            hash_modifier=st.get("XD_PSK_versionHashModifier") or None,
+            unique_tuples=[t for t in (st.get("XDPMUniquenessConstraints") or []) if t],
+            parent=None, attrs=[], rels=[], by_name={}, _o=eo)
+        entities.append(e)
+        by_uid[eu.data] = e
+    for e in entities:
+        gens = ua.obj(e._o["XDBucketForGeneralizationsstorage"])["NS.objects"]
+        if gens:
+            g = ua.obj(gens[0])
+            target = g.get("_general") or g.get("_target") or g.get("_parent")
+            if not isinstance(target, plistlib.UID) or target.data not in by_uid:
+                raise MapcError(f"entity {e.name}: parent entity not understood ({sorted(g)})")
+            e.parent = by_uid[target.data].name
+        for pu in ua.dict_refs(e._o["XDBucketForOwnedAttributesstorage"]).values():
+            po = ua.obj(pu)
+            st = _stereotype_values(ua, po)
+            common = dict(name=ua.val(po["_name"]), optional=bool(st.get("XD_PPSK_isOptional")),
+                          transient=bool(st.get("XD_PPSK_isTransient")),
+                          hash_modifier=st.get("XD_PPSK_versionHashModifier") or None, derived=False)
+            kind = ua.cls(po)
+            if kind == "XDPMAttribute":
+                p = types.SimpleNamespace(
+                    type=st.get("XD_PAttK_attributeType") or 0,
+                    external=bool(st.get("XD_PAttK_allowsExternalBinaryDataStorage")),
+                    preserve=bool(st.get("XD_PAttK_preserveAfterDeletion")),
+                    elements=None, derivation=None, **common)
+                e.attrs.append(p)
+            elif kind == "XDPMRelationship":
+                dest, inv = st.get("XD_PRK_destination"), st.get("XD_PRK_inverseRelationship")
+                p = types.SimpleNamespace(
+                    dest=ua.val(dest["_name"]) if dest else None,
+                    inverse_name=ua.val(inv["_name"]) if inv else None,
+                    ordered=bool(st.get("XD_PRK_ordered")),
+                    min_count=st.get("XD_PRK_minCount") or 0, max_count=st.get("XD_PRK_maxCount") or 0,
+                    **common)
+                e.rels.append(p)
+            else:
+                raise MapcError(f"entity {e.name}: property {common['name']} is a {kind}, "
+                                "which this mapc does not read")
+            e.by_name[p.name] = p
+    model = types.SimpleNamespace(entities=entities, by_name={e.name: e for e in entities})
+    for e in entities:
+        e.version_hash = momc.entity_version_hash(model, e)
+    return model
+
+
+# ------------------------------------------------------------------ xcmapping.xml
+
+def read_mapping_xml(path):
+    try:
+        root = ET.parse(path).getroot()
+    except (OSError, ET.ParseError) as exc:
+        raise MapcError(f"cannot read {path}: {exc}")
+    objs = {}
+    for o in root.findall("object"):
+        fields, links = {}, {}
+        for c in o:
+            if c.tag == "attribute":
+                fields[c.get("name")] = (c.get("type"), c.text or "")
+            elif c.tag == "relationship":
+                links[c.get("name")] = (c.get("idrefs") or "").split()
+        objs[o.get("id")] = types.SimpleNamespace(type=o.get("type"), id=o.get("id"), fields=fields, links=links)
+
+    def value(o, name):
+        if name not in o.fields:
+            return None
+        t, text = o.fields[name]
+        if t == "binary":
+            return base64.b64decode(text)
+        if t in ("int16", "int32", "int64"):
+            return int(text.strip())
+        if t == "bool":
+            return text.strip() == "1"
+        return text
+    for o in objs.values():
+        o.get = lambda name, o=o: value(o, name)
+        o.refs = lambda name, o=o: [objs[i] for i in o.links.get(name, [])]
+    models = [o for o in objs.values() if o.type == "XDDEVMAPPINGMODEL"]
+    if len(models) != 1:
+        raise MapcError(f"{path}: expected one mapping model, found {len(models)}")
+    return models[0]
+
+
+# ------------------------------------------------------------------ archive graph
+
+class Str:
+    """One NSString object. Strings Foundation keeps as tagged pointers are one object per text."""
+    __slots__ = ("text",)
+
+    def __init__(self, text):
+        self.text = text
+
+
+class Data:
+    __slots__ = ("data",)
+
+    def __init__(self, data):
+        self.data = data
+
+
+class Obj:
+    """An archived object: `fields` in the order encodeWithCoder: encodes them, `order` the key
+    order of its archived dictionary."""
+    __slots__ = ("cls", "fields", "order")
+
+    def __init__(self, cls, fields, order):
+        self.cls = cls
+        self.fields = fields
+        self.order = order
+
+
+class Arr:
+    __slots__ = ("items", "cls")
+
+    def __init__(self, items, cls):
+        self.items = items
+        self.cls = cls
+
+
+class Dct:
+    __slots__ = ("pairs", "cls")
+
+    def __init__(self, pairs, cls):
+        self.pairs = pairs
+        self.cls = cls
+
+
+CLASS_CHAINS = {
+    "NSMappingModel": ["NSObject"],
+    "NSEntityMapping": ["NSObject"],
+    "NSPropertyMapping": ["NSObject"],
+    "NSFetchRequestExpression": ["NSExpression", "NSObject"],
+    "NSFunctionExpression": ["NSExpression", "NSObject"],
+    "NSKeyPathExpression": ["NSFunctionExpression", "NSExpression", "NSObject"],
+    "NSKeyPathSpecifierExpression": ["NSExpression", "NSObject"],
+    "NSVariableExpression": ["NSExpression", "NSObject"],
+    "NSConstantValueExpression": ["NSExpression", "NSObject"],
+    "NSArray": ["NSObject"],
+    "NSMutableArray": ["NSArray", "NSObject"],
+    "NSDictionary": ["NSObject"],
+    "NSMutableDictionary": ["NSDictionary", "NSObject"],
+}
+
+# Classes whose name is archived as two string objects ($classname and the head of $classes), where
+# the others share one; and keys whose integers are NSIntegers, which are other number objects than
+# an equal int. Both read off Apple's .cdm files (momc has the same, see its _OWN_FRESH and _LONG_KEYS).
+OWN_FRESH = {"NSMappingModel", "NSEntityMapping", "NSPropertyMapping", "NSFetchRequestExpression",
+             "NSVariableExpression"}
+LONG_KEYS = {"NSExpressionType"}
+
+# Dictionary key orders, read off Apple's .cdm files.
+KEY_ORDER = {
+    "NSMappingModel": ["NSEntityMappingsByName", "$class", "NSEntityMappings"],
+    "NSEntityMapping": ["NSDestinationEntityName", "NSSourceEntityName", "NSMappingName",
+                        "NSDestinationEntityVersionHash", "NSUserInfo", "NSSourceEntityVersionHash",
+                        "NSSourceExpression", "NSRelationshipMappings", "$class", "NSMappingType",
+                        "NSEntityMigrationPolicyClassName", "NSAttributeMappings"],
+    "NSPropertyMapping": ["$class", "NSValueExpression", "NSUserInfo", "NSPropertyTransforms",
+                          "NSDestinationPropertyName"],
+    "NSFetchRequestExpression": ["NSMOCExpression", "NSCountOnlyFlag", "NSExpressionType", "$class",
+                                 "NSFRExpression"],
+    "NSFunctionExpression": ["NSOperand", "NSSelectorName", "NSExpressionType", "NSArguments", "$class"],
+    "NSKeyPathExpression": ["NSOperand", "NSSelectorName", "NSExpressionType", "NSArguments", "$class"],
+    "NSKeyPathSpecifierExpression": ["$class", "NSExpressionType", "NSKeyPath"],
+    "NSVariableExpression": ["NSVariable", "NSExpressionType", "$class"],
+    "NSConstantValueExpression": ["NSConstantValue", "NSExpressionType", "$class"],
+}
+
+
+# Non-tagged strings that are nevertheless one object wherever mapc makes them: "organization" is
+# shared between an attribute mapping's name and its $source key path in Apple's output, where every
+# other long name (lastUploadError, sessionStart, ...) is two objects. Presumably Foundation interns
+# it (a well-known key); read off Apple's .cdm files, not derived.
+INTERNED = {"organization"}
+
+
+class Builder:
+    """Makes the graph's strings with the object identity Foundation gives them."""
+
+    def __init__(self):
+        self.tagged = {}
+        self.shared = {}
+
+    def s(self, text):
+        """A string made anew: one object, unless Foundation tags or interns it."""
+        if momc.is_tagged_string(text) or text in INTERNED:
+            return self.tagged.setdefault(text, Str(text))
+        return Str(text)
+
+    def const(self, text):
+        """A string that is the same object wherever it is used (a string constant in Core Data)."""
+        if momc.is_tagged_string(text):
+            return self.s(text)
+        return self.shared.setdefault(text, Str(text))
+
+    def obj(self, cls, **fields):
+        return Obj(cls, list(fields.items()), KEY_ORDER[cls])
+
+    # expressions
+    def variable(self, name):
+        return self.obj("NSVariableExpression", NSVariable=self.s(name), NSExpressionType=2)
+
+    def constant(self, value):
+        return self.obj("NSConstantValueExpression", NSConstantValue=value, NSExpressionType=0)
+
+    def keypath(self, operand, path):
+        spec = Obj("NSKeyPathSpecifierExpression", [("NSKeyPath", path), ("NSExpressionType", 10)],
+                   KEY_ORDER["NSKeyPathSpecifierExpression"])
+        return Obj("NSKeyPathExpression", [("NSSelectorName", self.const("valueForKeyPath:")),
+                                           ("NSOperand", operand), ("NSArguments", Arr([spec], "NSMutableArray")),
+                                           ("NSExpressionType", 4)], KEY_ORDER["NSKeyPathExpression"])
+
+    def function(self, operand, selector, args, mutable=True):
+        return Obj("NSFunctionExpression", [("NSSelectorName", self.s(selector)), ("NSOperand", operand),
+                                            ("NSArguments", Arr(args, "NSMutableArray" if mutable else "NSArray")),
+                                            ("NSExpressionType", 4)], KEY_ORDER["NSFunctionExpression"])
+
+    def keypath_text(self, text):
+        """`$var.a.b` or `a.b` as the expression NSExpression parses it into."""
+        text = text.strip()
+        if text.startswith("$"):
+            var, _, rest = text[1:].partition(".")
+            if not rest:
+                return self.variable(var)
+            return self.keypath(self.variable(var), self.s(rest))
+        raise MapcError(f"source key path {text!r} is not a $variable key path")
+
+
+class Archiver:
+    """NSKeyedArchiver: an object is numbered when it is first encoded, its class after its fields."""
+
+    def __init__(self):
+        self.objects = [PStr("$null")]
+        self.ids = {}
+        self.keys = {}
+        self.cnames = {}
+        self.classes = {}
+        self.uids = {}
+        self.ints = {}
+        self.tagged = {}
+        self.true, self.false = PBool(True), PBool(False)
+
+    def key(self, text):
+        if momc.is_tagged_string(text):
+            return self.tagged_str(text)
+        return self.keys.setdefault(text, PStr(text))
+
+    def tagged_str(self, text):
+        return self.tagged.setdefault(text, PStr(text))
+
+    def cname(self, text):
+        if momc.is_tagged_string(text):
+            return self.tagged_str(text)
+        return self.cnames.setdefault(text, PStr(text))
+
+    def uid(self, n):
+        return self.uids.setdefault(n, PUid(n))
+
+    def scalar(self, v, tag="i"):
+        if isinstance(v, bool):
+            return self.true if v else self.false
+        return self.ints.setdefault((tag, v), PInt(v))
+
+    def class_uid(self, name):
+        if name not in self.classes:
+            names = [name, *CLASS_CHAINS[name]]
+            order = momc.ns_mutable_order(["$classname", "$classes"])
+            first = PStr(name) if name in OWN_FRESH else self.cname(name)
+            vals = {"$classname": first, "$classes": PArr([self.cname(n) for n in names])}
+            node = PDict([(self.key(k), vals[k]) for k in order])
+            self.objects.append(node)
+            self.classes[name] = len(self.objects) - 1
+        return self.uid(self.classes[name])
+
+    def enc(self, v):
+        if v is None:
+            return self.uid(0)
+        if isinstance(v, (bool, int)):
+            return self.scalar(v)
+        if id(v) in self.ids:
+            return self.uid(self.ids[id(v)])
+        idx = len(self.objects)
+        self.objects.append(None)
+        self.ids[id(v)] = idx
+        if isinstance(v, Str):
+            self.objects[idx] = self.tagged_str(v.text) if momc.is_tagged_string(v.text) else PStr(v.text)
+        elif isinstance(v, Data):
+            self.objects[idx] = PData(v.data)
+        elif isinstance(v, Arr):
+            items = PArr([self.enc(x) for x in v.items])
+            self.objects[idx] = PDict([(self.key("NS.objects"), items), (self.key("$class"), self.class_uid(v.cls))])
+        elif isinstance(v, Dct):
+            keys = PArr([self.enc(k) for k, _ in v.pairs])
+            vals = PArr([self.enc(x) for _, x in v.pairs])
+            self.objects[idx] = PDict([(self.key("NS.keys"), keys), (self.key("NS.objects"), vals),
+                                       (self.key("$class"), self.class_uid(v.cls))])
+        elif isinstance(v, Obj):
+            slots = {k: self.scalar(x, "l") if k in LONG_KEYS and isinstance(x, int) else self.enc(x)
+                     for k, x in v.fields}
+            slots["$class"] = self.class_uid(v.cls)
+            self.objects[idx] = PDict([(self.key(k), slots[k]) for k in v.order if k in slots])
+        else:
+            raise TypeError(v)
+        return self.uid(idx)
+
+    def archive(self, root):
+        uid = self.enc(root)
+        doc = PDict([(self.key("$version"), self.scalar(100000)),
+                     (self.key("$archiver"), self.key("NSKeyedArchiver")),
+                     (self.key("$top"), PDict([(self.key("root"), uid)])),
+                     (self.key("$objects"), PArr(self.objects))])
+        return momc.cf_binary_plist(doc)
+
+
+# ---------------------------------------------------- stored value expressions
+
+def stored_expression(b, data):
+    """An NSExpression the model editor archived, rebuilt as the graph the unarchived object
+    archives again into: the same classes and keys, encoded in the order the original was."""
+    ua = Unarchived(data)
+    memo = {}
+
+    def first_seen(o):
+        refs = [v.data for v in o.values() if isinstance(v, plistlib.UID) and v.data]
+        refs += [x.data for v in o.values() if isinstance(v, list) for x in v
+                 if isinstance(x, plistlib.UID) and x.data]
+        return refs
+
+    def build(u):
+        if isinstance(u, plistlib.UID) and u.data == 0:
+            return None
+        if not isinstance(u, plistlib.UID):
+            return u
+        if u.data in memo:
+            return memo[u.data]
+        o = ua.objects[u.data]
+        if isinstance(o, str):
+            node = b.s(o)
+            memo[u.data] = node
+            return node
+        if isinstance(o, bytes):
+            node = Data(o)
+            memo[u.data] = node
+            return node
+        if not isinstance(o, dict):
+            return o
+        cls = ua.cls(o)
+        if cls in ("NSArray", "NSMutableArray"):
+            node = Arr([], "NSMutableArray")      # an expression decodes its arguments into a mutable array
+            memo[u.data] = node
+            node.items = [build(x) for x in o["NS.objects"]]
+            return node
+        if cls not in KEY_ORDER:
+            raise MapcError(f"a stored value expression holds a {cls}, which this mapc does not archive")
+        # fields in the order their objects were first archived: that is the encode order
+        keyed = [(k, v) for k, v in o.items() if k != "$class"]
+
+        def rank(kv):
+            v = kv[1]
+            if isinstance(v, plistlib.UID) and v.data:
+                return v.data
+            return 0
+        keyed.sort(key=rank)
+        node = Obj(cls, [], list(o.keys()))
+        memo[u.data] = node
+        for k, v in keyed:
+            if k == "NSSelectorName":
+                node.fields.append((k, b.const(ua.val(v))))
+            else:
+                node.fields.append((k, build(v)))
+        return node
+    return build(ua.root)
+
+
+# ------------------------------------------------------------------ compile
+
+ADD, REMOVE, CUSTOM, COPY, TRANSFORM = 2, 3, 1, 4, 5
+
+
+def _property_digest(p, owner):
+    return momc._attr_digest(p) if hasattr(p, "type") else momc._rel_digest(p, owner.name)
+
+
+def _keeps_every_property(sent, dent):
+    """A Copy mapping: every property of the source entity is in the destination entity, the same
+    (by its version hash). The destination may add properties; that is still a copy, as Apple's has
+    it (Capture's User gained two attributes between versions 1 and 2 and its mapping is a copy)."""
+    for p in sent.attrs + sent.rels:
+        q = dent.by_name.get(p.name)
+        if q is None or hasattr(p, "type") != hasattr(q, "type") \
+                or _property_digest(p, sent) != _property_digest(q, dent):
+            return False
+    return True
+
+
+def _sorted_by_name(items):
+    return sorted(items, key=lambda x: momc._u16key(x[0]))
+
+
+def compile_mapping(xml_path):
+    """The .cdm bytes, and the diagnostics: [(kind, text)] with kind "warning" or "error"."""
+    mm = read_mapping_xml(xml_path)
+    src_data, dst_data = mm.get("sourcemodeldata"), mm.get("destinationmodeldata")
+    if src_data is None or dst_data is None:
+        raise MapcError("the mapping model has no source or destination model")
+    src, dst = read_xdpm_model(src_data), read_xdpm_model(dst_data)
+    b = Builder()
+    diags = []
+
+    xml_ems = sorted(mm.refs("entitymappings"), key=lambda o: o.get("mappingnumber") or 0)
+    plans = []
+    for em in xml_ems:
+        sname = (em.get("sourcename") or "") or None
+        dname = (em.get("destinationname") or "") or None
+        # an Add mapping is named after its destination, a Remove one after its source
+        name = f"{sname}To{dname}" if sname and dname else (dname or sname or "")
+        plans.append(types.SimpleNamespace(xml=em, sname=sname, dname=dname, name=name))
+    by_dest = {}
+    for p in plans:
+        if p.dname:
+            by_dest.setdefault(p.dname, p)
+
+    for p in plans:
+        em = p.xml
+        sent = src.by_name.get(p.sname) if p.sname else None
+        dent = dst.by_name.get(p.dname) if p.dname else None
+        if p.sname and sent is None:
+            raise MapcError(f"entity mapping {p.name}: no entity {p.sname} in the source model")
+        if p.dname and dent is None:
+            raise MapcError(f"entity mapping {p.name}: no entity {p.dname} in the destination model")
+        # kept as written: Apple's mapc puts no --module in front of a class name starting with "."
+        policy = (em.get("migrationpolicyclassname") or "").strip() or None
+        if policy:
+            mtype = CUSTOM
+        elif sent is None:
+            mtype = ADD
+        elif dent is None:
+            mtype = REMOVE
+        elif sent.name == dent.name and _keeps_every_property(sent, dent):
+            mtype = COPY
+        else:
+            mtype = TRANSFORM
+
+        p.sname_obj = b.s(p.sname) if p.sname else None
+        p.dname_obj = b.s(p.dname) if p.dname else None
+        p.name_obj = b.s(p.name) if p.sname and p.dname else (p.dname_obj or p.sname_obj)
+        source_expr = None
+        if sent is not None:
+            fr = b.function(b.variable("manager"), "fetchRequestForSourceEntityNamed:predicateString:",
+                            [b.constant(p.sname_obj), b.constant(b.const("TRUEPREDICATE"))], mutable=False)
+            moc = b.keypath(b.variable("manager"), b.s("sourceContext"))
+            source_expr = Obj("NSFetchRequestExpression",
+                              [("NSFRExpression", fr), ("NSMOCExpression", moc), ("NSCountOnlyFlag", False),
+                               ("NSExpressionType", 50)], KEY_ORDER["NSFetchRequestExpression"])
+
+        def missing(what, pname, want_attr):
+            q = dent.by_name.get(pname) if dent is not None else None
+            if q is None or hasattr(q, "type") != want_attr:
+                diags.append(("error", f'{what} Mapping "{p.name}".{pname} -- destination entity doesn\'t '
+                                       f"have property named {pname} [2]"))
+
+        attrs = []
+        for am in sorted(em.refs("attributemappings"), key=lambda o: momc._u16key(o.get("name") or "")):
+            pname = am.get("name") or ""
+            missing("Attribute", pname, True)
+            stored = am.get("valueexpressiondata")
+            if stored is not None:
+                expr = stored_expression(b, stored)
+            elif sent is not None and any(a.name == pname for a in sent.attrs):
+                expr = b.keypath(b.variable("source"), b.s(pname))
+            else:
+                expr = None
+            attrs.append((pname, expr))
+        rels = []
+        for rm in sorted(em.refs("relationshipmappings"), key=lambda o: momc._u16key(o.get("name") or "")):
+            pname = rm.get("name") or ""
+            missing("Relationship", pname, False)
+            stored = rm.get("valueexpressiondata")
+            expr = None
+            if stored is not None:
+                expr = stored_expression(b, stored)
+            else:
+                if not rm.get("autogenerateexpression"):
+                    # Apple's mapc warns that the mapping has no expression, then generates one all the same
+                    diags.append(("warning", f'Relationship Mapping "{p.name}".{pname} -- relationship mapping has '
+                                             "nil value expression, during migration this will mean setting "
+                                             "destination object to nil [2]"))
+                keypath = (rm.get("sourcekeypath") or "").strip()
+                srel = sent.by_name.get(pname) if sent is not None else None
+                target = (rm.get("sourcemappingname") or "").strip()
+                drel = dent.by_name.get(pname) if dent is not None else None
+                if not target and drel is not None and getattr(drel, "dest", None) in by_dest:
+                    target = by_dest[drel.dest].name
+                if target and (keypath or (sent is not None and any(r is srel for r in sent.rels))):
+                    path = b.keypath_text(keypath) if keypath else b.keypath(b.variable("source"), b.s(pname))
+                    expr = (target, path)
+            rels.append((pname, expr))
+        p.parts = (sent, dent, policy, mtype, source_expr, attrs, rels)
+
+    if any(kind == "error" for kind, _ in diags):
+        return None, diags
+    empty = Arr([], "NSArray")
+
+    def prop_mapping(pname, expr):
+        return Obj("NSPropertyMapping", [("NSDestinationPropertyName", b.s(pname)), ("NSValueExpression", expr),
+                                         ("NSUserInfo", None), ("NSPropertyTransforms", None)],
+                   KEY_ORDER["NSPropertyMapping"])
+
+    def finish(items):
+        out = []
+        for pname, expr in _sorted_by_name(items):
+            if isinstance(expr, tuple):
+                target, path = expr
+                expr = b.function(b.variable("manager"), "destinationInstancesForEntityMappingNamed:sourceInstances:",
+                                  [b.constant(b.s(target)), path])
+            out.append(prop_mapping(pname, expr))
+        return Arr(out, "NSArray") if out else empty      # Foundation's one empty NSArray
+
+    for p in plans:
+        sent, dent, policy, mtype, source_expr, attrs, rels = p.parts
+        fields = [("NSMappingName", p.name_obj),
+                  ("NSSourceEntityName", p.sname_obj),
+                  ("NSSourceEntityVersionHash", Data(sent.version_hash) if sent else None),
+                  ("NSDestinationEntityName", p.dname_obj),
+                  ("NSDestinationEntityVersionHash", Data(dent.version_hash) if dent else None),
+                  ("NSSourceExpression", source_expr),
+                  ("NSUserInfo", None),
+                  ("NSEntityMigrationPolicyClassName", b.s(policy) if policy else None),
+                  ("NSMappingType", mtype),
+                  ("NSAttributeMappings", finish(attrs)),
+                  ("NSRelationshipMappings", finish(rels))]
+        p.obj = Obj("NSEntityMapping", fields, KEY_ORDER["NSEntityMapping"])
+    by_text = {p.name: p for p in plans}
+    by_name = Dct([(by_text[n].name_obj, by_text[n].obj) for n in momc.ns_mutable_order([p.name for p in plans])],
+                  "NSMutableDictionary")
+    root = Obj("NSMappingModel", [("NSEntityMappings", Arr([p.obj for p in plans], "NSArray")),
+                                  ("NSEntityMappingsByName", by_name)], KEY_ORDER["NSMappingModel"])
+    return Archiver().archive(root), diags
+
+
+def main(argv):
+    positional, warnings = [], True
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        if a == "--mapc-no-warnings":
+            warnings = False
+        elif a == "--print-result":
+            pass                        # Apple's NSLogs the compiled model; nothing reads it
+        elif a in ("--sdkroot", "--module") or (a.startswith("--") and a.endswith("-deployment-target")):
+            # SwiftBuild passes these; none changes Apple's output (--module included)
+            if i + 1 >= len(argv):
+                print(f"mapc error: {a} needs a value", file=sys.stderr)
+                return 1
+            i += 1
+        elif a.startswith("--"):
+            print(f"mapc error: unknown option {a}", file=sys.stderr)
+            return 1
+        else:
+            positional.append(a)
+        i += 1
+    if len(positional) != 2:
+        print("mapc error - usage: mapc source_path output_path [--mapc-no-warnings] [--print-result] \n"
+              " source - path of source Core Data Mapping Model (.xcmappingmodel) \n"
+              " destination - destination path of output cdm file", file=sys.stderr)
+        return 1
+    src, out = positional
+    try:
+        data, diags = compile_mapping(os.path.join(src, "xcmapping.xml"))
+    except MapcError as exc:
+        print(f"{src}: error: {exc}", file=sys.stderr)
+        return 1
+    for kind, text in diags:
+        if kind == "error" or warnings:
+            print(f"{src}: {kind}: {text}", file=sys.stderr)
+    if data is None:
+        # Apple's writes this to stdout, without a newline (and to stderr too, but only when stderr is
+        # a pipe and not a file)
+        sys.stdout.write(f"mapc error - mapc failed to compile file {out}")
+        sys.stdout.flush()
+        return 1
+    with open(out, "wb") as f:
+        f.write(data)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
