@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23231" systemVersion="23H124" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="Base" isAbstract="YES" syncable="YES">
+        <attribute name="ident" attributeType="String"/>
+        <attribute name="created" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="Item" parentEntity="Base" syncable="YES">
+        <attribute name="title" attributeType="String" elementID="name"/>
+        <attribute name="price" optional="YES" attributeType="Decimal" defaultValueString="0.0"/>
+        <attribute name="n" optional="YES" attributeType="Integer 32" derived="YES" derivationExpression="kids.@sum.k" usesScalarValueType="YES"/>
+        <attribute name="loc" optional="YES" attributeType="Composite" composite="Location"/>
+        <attribute name="scratch" optional="YES" transient="YES" attributeType="String"/>
+        <relationship name="kids" optional="YES" toMany="YES" ordered="YES" deletionRule="Cascade" destinationEntity="Kid" inverseName="owner" inverseEntity="Kid"/>
+        <relationship name="buddy" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Human"/>
+        <fetchedProperty name="same" optional="YES"><fetchRequest name="fetchedPropertyFetchRequest" entity="Item" predicateString="title == $FETCH_SOURCE.title"/></fetchedProperty>
+    </entity>
+    <entity name="Special" parentEntity="Base" syncable="YES">
+        <attribute name="power" attributeType="Integer 16" defaultValueString="0" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="Kid" syncable="YES">
+        <attribute name="k" attributeType="Integer 64" defaultValueString="0" usesScalarValueType="YES"/>
+        <relationship name="owner" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="Item" inverseName="kids" inverseEntity="Item"/>
+    </entity>
+    <entity name="Human" elementID="Person" syncable="YES">
+        <attribute name="first" attributeType="String"/>
+        <attribute name="last" attributeType="String"/>
+        <attribute name="middle" optional="YES" attributeType="String"/>
+        <relationship name="friends" optional="YES" toMany="YES" deletionRule="Nullify" destinationEntity="Human" inverseName="friends" inverseEntity="Human"/>
+    </entity>
+    <entity name="Fresh" syncable="YES">
+        <attribute name="y" attributeType="String"/>
+    </entity>
+    <composite name="Location">
+        <element name="lat" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <element name="lon" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+        <element name="alt" optional="YES" attributeType="Double" defaultValueString="0.0" usesScalarValueType="YES"/>
+    </composite>
+</model>

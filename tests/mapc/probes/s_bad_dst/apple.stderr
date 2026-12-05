@@ -1,0 +1,4 @@
+s_bad_dst.xcmappingmodel: error: Relationship Mapping "SpecialToSpecial".kids -- can't auto generate value expression with nil mapping name [2]
+s_bad_dst.xcmappingmodel: error: Relationship Mapping "ItemToItem".kids -- can't auto generate value expression with nil mapping name [2]
+s_bad_dst.xcmappingmodel: error: Attribute Mapping "KidToNobody".k -- destination entity doesn't have property named k [2]
+s_bad_dst.xcmappingmodel: error: Relationship Mapping "KidToNobody".owner -- destination entity doesn't have property named owner [2]

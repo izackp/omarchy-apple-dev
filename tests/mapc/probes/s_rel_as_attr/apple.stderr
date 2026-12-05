@@ -1,0 +1,3 @@
+s_rel_as_attr.xcmappingmodel: error: Attribute Mapping "KidToKid".k -- property mapping name is a duplicate [4]
+s_rel_as_attr.xcmappingmodel: error: Relationship Mapping "KidToKid".k -- destination entity doesn't have property named k [2]
+s_rel_as_attr.xcmappingmodel: error: Relationship Mapping "KidToKid".k -- property mapping name is a duplicate [4]

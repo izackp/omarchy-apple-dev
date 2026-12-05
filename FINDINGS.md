@@ -2122,28 +2122,46 @@ Tenth pass on 71/70: the version order, the last predicate gaps, deliberate diff
 as Xcode 26.6's mapc does.** An `.xcmappingmodel` is `xcmapping.xml`, a Core Data XML store of the
 model editor's own entities (XDDEVMAPPINGMODEL, XDDEVENTITYMAPPING, XDDEVATTRIBUTEMAPPING,
 XDDEVRELATIONSHIPMAPPING). It holds both models whole, as the old model editor's XDPMModel keyed
-archives (entities, attributes and relationships keep their settings as defaults of `XD_P*`
-stereotype properties), but of the mapping itself only names, flags, the editor's source key path
-and mapping name, a migration policy class and the value expressions the user typed (archived
-NSExpressions). mapc derives everything else, and `tools/mapc` does the same:
-  * entity mappings in `mappingnumber` order, named `<Source>To<Destination>` (an Add mapping:
-    the destination's name alone), each with both entities' version hashes (momc's
-    `entity_version_hash` of the XDPM models gives Apple's for all 60 in Capture's five mapping
-    models) and the source FETCH expression;
-  * the type: Custom with a policy class; Copy when every source property is in the destination
-    with the same property hash (the destination may add properties: Capture's User mapping from
-    model 1 to 2 is a Copy although the entity hash changed), else Transform; Add without a source;
-  * property mappings sorted by name: `$source.<name>` when the source entity has the attribute,
-    nil when not, and for relationships `FUNCTION($manager,
-    "destinationInstancesForEntityMappingNamed:sourceInstances:", <mapping>, <key path>)`, made even
-    when the editor's autogenerate flag is off (mapc then also warns that the mapping has a nil value
-    expression).
-The byte layout needed NSKeyedArchiver's object identity: tagged strings are one object, other
-strings one per use, except `valueForKeyPath:`, `TRUEPREDICATE` and "organization" (shared; the
-last presumably interned by Foundation, only read off the output); a FUNCTION's selector name is a
-new string each time; equal hashes are separate NSData; all empty arrays are one; NSExpressionType
-is an NSInteger (another number object than the int NSMappingType); five classes archive their name
-twice. `--module` changes nothing, not even for a policy class starting with ".". Checked on a Mac
-(`tests/test_mapc.py`): Capture's mapping models (CapturePro's are the same files) and probes edited
-from them, with the diagnostics. Not checked: inherited entities in the embedded models, a Remove
-mapping that compiles.
+archives. Entities, attributes and relationships keep their settings there as defaults of `XD_P*`
+stereotype properties. Of the mapping itself the store holds only what the user set: names,
+flags, a source key path and mapping name, a filter, a policy class, user info and typed
+expressions.
+Apple's mapc is a thin wrapper over IDEModelFoundation's `XDMappingCompilerSupport`.
+`tools/mapc` follows its getters, read off the disassembly (`llvm-objdump` with the cfstrings
+resolved). Most of what it does is not what the stored fields suggest:
+  * The stored mapping type name is never read. The type is computed: Custom with a non-blank
+    policy class (only then is the class kept), Add or Remove when one entity is missing.
+    Otherwise Copy when the source entity `-mapsDirectlyTo:` the destination one, else Transform.
+    That compares names, abstractness, parents, hash modifiers and each non-transient source
+    property. A relationship with a non-self inverse compares only the inverse's name.
+  * Value expressions are re-parsed from their `-predicateFormat` text. YES comes back as the
+    integer 1. Every array in them archives as a fresh NSMutableArray, even FUNCTION's empty
+    arguments. momc's NSPredicate parser builds the same objects, with TERNARY added and `#key`
+    kept as a key when the word is reserved (`$source.#first`).
+  * A relationship's mapping name, when none is stored, is the last mapping whose *destination*
+    is the source relationship's destination entity. Renaming an entity therefore breaks
+    auto-generated relationships to it ("nil mapping name"). When either relationship's
+    destination entity has subentities, the expression is
+    `destinationInstancesForSourceRelationshipNamed:` instead.
+  * Core Data's XML store escapes `\\` and writes `<`, `>`, `&` and some other characters as a
+    backslash and `uXXXX` with the UTF-16 bytes swapped (`>` is `u3e00`).
+  * Diagnostics come in the order: entity mappings by number, each one's attribute and then
+    relationship mappings. Property mappings sort case-insensitively, with numbers by value.
+The byte layout needed NSKeyedArchiver's object identity:
+  * Tagged strings are one object, other strings one per use. The exceptions are
+    `valueForKeyPath:`, `TRUEPREDICATE` and "organization", which are shared; the last is
+    presumably interned by Foundation, and only read off the output.
+  * A FUNCTION's selector name is a new string each time.
+  * Each entity's hash is one NSData per model.
+  * Empty property-mapping arrays are one shared object.
+  * NSExpressionType is an NSInteger, another number object than the int NSMappingType.
+  * Six classes archive their name twice.
+`--module` changes nothing, not even for a policy class starting with ".". Checked on a Mac
+(`tests/test_mapc.py`) against:
+  * Capture's mapping models (CapturePro's are the same files);
+  * 90 probes. They are mapping models written by Xcode's own classes (`tests/mapc/probes/mkmap.m`
+    drives `XDMappingModelManager` as the editor does) between test models with inheritance,
+    renames, derived, composite, transient and fetched properties. They cover every entity and
+    property mapping field, 37 kinds of value expression and every diagnostic.
+Not reproducible: the order of equally numbered mappings, and the pick among several mappings to
+one entity. Both come from an NSSet's order, which depends on memory addresses.

@@ -7,7 +7,9 @@ tests/mapc/golden holds what Apple's mapc wrote, `xcrun mapc <in> <out>.cdm`, fo
   * probes edited from MigrateV1toV2 by `make_probe` below (Apple's mapc compiled the same edits):
     an Add mapping (no source entity), a relationship mapping saved without an expression, a
     mapping order that is not the file's, a policy class name without a module, and a Remove
-    mapping whose attribute mappings name properties the destination does not have (an error).
+    mapping whose attribute mappings name properties the destination does not have (an error);
+  * tests/mapc/probes: 90 mapping models between the models in tests/mapc/models, written by
+    Xcode's own mapping model classes on a Mac (probes/regenerate.sh), each with Apple's output.
 Every .cdm must come out byte for byte the same, and so must the diagnostics.
 """
 import os
@@ -22,6 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools/mapc"
 HERE = Path(__file__).resolve().parent / "mapc"
+sys.path.insert(0, str(HERE / "probes"))
+import pack as probe_pack  # noqa: E402
 
 
 def _edit_object(text, oid, fn):
@@ -94,6 +98,28 @@ class Probes(unittest.TestCase):
                     else:
                         self.assertEqual(r.returncode, 1)
                         self.assertFalse(out.exists())
+
+    def test_apple_probes(self):
+        """tests/mapc/probes: mapping models Xcode's own classes wrote (probes/regenerate.sh), with
+        what Apple's mapc made of each: the .cdm (when it wrote one), stdout, stderr, exit code."""
+        probes = HERE / "probes"
+        names = sorted(p.name for p in probes.iterdir() if (p / "xcmapping.xml.gz").exists())
+        self.assertEqual(len(names), 90)
+        for name in names:
+            d = probes / name
+            with self.subTest(probe=name), tempfile.TemporaryDirectory() as tmp:
+                src = Path(tmp) / f"{name}.xcmappingmodel"
+                src.mkdir()
+                (src / "xcmapping.xml").write_text(probe_pack.unpack((d / "xcmapping.xml.gz").read_bytes()))
+                r = run_mapc(src.name, f"{name}.cdm", tmp)
+                self.assertEqual((r.returncode, r.stdout, r.stderr),
+                                 (int((d / "apple.rc").read_text()), (d / "apple.stdout").read_text(),
+                                  (d / "apple.stderr").read_text()))
+                out = Path(tmp) / f"{name}.cdm"
+                if (d / "apple.cdm").exists():
+                    self.assertEqual(out.read_bytes(), (d / "apple.cdm").read_bytes())
+                else:
+                    self.assertFalse(out.exists())
 
     def test_no_warnings_flag(self):
         base = (HERE / "src/MigrateV1toV2.xcmappingmodel/xcmapping.xml").read_text()

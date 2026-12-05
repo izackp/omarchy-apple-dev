@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model type="com.apple.IDECoreDataModeler.DataModel" documentVersion="1.0" lastSavedToolsVersion="23231" systemVersion="23H124" minimumToolsVersion="Automatic" sourceLanguage="Swift" userDefinedModelVersionIdentifier="">
+    <entity name="A0" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="A_opt" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="A_tr" syncable="YES">
+        <attribute name="a" transient="YES" attributeType="String"/>
+    </entity>
+    <entity name="A_trOpt" syncable="YES">
+        <attribute name="a" transient="YES" optional="YES" attributeType="String"/>
+    </entity>
+    <entity name="A_def" syncable="YES">
+        <attribute name="a" defaultValueString="x" attributeType="String"/>
+    </entity>
+    <entity name="A_ext" syncable="YES">
+        <attribute name="a" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+    </entity>
+    <entity name="A_bin" syncable="YES">
+        <attribute name="a" attributeType="Binary"/>
+    </entity>
+    <entity name="A_spot" syncable="YES">
+        <attribute name="a" spotlightIndexingEnabled="YES" attributeType="String"/>
+    </entity>
+    <entity name="A_pres" syncable="YES">
+        <attribute name="a" attributeType="Binary" allowsExternalBinaryDataStorage="YES"/>
+    </entity>
+    <entity name="A_ver" syncable="YES">
+        <attribute name="a" versionHashModifier="v3" attributeType="String"/>
+    </entity>
+    <entity name="A_elt" syncable="YES">
+        <attribute name="a" elementID="other" attributeType="String"/>
+    </entity>
+    <entity name="A_xf" syncable="YES">
+        <attribute name="a" attributeType="Transformable" valueTransformerName="NSSecureUnarchiveFromData" customClassName="NSArray"/>
+    </entity>
+    <entity name="A_xf2" syncable="YES">
+        <attribute name="a" attributeType="Transformable"/>
+    </entity>
+    <entity name="A_scalar" syncable="YES">
+        <attribute name="a" attributeType="Integer 32" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="A_noscalar" syncable="YES">
+        <attribute name="a" attributeType="Integer 32" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="A_cloud" syncable="YES">
+        <attribute name="a" allowsCloudEncryption="YES" attributeType="String"/>
+    </entity>
+    <entity name="A_ui" syncable="YES">
+        <attribute name="a" attributeType="String">
+            <userInfo>
+                <entry key="k" value="v"/>
+            </userInfo>
+        </attribute>
+    </entity>
+    <entity name="A_syncOff" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="T0" syncable="YES">
+        <attribute name="a" attributeType="Integer 32"/>
+    </entity>
+    <entity name="T1" syncable="YES">
+        <attribute name="a" attributeType="Integer 32"/>
+    </entity>
+    <entity name="T2" syncable="YES">
+        <attribute name="a" attributeType="Integer 64"/>
+    </entity>
+    <entity name="T3" syncable="YES">
+        <attribute name="a" attributeType="Decimal"/>
+    </entity>
+    <entity name="T4" syncable="YES">
+        <attribute name="a" attributeType="Double"/>
+    </entity>
+    <entity name="T5" syncable="YES">
+        <attribute name="a" attributeType="Float"/>
+    </entity>
+    <entity name="T6" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="T7" syncable="YES">
+        <attribute name="a" attributeType="Boolean"/>
+    </entity>
+    <entity name="T8" syncable="YES">
+        <attribute name="a" attributeType="Date"/>
+    </entity>
+    <entity name="T9" syncable="YES">
+        <attribute name="a" attributeType="Binary"/>
+    </entity>
+    <entity name="T10" syncable="YES">
+        <attribute name="a" attributeType="UUID"/>
+    </entity>
+    <entity name="T11" syncable="YES">
+        <attribute name="a" attributeType="URI"/>
+    </entity>
+    <entity name="E_abs" syncable="YES">
+    </entity>
+    <entity name="E_mod" versionHashModifier="mod2" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="E_elt" elementID="eid" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="E_cls" representedClassName="MyClass" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="E_ui" syncable="YES">
+        <userInfo>
+            <entry key="k" value="v"/>
+        </userInfo>
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="E_uc" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+        <attribute name="b" attributeType="String"/>
+        <uniquenessConstraints>
+            <uniquenessConstraint>
+                <constraint value="a"/>
+                <constraint value="b"/>
+            </uniquenessConstraint>
+            <uniquenessConstraint>
+                <constraint value="b"/>
+            </uniquenessConstraint>
+        </uniquenessConstraints>
+    </entity>
+    <entity name="E_fi" syncable="YES">
+        <attribute name="a" attributeType="String"/>
+        <attribute name="b" attributeType="String"/>
+        <fetchIndex name="byA">
+            <fetchIndexElement property="a" type="Binary" order="ascending"/>
+            <fetchIndexElement property="b" type="Binary" order="descending"/>
+        </fetchIndex>
+    </entity>
+    <entity name="E_multi" syncable="YES">
+        <attribute name="zeta" attributeType="String"/>
+        <attribute name="alpha" attributeType="String"/>
+        <attribute name="Beta" attributeType="String"/>
+        <attribute name="_u" attributeType="String"/>
+        <attribute name="mid" attributeType="String"/>
+    </entity>
+    <entity name="Par" syncable="YES">
+        <attribute name="p" attributeType="String"/>
+    </entity>
+    <entity name="Chi" parentEntity="Par" syncable="YES">
+        <attribute name="c" attributeType="String"/>
+    </entity>
+    <entity name="Chi2" parentEntity="Par" syncable="YES">
+        <attribute name="d" attributeType="String"/>
+    </entity>
+    <entity name="GChi" parentEntity="Chi2" syncable="YES">
+        <attribute name="g" attributeType="String"/>
+    </entity>
+    <entity name="R0" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" maxCount="1" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_req" syncable="YES">
+        <relationship name="r" destinationEntity="R0" maxCount="1" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_many" syncable="YES">
+        <relationship name="r" destinationEntity="R0" toMany="YES" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_ord" syncable="YES">
+        <relationship name="r" destinationEntity="R0" toMany="YES" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_mm" syncable="YES">
+        <relationship name="r" destinationEntity="R0" toMany="YES" minCount="1" maxCount="6" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_casc" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" maxCount="1" deletionRule="Cascade"/>
+    </entity>
+    <entity name="R_deny" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" maxCount="1" deletionRule="Deny"/>
+    </entity>
+    <entity name="R_noact" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" maxCount="1" deletionRule="No Action"/>
+    </entity>
+    <entity name="R_ver" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" maxCount="1" versionHashModifier="rv" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_elt" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" maxCount="1" elementID="relt" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_inv" syncable="YES">
+        <relationship name="r" destinationEntity="R_inv2" optional="YES" maxCount="1" inverseName="s" inverseEntity="R_inv2" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_inv2" syncable="YES">
+        <relationship name="s" destinationEntity="R_inv" optional="YES" maxCount="1" inverseName="r" inverseEntity="R_inv" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_tr" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" maxCount="1" deletionRule="Nullify"/>
+    </entity>
+    <entity name="R_ui" syncable="YES">
+        <relationship name="r" optional="YES" maxCount="1" deletionRule="Nullify" destinationEntity="R0">
+            <userInfo>
+                <entry key="k" value="v"/>
+            </userInfo>
+        </relationship>
+    </entity>
+    <entity name="R_both" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" maxCount="1" deletionRule="Nullify"/>
+        <attribute name="a" attributeType="String"/>
+    </entity>
+    <entity name="R_mmOne" syncable="YES">
+        <relationship name="r" destinationEntity="R0" optional="YES" minCount="1" maxCount="3" deletionRule="Nullify"/>
+    </entity>
+    <entity name="Z" syncable="YES">
+        <attribute name="z" optional="YES" attributeType="String"/>
+    </entity>
+</model>

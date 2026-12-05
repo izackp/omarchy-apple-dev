@@ -1,0 +1,2 @@
+s_del_em_used.xcmappingmodel: error: Relationship Mapping "SpecialToSpecial".kids -- can't auto generate value expression with nil mapping name [2]
+s_del_em_used.xcmappingmodel: error: Relationship Mapping "ItemToItem".kids -- can't auto generate value expression with nil mapping name [2]

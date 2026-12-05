@@ -1,0 +1,4 @@
+s_swap.xcmappingmodel: error: Relationship Mapping "SpecialToSpecial".kids -- can't auto generate value expression with nil mapping name [2]
+s_swap.xcmappingmodel: error: Relationship Mapping "ItemToItem".kids -- can't auto generate value expression with nil mapping name [2]
+s_swap.xcmappingmodel: error: Attribute Mapping "KidToOld".k -- destination entity doesn't have property named k [2]
+s_swap.xcmappingmodel: error: Relationship Mapping "KidToOld".owner -- destination entity doesn't have property named owner [2]

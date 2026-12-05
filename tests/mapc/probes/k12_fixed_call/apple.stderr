@@ -1,0 +1,2 @@
+k12_fixed_call.xcmappingmodel: error: Relationship Mapping "PersonToHuman".friends -- can't auto generate value expression with nil mapping name [2]
+k12_fixed_call.xcmappingmodel: error: Relationship Mapping "ItemToItem".buddy -- can't auto generate value expression with nil mapping name [2]
